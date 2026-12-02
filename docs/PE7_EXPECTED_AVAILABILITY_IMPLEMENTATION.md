@@ -1,5 +1,58 @@
 # PE-7.1 Expected Availability repository implementation
 
+## Durable PI5 environment and completed-PI3-operation compatibility — current
+
+OPERATOR_SUPPLIED, not Codex production observation: Operation1
+PASS_PI3_TRUST_REQUEST_PREPARATION/exit0; Operation2
+PASS_PUBLIC_CERTIFICATE_IMPORTED, signer/import exits0; Operation3
+FAIL_STOP_IMMUTABLE_TOOLKIT_OR_ENVIRONMENT/exit1. PI5 native storage assessment
+PASS_READ_ONLY_PI5_ENVIRONMENT_STORAGE_ASSESSMENT/exit0; Terminal a0d7b954-ssh,
+created2026-11-16T21:22:48.259066238Z, restart_count0, aarch64, Python3.14.10;
+/root overlay, missing old environment, /data writable ext4 root-owned0755 bind.
+Historical disappearance cause UNKNOWN; no restart or deletion is inferred.
+
+Existing installer engine, six exact wheel pins, original sealed source inventory,
+crypto smoke, binary-only offline install, owner/mode/ACL/no-follow checks and
+fingerprint semantics remain unchanged. A PI5-only profile selects one new direct
+/data child using Python patch plus full source-executable hash. It proves the
+actual dedicated ext4/rw mount and stable directory identity; existing/partial
+cache refuses. Source changes during install fail, retained evidence is not removed.
+Later interpreter change selects no fallback, performs no automatic installation,
+and cannot bless an old ready seal. Native interpreter/wheel-loader qualification
+on Python3.14.10 remains an operator gate, not a Windows test claim.
+
+PI5 public immutable toolkit and private session are also /data-backed; client
+private key/trust packets/transaction journals/backups remain in already-qualified
+persistent HA configuration, not /root, /tmp or the dependency environment. No
+source files are copied from a venv; no symlink, environment migration, Core Python
+change, privilege increase or permanent service is introduced. A removed/replaced
+add-on or storage restore is outside this continuity claim; missing/drifted state
+stops. All later launches require exact source/interpreter/seal and filesystem gates.
+
+New PI5 package transfer explicitly pins the original96cdb... manifest and12900...
+runner and exact old PI3 toolkit namespace. Existing helper bytes/plan hash and
+protocol are unchanged. Operations1/2, server certificate, backend request/key,
+offline CA custody and approved private actor plan remain intact; subsequent PI3/CA
+commands keep that original package. SSH port is reused from accepted operator
+evidence through a scoped local execution parameter, without a prompt or public
+production-configuration constant. No private input values are put in source or documentation.
+
+Focused validation:121 run,121 passed,0 failures,0 errors,0 skips; explicit modules
+ test_pe73_pi5_provision_environment, test_pe73_completion,
+ test_pe73_provision_environment. Existing native Windows stdin harness, bundled
+Python, root cwd, shell-free PATH and tests/pi4 imports. Seven implementation/test/
+package file hashes frozen before/after. One synthetic setup-failure run identified
+Windows path rendering and Mock's reserved parent parameter; those fixture issues
+were corrected before final validation. Existing installer/dependency algorithms
+and historical validations were preserved. Independent source/package ACCEPT;
+23 archive members independently verified. No broad regression or production run.
+
+[Complete durable PI5 preparation and remaining sequence](PE73_PI5_DURABLE_PROVISIONING.md).
+PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED; AUTOMATIC_RETRY=DISABLED.
+This supersedes older live-prompt and environment-readiness snapshots without
+rewriting their evidence. Installation remains separately authorized by the operator.
+
+
 Status: PE-7.1 COMPLETE/PASS; independent focused recheck ACCEPT. Repository implementation only; no production permission.
 
 The final governance disposition below supersedes preparation-time status and next-action labels.

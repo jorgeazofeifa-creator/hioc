@@ -6274,6 +6274,28 @@ is a permanent Working Agreement completion requirement.
 
 # Implementation Status
 
+### PE-7.3 durable PI5 provisioning correction — current
+
+PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED; AUTOMATIC_RETRY=DISABLED.
+OPERATOR_SUPPLIED: Operations1/2 completed PASS, including signer/import exit0;
+Operation3 failed before environment execution. Native storage assessment PASS/exit0:
+Terminal a0d7b954-ssh, aarch64, Python3.14.10, container created
+2026-11-16T21:22:48.259066238Z, restart_count0; /root is overlay, /data is a writable
+root-owned0755 ext4 bind mount. Historical environment-loss cause remains UNKNOWN.
+Current repository correction puts only PI5 dependencies and toolkit/session under
+private /data children. The environment path binds the full Python patch and source
+executable SHA256; exact ready seal/fingerprint and native crypto qualification
+remain mandatory. Interpreter drift stops; no automatic rebuild, migration, reseal
+or fallback. Qualified HA config remains the persistent trust/transaction store.
+Completed PI3 operations, offline CA, certificate/key/request/plan, runtime and
+environment are preserved through the exact retained peer package. SSH port is
+operator-established and supplied only by the local command, never requested again. Private operator values
+are not published. Independent review ACCEPT;121 focused tests PASS, no broad suite.
+Production installation is prepared only and requires separate operator authorization.
+[Durable PI5 procedure and compatibility bindings](PE73_PI5_DURABLE_PROVISIONING.md).
+All older current-status snapshots below are historical and superseded by this entry.
+
+
 ### PE-7.3 exact HTTP frontend correction — current
 
 PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED; AUTOMATIC_RETRY=DISABLED.
@@ -10095,6 +10117,20 @@ Durable Post-Run Reconciliation is PASS/CLOSED with explicit UNAVAILABLE origina
 revalidation and RECORDED evidence limitation. See [durable reconciliation closure](PE4_HOME_ASSISTANT_ASSOCIATION_DURABLE_POST_RUN_RECONCILIATION_CLOSURE.md).
 
 ## Next Planned Task
+
+### CURRENT PE-7.3 separately authorized durable PI5 environment installation
+
+The next single operator action, after separate installation authorization, is the
+immutable-source-verified PI5 Terminal command in
+[the durable provisioning procedure](PE73_PI5_DURABLE_PROVISIONING.md#next-single-operator-action).
+It installs/qualifies only one new private interpreter-bound /data dependency tree;
+no CA, credential, CSR, HMAC, HA delivery, service or activation is performed.
+Do not repeat completed Operations1/2, retry Operation3, migrate/reseal an environment
+or change PI3. After the actual installation receipt is accepted, the prepared
+Operation3 reuses the existing private PI3 plan and SSH port without prompts.
+No Codex production access. PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
+AUTOMATIC_RETRY=DISABLED. Older next-action snapshots below remain historical.
+
 
 ### CURRENT PE-7.3 stop pending old input and review its receipt
 

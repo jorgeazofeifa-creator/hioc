@@ -12,7 +12,9 @@ ROOT=Path(__file__).resolve().parents[1]
 LIMIT=1048576
 MANIFEST='tools/pe73-completion-package.json'
 PI3_ENV=Path('/home/jazofv1/.hioc-pe73-provision-environment')
-PI5_ENV=Path('/root/.hioc-pe73-provision-environment')
+PI5_PEER_MANIFEST='96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5'
+PI5_PEER_RUNNER_SHA='12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070'
+PI5_PEER_TOOLKIT='/home/jazofv1/.hioc-pe73-completion-'+PI5_PEER_MANIFEST[:16]+'/tools'
 CA_ENV=Path('/root/.hioc-pe73-ca-signing-environment')
 SCHEDULER='3f56b904fc1dd40ccbfa3fdd61cb910c4d215e9ac28a9bf2dcdf3721c73b62a9'
 AMENDMENT='PE73_FULL_INVENTORY_ASSET_AUTHORIZATION_V1'
@@ -60,10 +62,10 @@ def toolkit(expected,root=None):
 def environment(role):
     """Verify accepted environments in place; never install or alter dependencies."""
     require(role in {'pi3','pi5','ca'},'TARGET_ROLE')
-    root={'pi3':PI3_ENV,'pi5':PI5_ENV,'ca':CA_ENV}[role]
     uid=1000 if role=='pi3' else 0
-    require(sys.platform=='linux' and os.getuid()==os.geteuid()==os.getgid()==os.getegid()==uid
-        and Path(sys.prefix)==root/'venv','ISOLATED_TARGET_IDENTITY')
+    require(sys.platform=='linux' and os.getuid()==os.geteuid()==os.getgid()==os.getegid()==uid,'ISOLATED_TARGET_IDENTITY')
+    root=module('pe73_pi5_provision_environment').environment_root() if role=='pi5' else {'pi3':PI3_ENV,'ca':CA_ENV}[role]
+    require(Path(sys.prefix)==root/'venv','ISOLATED_TARGET_IDENTITY')
     q=module('pe73_ha_provision');binding=q.native()
     files=binding.PrivateFiles(str(root),(uid,uid))
     try:raw=files.read(str(root/'ready.json'))
@@ -82,7 +84,10 @@ def environment(role):
         profile.target();engine=profile.profile(engine)
     elif role=='ca':
         module('pe73_ca_custody').target();engine.ROOT=root;engine.WHEELS=profile.WHEELS
-    else:engine.target()
+    else:
+        engine=module('pe73_pi5_provision_environment').profile(engine)
+        require(engine.ROOT==root,'PI5_ENVIRONMENT_PATH_IDENTITY')
+        engine.target()
     engine.owned_directory(root,0o700)
     verify_environment(seal,engine,root,role)
     if role=='pi3':binding.sibling('pe73_maintenance_window').NativeOps().target_boot()
@@ -233,10 +238,13 @@ def plan(q):
 def transfer(operation,expected,port,payload=b''):
     require(operation in {'plan','request','bundle'} and type(port)is int and 1<=port<=65535,'TRANSFER_SCOPE')
     require(len(payload)<=LIMIT,'TRANSFER_SIZE')
-    runner=ROOT/'tools/pe73_completion.py';runner_sha=sha(runner.read_bytes())
-    remote='/home/jazofv1/'+ROOT.name+'/tools/pe73_completion.py'
+    # PI5 successor must use the exact already-completed PI3 package, never a
+    # new namespace, newer checkout or a re-created backend preparation.
+    require(expected==sha((ROOT/MANIFEST).read_bytes()),'LOCAL_TRANSFER_MANIFEST')
+    runner_sha=PI5_PEER_RUNNER_SHA
+    remote=PI5_PEER_TOOLKIT+'/pe73_completion.py'
     wrapper="import hashlib,sys; p=sys.argv[1]; r=open(p,'rb').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'exec'),{'__name__':'__main__','__file__':p})"
-    command=shlex.join([str(PI3_ENV/'venv/bin/python3'),'-I','-B','-c',wrapper,remote,runner_sha,'pipe-'+operation,'--manifest-sha',expected])
+    command=shlex.join([str(PI3_ENV/'venv/bin/python3'),'-I','-B','-c',wrapper,remote,runner_sha,'pipe-'+operation,'--manifest-sha',PI5_PEER_MANIFEST])
     binary=shutil.which('ssh');require(binary,'EXISTING_AUTHENTICATED_SSH_REQUIRED')
     result=subprocess.run([binary,'-T','-o','StrictHostKeyChecking=yes','-o','BatchMode=yes','-o','ClearAllForwardings=yes',
         '-o','RequestTTY=no','-o','LogLevel=ERROR','-o','ConnectTimeout=10','-p',str(port),'jazofv1@192.168.100.252',command],
@@ -257,17 +265,16 @@ def prepare_backend(q,binding):
     stage('TRUST_WRITES',persistence=True);c.write_new(files,values)
     return result('PASS_PI3_TRUST_REQUEST_PREPARATION')
 
-def ha_request(q,binding,expected):
+def ha_request(q,binding,expected,port=None):
     stage('CLIENT_REQUEST_ADMISSION')
     require(not (ROOT/'session').exists(),'EXISTING_SESSION_NO_RETRY')
-    stage('SSH_PORT_INPUT');text=q.policy_input('Existing PI3 SSH port')
-    require(text.isdecimal(),'SSH_PORT_REQUIRED');port=int(text)
-    require(1<=port<=65535,'SSH_PORT_INVALID')
+    stage('SSH_PORT_BINDING')
+    require(type(port)is int and 1<=port<=65535,'LOCAL_SSH_PORT_REQUIRED')
     stage('PUBLIC_PLAN_TRANSFER')
     raw=transfer('plan',expected,port);value=json.loads(raw)
     require(canonical(value)==raw,'TRANSFER_PLAN_CANONICAL');q.validate_plan(value)
     require(value['helper_sha256']==sha((ROOT/'tools/pe73_ha_provision.py').read_bytes()) and
-        value['toolkit']=='/home/jazofv1/'+ROOT.name+'/tools','PEER_TOOLKIT_IDENTITY')
+        value['toolkit']==PI5_PEER_TOOLKIT,'PEER_TOOLKIT_IDENTITY')
     stage('CLIENT_REQUEST_CREATION');key,csr=q.create_request(value)
     ha_namespace(binding,value['reference'])
     fs=binding.d.native_filesystem();parent=fs._root+'/'+value['private_name']
@@ -378,7 +385,7 @@ def exports(j,fs,d):
 def result(code,**fields):
     return dict(RESULT=code,activation=False,automatic_retry=False,PI3_runtime_replaced=False,PE73='IN_PROGRESS',PE74='NOT_AUTHORIZED',STOP_REQUIRED=True,**fields)
 
-def run(action,expected):
+def run(action,expected,ssh_port=None):
     global _SOURCE_VERIFIED
     stage('IMMUTABLE_TOOLKIT');toolkit(expected);_SOURCE_VERIFIED=True
     role='ca' if action.startswith('sign-') else 'pi5' if action in {'ha-request','ha-complete','deliver-ha','verify-ha'} else 'pi3'
@@ -386,7 +393,7 @@ def run(action,expected):
     if action=='assess-backend':
         stage('PREPARATION_ASSESSMENT');return assess_backend(q,binding)
     if action=='prepare-backend':return prepare_backend(q,binding)
-    if action=='ha-request':return ha_request(q,binding,expected)
+    if action=='ha-request':return ha_request(q,binding,expected,ssh_port)
     if action.startswith('sign-'):return signer(q,binding,action)
     if action in {'deliver-ha','verify-ha'}:return delivery(q,binding,expected,action=='verify-ha')
     stage('PRIVATE_CONTEXT_VERIFICATION')
@@ -423,9 +430,10 @@ def main():
     global _STAGE,_SOURCE_VERIFIED,_PERSISTENCE_ATTEMPTED
     _STAGE='ENTRY';_SOURCE_VERIFIED=False;_PERSISTENCE_ATTEMPTED=False
     parser=argparse.ArgumentParser();parser.add_argument('action',choices=('assess-backend','prepare-backend','ha-request','sign-server','import-server','sign-client','import-client','complete-backend','ha-complete','guard-backend','deliver-ha','verify-ha','pipe-plan','pipe-request','pipe-bundle'))
-    parser.add_argument('--manifest-sha',required=True);args=parser.parse_args()
+    parser.add_argument('--manifest-sha',required=True);parser.add_argument('--ssh-port',type=int);args=parser.parse_args()
     try:
-        value=run(args.action,args.manifest_sha)
+        require(args.ssh_port is None or args.action=='ha-request','SSH_PORT_PARAMETER_SCOPE')
+        value=run(args.action,args.manifest_sha) if args.ssh_port is None else run(args.action,args.manifest_sha,args.ssh_port)
         if value is not None:print(canonical(value).decode())
         return 0
     except BaseException as error:

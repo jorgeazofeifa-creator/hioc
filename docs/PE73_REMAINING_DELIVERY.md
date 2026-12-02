@@ -1,5 +1,13 @@
 # PE-7.3 remaining trust and disabled Home Assistant delivery
 
+> CURRENT durable-PI5 successor: Operations1/2 have completed; do not repeat them.
+> Their private configuration is established and retained on PI3. The prior live
+> prompt/UNKNOWN-input text below is historical, not a request to enter it again.
+> The sole current sequence and separate installation-authorization gate are in
+> [PE73_PI5_DURABLE_PROVISIONING.md](PE73_PI5_DURABLE_PROVISIONING.md).
+> PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED; AUTOMATIC_RETRY=DISABLED.
+
+
 This is the operator execution package for the already accepted PE-7 architecture.
 PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED. Run one numbered operation at a
 time, return its sanitized result and exit status, and stop on any nonzero status or

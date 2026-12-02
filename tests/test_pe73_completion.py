@@ -82,17 +82,17 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual(data,(ROOT/source).read_bytes().replace(b'\r\n',b'\n'))
     def test_complete_bootstrap_python_and_pipeline_are_well_formed(self):
         import ast
-        g=self.commands();commands=g.commands();self.assertEqual(len(commands),9)
+        g=self.commands();commands=g.commands(ssh_port=12345);self.assertEqual(len(commands),9)
         for target,action,command in commands:
             self.assertNotIn('set -e',command);self.assertNotIn('latest',command)
             if "<<'PE73'" in command:
                 code=command.split('\n',1)[1].rsplit('\nPE73',1)[0];ast.parse(code)
                 self.assertTrue(command.endswith('\nPE73'))
             if action=='sign-server':self.assertIn(' | ',command.splitlines()[0])
-    def test_every_command_binds_current_exact_manifest(self):
+    def test_every_command_binds_its_role_specific_exact_manifest(self):
         g=self.commands();identity=c.sha((ROOT/g.MANIFEST).read_bytes())
-        for _,action,command in g.commands():
-            self.assertIn(identity,command)
+        for _,action,command in g.commands(ssh_port=12345):
+            self.assertIn(identity if action in {'ha-request','ha-complete','deliver-ha','verify-ha'} else g.PEER['manifest'],command)
             self.assertIn('PE73_EXIT_STATUS' if not action.startswith('sign-') else 'PE73_SIGNER_EXIT',g.status(command,action.startswith('sign-')))
 
 

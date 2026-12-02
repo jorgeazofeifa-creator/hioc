@@ -1,0 +1,146 @@
+{
+  "acceptance": {
+    "independent_source_package_review": "ACCEPT",
+    "native_PI5_installation_executed": false,
+    "validation": {
+      "bytes_unchanged": true,
+      "complete": true,
+      "errors": [],
+      "failures": [],
+      "files": {
+        "release/pe73-completion-package.zip": "ea9c332a527023a2ed954d06590832af6749b62c1f282f077322efc78b77f166",
+        "tests/test_pe73_completion.py": "2ddcd6d856e35cb066cbb6c0e19d4b65d3a92915729ddc8205f8ad5b216048db",
+        "tests/test_pe73_pi5_provision_environment.py": "a0879313b0d355e83fbbb2b992ce94c70d19689dad90e2293a8d76ffa5dffd8b",
+        "tools/pe73-completion-package.json": "42e517344ddee62bd82900400bd2bbb3bcc5610c7263eb1d2cc5293fbaf47f97",
+        "tools/pe73_completion.py": "6eb0d3db5c93d9b4694d00c87d97a6195929ec813fdd383517be57052af560a4",
+        "tools/pe73_completion_commands.py": "5a1544edb5b305837cc27f71e7568c4bbe8302e19e7c6d7ebd2dbd57ffa78619",
+        "tools/pe73_pi5_provision_environment.py": "724a172950d2a7ce9167cd6acf21c78e72fe3278d04e175afa38a8db66f1c7cc"
+      },
+      "passed": 121,
+      "run": 121,
+      "selection": [
+        "test_pe73_pi5_provision_environment",
+        "test_pe73_completion",
+        "test_pe73_provision_environment"
+      ],
+      "skipped": [],
+      "success": true
+    }
+  },
+  "artifacts": [
+    {
+      "git_blob": "f998d84009682431f9152612431239a4cfe4917d",
+      "path": "tools/pe73_pi5_provision_environment.py",
+      "sha256": "724a172950d2a7ce9167cd6acf21c78e72fe3278d04e175afa38a8db66f1c7cc"
+    },
+    {
+      "git_blob": "3d6c25ed740a0af3c023c1c96272a016db11b927",
+      "path": "tools/pe73_completion.py",
+      "sha256": "6eb0d3db5c93d9b4694d00c87d97a6195929ec813fdd383517be57052af560a4"
+    },
+    {
+      "git_blob": "fd0e5b233d103b4c9fa5b71ac7bf7e080fd49114",
+      "path": "tools/pe73_completion_commands.py",
+      "sha256": "5a1544edb5b305837cc27f71e7568c4bbe8302e19e7c6d7ebd2dbd57ffa78619"
+    },
+    {
+      "git_blob": "919e7e95801c8fa02c8576a9261ad10058023fbd",
+      "path": "tests/test_pe73_pi5_provision_environment.py",
+      "sha256": "a0879313b0d355e83fbbb2b992ce94c70d19689dad90e2293a8d76ffa5dffd8b"
+    },
+    {
+      "git_blob": "9f54aaa5108504fafa137b95c646be5a7771f08f",
+      "path": "tests/test_pe73_completion.py",
+      "sha256": "2ddcd6d856e35cb066cbb6c0e19d4b65d3a92915729ddc8205f8ad5b216048db"
+    },
+    {
+      "git_blob": "77d5950581578f7674941b6833bad4572a47f685",
+      "path": "tools/pe73-completion-package.json",
+      "sha256": "42e517344ddee62bd82900400bd2bbb3bcc5610c7263eb1d2cc5293fbaf47f97"
+    },
+    {
+      "git_blob": "265ec87a168bc7435e2f68ed9bad012d6fd862c3",
+      "path": "release/pe73-completion-package.zip",
+      "sha256": "ea9c332a527023a2ed954d06590832af6749b62c1f282f077322efc78b77f166"
+    },
+    {
+      "git_blob": "220cb1fe5241bee17003fb46133f244cb1bcf342",
+      "path": "docs/HIOC_MASTER_PLAN.md",
+      "sha256": "f2d634fae1abc8269a12e63db55d516e8fe96b0104ca24b43de102887e6da296"
+    },
+    {
+      "git_blob": "d077f1afa7adede0c8e4a0f5a62caf05548fc183",
+      "path": "docs/PE7_EXPECTED_AVAILABILITY_IMPLEMENTATION.md",
+      "sha256": "90fb464cc0f0c9cee7a3d307b01a2f0ac69dae02b27177cfee3020b7280dcde8"
+    },
+    {
+      "git_blob": "14c7fd64bd334ea22312255966c61ab6e5ed9742",
+      "path": "docs/PE73_REMAINING_DELIVERY.md",
+      "sha256": "b73993c94cb66d96fa8c4f1a11966104f8ca5bc963d1f4d1424cc71a06775b7a"
+    },
+    {
+      "git_blob": "41e4577732206cd3ddb05cbc892696273d119d29",
+      "path": "docs/PE73_FRONTEND_TRANSPORT_AND_OPERATOR_INPUTS.md",
+      "sha256": "34a75b1dc0d2877ba81b7677627aa9c8210cd7d031ee1f901c03dbb59d7dbde3"
+    },
+    {
+      "git_blob": "c80ae000c0a6d9f753184751248a5ac1b6df077c",
+      "path": "docs/PE73_PI5_DURABLE_PROVISIONING.md",
+      "sha256": "a1b68ef02e589d7030da68fc72a514157690588bfcbfa79994b8ef0a6764594e"
+    },
+    {
+      "git_blob": "cdbb9d337829ee852cfd8dfee65894673405aaaa",
+      "path": "governance/pe7/pe7-implementation-candidate.json",
+      "sha256": "3f75c3cda4de13391a90c84cfd9d05def9abe9c27c96a7629c736cb7981d17f9"
+    }
+  ],
+  "baseline_commit": "0de881438007b39660fd3e730c0aa66961e1aae7",
+  "lifecycle": {
+    "PE73": "IN_PROGRESS",
+    "PE74": "NOT_AUTHORIZED",
+    "automatic_retry": false,
+    "migration": false,
+    "production_access": false,
+    "production_installation_authorized": false,
+    "resealing": false
+  },
+  "next_action": "SEPARATELY_AUTHORIZED_PI5_DURABLE_ENVIRONMENT_INSTALLATION_ONLY",
+  "owner_authority_verbatim": "Proceed with the necessary bounded engineering correction, focused validation, independent review and publication.",
+  "owner_production_boundary_verbatim": "No production execution by Codex. Production installation remains subject to separate operator authorization.",
+  "peer": {
+    "blob": "c5b198f30647277aca72b86e1206458021a0489d",
+    "manifest": "96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5",
+    "release": "0de881438007b39660fd3e730c0aa66961e1aae7",
+    "runner": "12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070",
+    "sha256": "35da14fb643ef5a43d27b4aea32557dfea64174c7347e4fcac1c5b728e9ff2ed",
+    "size": 161735
+  },
+  "production_evidence": {
+    "architecture": "aarch64",
+    "classification": "OPERATOR_SUPPLIED",
+    "created": "2026-11-16T21:22:48.259066238Z",
+    "data_storage": "WRITABLE_EXT4_BIND_ROOT_0755",
+    "exit_status": 0,
+    "historical_loss_cause": "UNKNOWN",
+    "operation3": "BLOCKED_BEFORE_ENVIRONMENT_EXECUTION",
+    "operations_1_2": "PASS_COMPLETED_NOT_REPEATED",
+    "python": "3.14.10",
+    "restart_count": 0,
+    "root_storage": "OVERLAY",
+    "storage_assessment": "PASS_READ_ONLY_PI5_ENVIRONMENT_STORAGE_ASSESSMENT",
+    "terminal": "a0d7b954-ssh"
+  },
+  "record_type": "PE73_PI5_DURABLE_PROVISIONING_SUCCESSOR",
+  "schema_version": 1,
+  "scope": {
+    "CA_or_backend_material_changed": false,
+    "HA_transport_changed": false,
+    "PI3_environment_changed": false,
+    "PI5_only": true,
+    "SSH_configuration_source": "EXPLICIT_PRIVATE_LOCAL_COMMAND_PARAMETER_NO_PROMPT_NO_DEFAULT",
+    "installer_engine_changed": false,
+    "payload_changed": false,
+    "private_values_published": false,
+    "wheel_pins_changed": false
+  }
+}

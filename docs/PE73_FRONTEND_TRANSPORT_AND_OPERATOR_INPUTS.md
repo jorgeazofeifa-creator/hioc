@@ -1,5 +1,13 @@
 # PE-7.3 Frontend Transport and Complete Operator Inputs
 
+> CURRENT durable-PI5 successor: Operations1/2 have completed; do not repeat them.
+> Their private configuration is established and retained on PI3. The prior live
+> prompt/UNKNOWN-input text below is historical, not a request to enter it again.
+> The sole current sequence and separate installation-authorization gate are in
+> [PE73_PI5_DURABLE_PROVISIONING.md](PE73_PI5_DURABLE_PROVISIONING.md).
+> PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED; AUTOMATIC_RETRY=DISABLED.
+
+
 CURRENT compatibility correction, not production acceptance. PE73_STATUS=IN_PROGRESS;
 PE74_STATUS=NOT_AUTHORIZED; AUTOMATIC_RETRY=DISABLED. No production execution.
 
