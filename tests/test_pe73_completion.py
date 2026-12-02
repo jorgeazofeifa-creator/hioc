@@ -278,4 +278,75 @@ class EnvironmentCompatibilityTests(unittest.TestCase):
         self.assertIn("module('pe73_provision_environment')",text)
         self.assertNotIn('write',text);self.assertNotIn('prepare(',text)
 
+
+class OperatorJourneyTests(unittest.TestCase):
+    def q(self):
+        import test_pe73_ha_provision as provision
+        return provision.q
+    def answer(self,values=None):
+        import test_pe73_ha_provision as provision
+        return provision.terminal_fixture(values or ['12345\n','12346\n','Fixture CA\n','Fixture server\n','Fixture client\n','30\n','https://ha.example.test\n'])
+    def test_entire_input_boundary_uses_actual_nonseekable_policy_helper(self):
+        q=self.q();opened,calls,sink=self.answer()
+        with __import__('test_pe73_ha_provision').terminal_boundary(opened),patch.object(q.getpass,'getpass',side_effect=['fixture_actor',' get, create, update, result, availability_status ']):value=c.plan(q)
+        self.assertEqual(value['backend_port'],12345);self.assertEqual(len(calls),14)
+        self.assertEqual(set(value['actors']['fixture_actor']),set(q.POPULATION_SCOPES))
+        self.assertNotIn(b'fixture_actor',sink);self.assertNotIn(b'eligible_inventory',sink)
+    def test_non_numeric_policy_has_stage_without_private_value(self):
+        q=self.q();opened,_,_=self.answer(['PRIVATE_INVALID_NUMBER\n'])
+        with __import__('test_pe73_ha_provision').terminal_boundary(opened),patch.object(q.getpass,'getpass',side_effect=['fixture_actor','get']),self.assertRaisesRegex(c.Stop,'POLICY_INTEGER_INVALID') as caught:c.plan(q)
+        self.assertEqual(c._STAGE,'BACKEND_PORT_INPUT');self.assertNotIn('PRIVATE',str(caught.exception))
+    def test_numeric_wrapper_preserves_terminal_eof_interruption_and_encoding_codes(self):
+        q=self.q()
+        for code in ['OPERATOR_INPUT_EOF','CONTROLLING_TERMINAL_IO_UNAVAILABLE','OPERATOR_INPUT_INTERRUPTED','POLICY_INPUT_ENCODING_INVALID']:
+            with self.subTest(code=code),patch.object(q,'policy_input',side_effect=q.Blocked(code)),patch.object(q.getpass,'getpass',side_effect=['fixture_actor','get']),self.assertRaisesRegex(q.Blocked,code):c.plan(q)
+            self.assertEqual(c._STAGE,'BACKEND_PORT_INPUT')
+    def test_port_range_and_duplicate_ports_fail_before_later_inputs(self):
+        q=self.q()
+        for values,code in [(['1023\n'],'POLICY_INTEGER_OUT_OF_RANGE'),(['12345\n','12345\n'],'EXPLICIT_DISTINCT_PRIVATE_PORTS_REQUIRED')]:
+            opened,_,_=self.answer(values)
+            with __import__('test_pe73_ha_provision').terminal_boundary(opened),patch.object(q.getpass,'getpass',side_effect=['fixture_actor','get']),self.assertRaisesRegex(c.Stop,code):c.plan(q)
+    def test_bad_actor_and_duplicate_operations_never_reach_public_policy_prompts(self):
+        q=self.q()
+        for hidden in (['bad actor'],['fixture_actor','get,get'],['fixture_actor','get,destroy']):
+            with patch.object(q.getpass,'getpass',side_effect=hidden),patch.object(q,'policy_input') as ask,self.assertRaises(c.Stop):c.plan(q)
+            ask.assert_not_called()
+    def test_actual_failed_input_path_reports_stage_and_no_persistence(self):
+        q=self.q();opened,_,_=self.answer(['PRIVATE_INVALID_NUMBER\n']);binding=Mock()
+        def run(action,expected):return c.prepare_backend(q,binding)
+        with patch.object(c.sys,'argv',['runner','prepare-backend','--manifest-sha','a'*64]),patch.object(c,'run',side_effect=run),patch.object(c,'assess_backend'),patch.object(c.Path,'exists',return_value=False),patch.object(q.getpass,'getpass',side_effect=['fixture_actor','get']),__import__('test_pe73_ha_provision').terminal_boundary(opened),patch.object(q,'create_parent') as writer,patch('builtins.print') as output:
+            self.assertEqual(c.main(),1)
+        receipt=json.loads(output.call_args.args[0]);self.assertEqual(receipt['failure_stage'],'BACKEND_PORT_INPUT')
+        self.assertEqual(receipt['failure_code'],'POLICY_INTEGER_INVALID');self.assertFalse(receipt['persistent_mutation_attempted'])
+        self.assertFalse(receipt['automatic_retry']);self.assertNotIn('PRIVATE',output.call_args.args[0]);writer.assert_not_called()
+    def test_failure_after_partial_write_retains_state_and_receipt_says_attempted(self):
+        q=Mock();binding=Mock();custody=Mock();files=Mock();q.create_parent.return_value=(files,None);retained=[]
+        custody.runtime_material.return_value={'server.key':b'PRIVATE_FIXTURE'}
+        def write(f,values):retained.append(values);raise OSError('PRIVATE_WRITE_CONTENT')
+        custody.write_new.side_effect=write
+        def run(action,expected):return c.prepare_backend(q,binding)
+        with patch.object(c.sys,'argv',['runner','prepare-backend','--manifest-sha','a'*64]),patch.object(c,'run',side_effect=run),patch.object(c,'assess_backend'),patch.object(c.Path,'exists',return_value=False),patch.object(c,'plan',return_value={'backend_parent':'fixture','reference':'fixture','private_name':'fixture'}),patch.object(c,'context'),patch.object(c,'module',return_value=custody),patch('builtins.print') as output:
+            self.assertEqual(c.main(),1)
+        receipt=json.loads(output.call_args.args[0]);self.assertEqual(receipt['failure_stage'],'TRUST_WRITES');self.assertTrue(receipt['persistent_mutation_attempted'])
+        self.assertEqual(len(retained),1);custody.write_new.assert_called_once();self.assertNotIn('PRIVATE_WRITE',output.call_args.args[0])
+    def test_diagnostic_state_is_reset_between_invocations(self):
+        c._STAGE='TRUST_WRITES';c._PERSISTENCE_ATTEMPTED=True;c._SOURCE_VERIFIED=True
+        with patch.object(c.sys,'argv',['runner','prepare-backend','--manifest-sha','a'*64]),patch.object(c,'run',side_effect=RuntimeError('SECRET')),patch('builtins.print') as output:self.assertEqual(c.main(),1)
+        receipt=json.loads(output.call_args.args[0]);self.assertEqual(receipt['failure_stage'],'ENTRY');self.assertFalse(receipt['persistent_mutation_attempted']);self.assertFalse(receipt['source_identity_verified'])
+
+
+class ReadinessReviewTests(unittest.TestCase):
+    def test_missing_csr_is_read_before_ca_initialization_or_passphrase(self):
+        q=Mock();binding=Mock();custody=Mock();index=Mock();files=Mock()
+        value={'parent':'/home/jazofv1/hioc/hioc_pe73_'+'a'*16,'plan_sha256':'fixture'}
+        index.parent='session';index.read.return_value=c.canonical(value);files.parent=value['parent'];files.read.side_effect=FileNotFoundError('PRIVATE_CSR_PATH')
+        binding.PrivateFiles.side_effect=[index,files]
+        approved={'helper_sha256':'fixture','toolkit':str(Path('/home/jazofv1')/ROOT.name/'tools')};q.read_plan.return_value=approved
+        with patch.object(c,'module',return_value=custody),patch.object(c,'sha',return_value='fixture'),self.assertRaises(FileNotFoundError):c.signer(q,binding,'sign-server')
+        custody.initialize_ca.assert_not_called();q.private_input.assert_not_called();custody.sign_request.assert_not_called()
+    def test_raw_mutation_interrupt_is_not_labeled_input_failure(self):
+        def interrupted(*args):c.stage('TRUST_WRITES',persistence=True);raise KeyboardInterrupt()
+        with patch.object(c.sys,'argv',['runner','prepare-backend','--manifest-sha','a'*64]),patch.object(c,'run',side_effect=interrupted),patch('builtins.print') as output:self.assertEqual(c.main(),1)
+        receipt=json.loads(output.call_args.args[0]);self.assertEqual(receipt['failure_code'],'OPERATOR_INTERRUPTED');self.assertTrue(receipt['persistent_mutation_attempted']);self.assertEqual(receipt['failure_stage'],'TRUST_WRITES')
+
 if __name__=='__main__':unittest.main()

@@ -5,6 +5,77 @@ Status: PE-7.1 COMPLETE/PASS; independent focused recheck ACCEPT. Repository imp
 The final governance disposition below supersedes preparation-time status and next-action labels.
 Earlier narratives remain historical evidence, including the original independent REJECT.
 
+## Supplemental overnight terminal and delivery readiness correction
+
+PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED; no production execution.
+Exact instructions, owner-directed correction-only C20 disposition, original new
+operator receipt and public artifact identities are retained in
+[pe73-overnight-engineering.json](../governance/pe7/pe73-overnight-engineering.json).
+This is supplementary evidence, not a rewrite of any original instruction.
+
+The operator-supplied owner/admin ID and five explicit operations were followed by
+the generic failure before the backend-port prompt. The underlying native exception
+and release SHA were not in that receipt. Source and faithful fixtures establish
+the non-seekable buffered r+ defect; actual production exception is not claimed.
+The previous absent-installer incident remains a distinct preserved historical event.
+See [corrected operator procedure](PE73_REMAINING_DELIVERY.md#current-terminal-input-correction-and-readiness-handoff).
+
+Implemented: separate safe TTY streams/no-create-or-truncate writer; hidden-input
+fallback refusal; per-field validation before persistence; sanitized stage/source/
+write-attempt metadata; preservation of original public refusal codes; accurate raw
+operation interruption; frontend URL/port fail-fast checks; CSR read/size checks
+before CA initialization. Existing CA cryptographic checks remain unchanged and
+are not claimed to precede CA creation. No actor/operation scope or grant is inferred.
+
+Final focused affected selection: test_pe73_completion, test_pe73_ha_provision, test_pe73_ca_custody, test_pe73_pi3_provision_environment.ActualAPIWindowsTests.
+173 executed, 173 passed;0 failures,0 errors,0 skips,0 class skips.
+Initial targeted66 passed; final173 includes those boundaries and real existing
+crypto/API/custody/provisioning fixtures. Counts are direct complete unittest results,
+with tested source/package hashes frozen before/after. Established bundled Windows
+Python -B stdin harness, repository cwd, shell-free Git PATH, HIOC_TEST_SHELL cleared,
+sys.path[:0]=['tests','pi4/lib']; existing named immutable historical replay unchanged.
+No full regression or broad discovery. This exception is explicit for this bounded
+PE-7.3 correction only; original C20 and prior457/4038 evidence remain untouched.
+
+New coverage exercises actual policy_input through real TextIOWrapper/buffer classes
+on non-seekable isatty fixtures (not a mocked policy_input); actual getpass fallback
+warning before echo/stdin, EOF/interruption/missingTTY, blank/duplicate/invalid
+operations, numeric/port/origin validation, before-write refusal, retained partial
+write, no retry, stage/source flag reset, and missing CSR before CA init. Windows
+provides no local POSIX openpty; fixtures cannot prove Linux termios/no-echo restoration
+or native PI3 behavior. No Pi was accessed. Initial development failures exposed
+an early blank-input helper incompatibility and a Windows-path-only signer fixture;
+consumer-owned blank validation and the fixture were corrected, preserving the
+original operation-denial assertion rather than weakening it.
+
+Independent delivery/source and input-safety agents reviewed actual final code/tests.
+Findings resolved: numeric wrapper swallowing Blocked(ValueError); EOF classification;
+TTY writer truncation flags; raw mutation interruption mislabeled input; late invalid
+frontend port; CSR pre-read ordering. Re-review ACCEPT, with native limitations and
+current-invocation flag scope explicit. All22 package members/source/Git blobs matched.
+No additional demonstrated blocker in the existing nine-operation architecture.
+
+Engine/profile historical environments, original contract/amendments, custody,
+publisher, maintenance provider/controller,13 deployed payloads and accepted
+transaction/baseline/scheduler remain exact baseline bytes. Current provisioner smoke
+pin follows the corrected successor; historical pin2594d985 remains exact. Only two
+current documentation rows in39 successor bindings refresh;449 protected identities
+remain unchanged. Fresh native identity/SSH/trust/HA/consumer checks still fail closed.
+
+Runner SHA256 `161bfe35db6050628e0eaed6fe112ac39b839712e0bb80b9397259aa65ef5f30`.
+Provisioner SHA256 `a31231e00e67d8234615d564492315c2a2d272b48bbda67db501bba68cea3a06`.
+Manifest SHA256 `604cfbae92f09d63815c061a760ebab10e0d65530771e5eda8c863f736b59f00`.
+Archive SHA256 `c38e740733d93f6093bb5bfdcb4580b4375ed011d6d94f66da63a568614dbe18`.
+
+The separately authorized parallel-frontier examination and practical worksheets
+are in [HIOC_ENGINEERING_READINESS_WORKSHEETS.md](HIOC_ENGINEERING_READINESS_WORKSHEETS.md).
+They distinguish development/integration/delivery/activation/acceptance. No additional
+future executable candidate met every conditional gate: some components already
+exist; others require unselected source/schema/policy or native/entry evidence.
+No speculative code, duplicate framework or future-phase branch was manufactured.
+PE-7.4/5/6 worksheets, PE-8/9 proposed interfaces, retention decisions and the complete
+remaining-project frontier are preparation only. No future interface is adopted.
+
 ## Remaining-delivery sealed-environment compatibility correction
 
 PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED.

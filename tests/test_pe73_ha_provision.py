@@ -287,4 +287,110 @@ class GeneratedNativeTLSLoopbackTests(unittest.TestCase):
                 thread.join(5);self.assertFalse(thread.is_alive())
                 self.assertEqual(outcomes,[p.spki(p.certificates(chain)[0])])
 
+
+class NonSeekableTerminal(__import__('io').RawIOBase):
+    """Faithful text-I/O boundary, never substitutes policy_input itself."""
+    def __init__(self,data=b'',sink=None,tty=True):
+        super().__init__();self.data=data;self.position=0;self.sink=sink;self.tty=tty
+    def readable(self):return self.sink is None
+    def writable(self):return self.sink is not None
+    def seekable(self):return False
+    def isatty(self):return self.tty
+    def readinto(self,buffer):
+        raw=self.data[self.position:self.position+len(buffer)];buffer[:len(raw)]=raw;self.position+=len(raw);return len(raw)
+    def write(self,raw):self.sink.extend(raw);return len(raw)
+
+
+def terminal_fixture(answers,*,tty=True):
+    import io
+    answers=iter(answers);calls=[];sink=bytearray()
+    def opened(path,mode,encoding):
+        if path!='/dev/tty' or encoding!='utf-8':raise AssertionError('UNEXPECTED_TERMINAL_SCOPE')
+        calls.append(mode)
+        if mode=='r':
+            answer=next(answers)
+            if isinstance(answer,BaseException):raise answer
+            return io.TextIOWrapper(io.BufferedReader(NonSeekableTerminal(answer.encode(),tty=tty)),encoding='utf8')
+        if mode=='w':return io.TextIOWrapper(io.BufferedWriter(NonSeekableTerminal(sink=sink,tty=tty)),encoding='utf8')
+        raise io.UnsupportedOperation('File or stream is not seekable.')
+    return opened,calls,sink
+
+
+@contextlib.contextmanager
+def terminal_boundary(opened):
+    """Actual non-seekable Python buffers; descriptor API is a no-write facade."""
+    import os
+    def descriptor(path,flags):
+        if path!='/dev/tty' or flags & (os.O_CREAT|os.O_TRUNC):raise AssertionError('UNSAFE_TERMINAL_OPEN')
+        return 77
+    with patch('builtins.open',side_effect=opened),patch.object(q.os,'open',side_effect=descriptor) as native_open,patch.object(q.os,'fdopen',side_effect=lambda fd,mode,encoding:opened('/dev/tty',mode,encoding)),patch.object(q.os,'O_CLOEXEC',0,create=True),patch.object(q.os,'O_NOFOLLOW',0,create=True):
+        yield native_open
+
+
+class TerminalInputTests(unittest.TestCase):
+    def test_original_random_access_mode_rejected_by_faithful_fixture(self):
+        import io
+        raw=NonSeekableTerminal(sink=bytearray())
+        with self.assertRaises(io.UnsupportedOperation):io.BufferedRandom(raw)
+    def test_real_policy_helper_reads_nonseekable_streams_and_trims_whitespace(self):
+        opened,calls,sink=terminal_fixture(['  12345  \n'])
+        with terminal_boundary(opened):self.assertEqual(q.policy_input('Reserved fixture port'),'12345')
+        self.assertEqual(calls,['r','w']);self.assertEqual(sink,b'Reserved fixture port: ')
+    def test_policy_eof_and_empty_and_oversized_fail_closed(self):
+        for answer,code in [('', 'OPERATOR_INPUT_EOF'),('   \n','EXPLICIT_POLICY_INPUT_REQUIRED'),('x'*4097,'EXPLICIT_POLICY_INPUT_REQUIRED')]:
+            opened,_,_=terminal_fixture([answer])
+            with self.subTest(code=code),terminal_boundary(opened),self.assertRaisesRegex(q.Blocked,code):q.policy_input('Fixture')
+    def test_missing_inaccessible_and_nonseekable_open_have_public_code_only(self):
+        import io
+        for failure in (FileNotFoundError('PRIVATE_PATH'),PermissionError('PRIVATE_VALUE'),io.UnsupportedOperation('PRIVATE_IO_DETAIL')):
+            with self.subTest(error=type(failure).__name__),patch('builtins.open',side_effect=failure),self.assertRaisesRegex(q.Blocked,'CONTROLLING_TERMINAL_IO_UNAVAILABLE') as caught:q.policy_input('Fixture')
+            self.assertNotIn('PRIVATE',str(caught.exception))
+    def test_non_tty_is_rejected_before_prompt_write(self):
+        opened,_,sink=terminal_fixture(['fixture\n'],tty=False)
+        with terminal_boundary(opened) as native_open,self.assertRaisesRegex(q.Blocked,'CONTROLLING_TERMINAL_REQUIRED'):q.policy_input('Fixture')
+        native_open.assert_not_called()
+        self.assertFalse(sink)
+    def test_policy_interrupt_and_encoding_are_sanitized(self):
+        for failure,code in [(EOFError(),'OPERATOR_INPUT_EOF'),(KeyboardInterrupt(),'OPERATOR_INPUT_INTERRUPTED'),(UnicodeError('PRIVATE_BYTES'),'POLICY_INPUT_ENCODING_INVALID')]:
+            opened,_,_=terminal_fixture([failure])
+            with terminal_boundary(opened),self.assertRaisesRegex(q.Blocked,code):q.policy_input('Fixture')
+    def test_private_getpass_warning_cannot_reach_visible_fallback(self):
+        import warnings
+        events=[]
+        def fallback(label):
+            warnings.warn('PRIVATE_WARNING',q.getpass.GetPassWarning);events.append('ECHO_WOULD_OCCUR');return 'PRIVATE_VALUE'
+        with patch.object(q.getpass,'getpass',side_effect=fallback),self.assertRaisesRegex(q.Blocked,'PRIVATE_CONTROLLING_TERMINAL_UNAVAILABLE'):q.private_input('Hidden fixture: ')
+        self.assertFalse(events)
+    def test_private_input_preserves_passphrase_spaces_and_never_prints_value(self):
+        with patch.object(q.getpass,'getpass',return_value='  PRIVATE_FIXTURE  '),patch('builtins.print') as output:
+            self.assertEqual(q.private_input('Hidden fixture: '),'  PRIVATE_FIXTURE  ')
+        output.assert_not_called()
+    def test_private_eof_interrupt_and_access_failures(self):
+        for error,code in [(EOFError(),'OPERATOR_INPUT_EOF'),(KeyboardInterrupt(),'OPERATOR_INPUT_INTERRUPTED'),(PermissionError('SECRET'),'PRIVATE_CONTROLLING_TERMINAL_UNAVAILABLE')]:
+            with patch.object(q.getpass,'getpass',side_effect=error),self.assertRaisesRegex(q.Blocked,code):q.private_input('Hidden fixture: ')
+    def test_private_oversized_is_rejected_without_echo(self):
+        for answer in ('x'*4097,):
+            with patch.object(q.getpass,'getpass',return_value=answer),self.assertRaisesRegex(q.Blocked,'EXPLICIT_PRIVATE_INPUT_REQUIRED'):q.private_input('Hidden fixture: ')
+
+
+class FrontendOriginInputTests(unittest.TestCase):
+    def test_invalid_frontend_ports_and_brackets_fail_at_plan_validation(self):
+        for origin in ('https://ha.example:banana','https://ha.example:0','https://ha.example:65536','https://[broken'):
+            value=plan();value['frontend_origin']=origin
+            with self.subTest(origin=origin),self.assertRaisesRegex(q.Blocked,'APPROVED_EXISTING_HTTPS_FRONTEND_REQUIRED'):q.validate_plan(value)
+    def test_default_and_valid_explicit_frontend_ports_remain_supported(self):
+        for origin in ('https://ha.example','https://ha.example:443','https://ha.example:8123'):
+            value=plan();value['frontend_origin']=origin;self.assertIs(q.validate_plan(value),value)
+
+
+class PrivateFallbackTests(unittest.TestCase):
+    def test_actual_getpass_fallback_warning_stops_before_stdin_or_echo(self):
+        import io
+        stream=io.StringIO();stdin=Mock();stdin.readline.side_effect=AssertionError('VISIBLE_FALLBACK_READ')
+        def fallback(label):return q.getpass.fallback_getpass(label,stream)
+        with patch.object(q.getpass,'getpass',side_effect=fallback),patch.object(q.getpass.sys,'stdin',stdin),self.assertRaisesRegex(q.Blocked,'PRIVATE_CONTROLLING_TERMINAL_UNAVAILABLE'):q.private_input('Hidden fixture: ')
+        self.assertEqual(stream.getvalue(),'');stdin.readline.assert_not_called()
+    def test_empty_private_answer_retains_consumer_owned_validation(self):
+        with patch.object(q.getpass,'getpass',return_value=''):self.assertEqual(q.private_input('Hidden fixture: '),'')
+
 if __name__=='__main__':unittest.main()

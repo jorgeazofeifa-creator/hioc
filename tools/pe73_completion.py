@@ -18,6 +18,16 @@ SCHEDULER='3f56b904fc1dd40ccbfa3fdd61cb910c4d215e9ac28a9bf2dcdf3721c73b62a9'
 AMENDMENT='PE73_FULL_INVENTORY_ASSET_AUTHORIZATION_V1'
 ACCEPTANCE='ACCEPTED_20f7f4c64fd32865f006ecfb2135ae6bbcada16c'
 
+# Public diagnostic milestones only, never operator inputs or private state.
+_STAGE='ENTRY'
+_SOURCE_VERIFIED=False
+_PERSISTENCE_ATTEMPTED=False
+def stage(name,*,persistence=False):
+    global _STAGE,_PERSISTENCE_ATTEMPTED
+    _STAGE=name
+    if persistence:_PERSISTENCE_ATTEMPTED=True
+
+
 class Stop(ValueError):pass
 def require(value,code):
     if not value:raise Stop(code)
@@ -182,22 +192,39 @@ def private(q,binding,role):
     return files,plan,value,fs
 
 def plan(q):
-    """Local policy values only; no repeated architecture choice or approvals."""
+    """Local explicit policy only. Validate each field before any persistent write."""
     ask=q.policy_input
-    actor=getpass.getpass('Approved human HA operator ID (hidden): ').strip()
-    operations=[x.strip() for x in getpass.getpass('Explicit permitted operations (get,create,update,result,availability_status; hidden): ').split(',')]
+    stage('ACTOR_INPUT');actor=q.private_input('Approved human HA operator ID (hidden): ').strip()
+    require(re.fullmatch('[A-Za-z0-9_-]{1,128}',actor),'ACTOR_OPERATION_INVALID')
+    stage('OPERATIONS_INPUT')
+    operations=[x.strip() for x in q.private_input('Explicit permitted operations (get,create,update,result,availability_status; hidden): ').split(',')]
     require(bool(operations) and len(set(operations))==len(operations) and set(operations)<=set(q.POPULATION_SCOPES),'EXPLICIT_ACTOR_OPERATIONS')
+    def number(label,milestone,low,high):
+        stage(milestone)
+        text=ask(label)
+        try:value=int(text)
+        except ValueError:raise Stop('POLICY_INTEGER_INVALID') from None
+        require(low<=value<=high,'POLICY_INTEGER_OUT_OF_RANGE')
+        return value
+    backend_port=number('Reserved disabled product port','BACKEND_PORT_INPUT',1024,65535)
+    guard_port=number('Temporary observer port','GUARD_PORT_INPUT',1024,65535)
+    require(guard_port!=backend_port,'EXPLICIT_DISTINCT_PRIVATE_PORTS_REQUIRED')
+    subjects={}
+    for name,label in [('ca_name','Approved offline CA subject label'),('server_name','Approved server subject label'),('client_name','Approved HA client subject label')]:
+        stage('SUBJECT_INPUT');subjects[name]=ask(label)
+        require(1<=len(subjects[name])<=64 and all(32<=ord(ch)<127 for ch in subjects[name]),'EXPLICIT_CERTIFICATE_SUBJECT_REQUIRED')
+    valid_days=number('Approved certificate validity days','VALIDITY_INPUT',1,3650)
+    stage('ORIGIN_INPUT');frontend_origin=ask('Existing approved HTTPS HA frontend origin')
     issuer=uuid.uuid4().hex;name='hioc_pe73_'+secrets.token_hex(8)
     actors={actor:{op:{'scope':q.POPULATION_SCOPES[op],'amendment':AMENDMENT,'acceptance_reference':ACCEPTANCE} for op in operations}}
     value=dict(backend_address='192.168.100.252',ha_address='192.168.100.251',
-        backend_port=int(ask('Reserved disabled product port')),guard_port=int(ask('Temporary observer port')),
+        backend_port=backend_port,guard_port=guard_port,
         private_name=name,ha_parent='/config/'+name,backend_parent='/home/jazofv1/hioc/'+name,
-        ca_name=ask('Approved offline CA subject label'),server_name=ask('Approved server subject label'),
-        client_name=ask('Approved HA client subject label'),valid_days=int(ask('Approved certificate validity days')),
-        issuer=issuer,key_id='pe73_'+secrets.token_hex(8),actors=actors,
-        frontend_origin=ask('Existing approved HTTPS HA frontend origin'),reference='PE73_COMPLETION_'+uuid.uuid4().hex,
+        **subjects,valid_days=valid_days,issuer=issuer,key_id='pe73_'+secrets.token_hex(8),actors=actors,
+        frontend_origin=frontend_origin,reference='PE73_COMPLETION_'+uuid.uuid4().hex,
         toolkit='/home/jazofv1/'+ROOT.name+'/tools',helper_sha256=sha((ROOT/'tools/pe73_ha_provision.py').read_bytes()))
-    return q.validate_plan(value)
+    stage('PLAN_VALIDATION');return q.validate_plan(value)
+
 
 def transfer(operation,expected,port,payload=b''):
     require(operation in {'plan','request','bundle'} and type(port)is int and 1<=port<=65535,'TRANSFER_SCOPE')
@@ -214,23 +241,33 @@ def transfer(operation,expected,port,payload=b''):
     return result.stdout
 
 def prepare_backend(q,binding):
+    stage('PREPARATION_ASSESSMENT')
     assess_backend(q,binding)  # Fresh admission, not a retry inferred from session absence.
     require(not (ROOT/'session').exists(),'EXISTING_SESSION_NO_RETRY')
-    value=plan(q);c=module('pe73_ca_custody');values=c.runtime_material(q,value)
+    value=plan(q);c=module('pe73_ca_custody')
+    stage('RUNTIME_MATERIAL_CREATION');values=c.runtime_material(q,value)
+    stage('SESSION_CREATION',persistence=True)
     context(binding,create=dict(parent=value['backend_parent'],plan_sha256=sha(canonical(value)),reference=value['reference'],ssh_port=None))
-    files,_=q.create_parent(binding,'backend',value['private_name']);c.write_new(files,values)
+    stage('PRIVATE_PARENT_CREATION',persistence=True)
+    files,_=q.create_parent(binding,'backend',value['private_name'])
+    stage('TRUST_WRITES',persistence=True);c.write_new(files,values)
     return result('PASS_PI3_TRUST_REQUEST_PREPARATION')
 
 def ha_request(q,binding,expected):
+    stage('CLIENT_REQUEST_ADMISSION')
     require(not (ROOT/'session').exists(),'EXISTING_SESSION_NO_RETRY')
-    text=q.policy_input('Existing PI3 SSH port');require(text.isdecimal(),'SSH_PORT_REQUIRED');port=int(text)
+    stage('SSH_PORT_INPUT');text=q.policy_input('Existing PI3 SSH port')
+    require(text.isdecimal(),'SSH_PORT_REQUIRED');port=int(text)
+    require(1<=port<=65535,'SSH_PORT_INVALID')
+    stage('PUBLIC_PLAN_TRANSFER')
     raw=transfer('plan',expected,port);value=json.loads(raw)
     require(canonical(value)==raw,'TRANSFER_PLAN_CANONICAL');q.validate_plan(value)
     require(value['helper_sha256']==sha((ROOT/'tools/pe73_ha_provision.py').read_bytes()) and
         value['toolkit']=='/home/jazofv1/'+ROOT.name+'/tools','PEER_TOOLKIT_IDENTITY')
-    key,csr=q.create_request(value)
+    stage('CLIENT_REQUEST_CREATION');key,csr=q.create_request(value)
     ha_namespace(binding,value['reference'])
     fs=binding.d.native_filesystem();parent=fs._root+'/'+value['private_name']
+    stage('SESSION_CREATION',persistence=True)
     context(binding,create=dict(parent=parent,plan_sha256=sha(raw),reference=value['reference'],ssh_port=port))
     files,_=q.create_parent(binding,'ha',value['private_name'])
     require(files.parent==parent,'PRIVATE_PARENT_CHANGED')
@@ -241,6 +278,7 @@ def ha_request(q,binding,expected):
 
 def signer(q,binding,action):
     """Root reads public plan/CSRs only; emits only public issuance response."""
+    stage('PUBLIC_REQUEST_VERIFICATION')
     c=module('pe73_ca_custody')
     user_root=Path('/home/jazofv1')/ROOT.name
     index=binding.PrivateFiles(str(user_root/'session'),(1000,1000))
@@ -248,21 +286,26 @@ def signer(q,binding,action):
     require(re.fullmatch('/home/jazofv1/hioc/hioc_pe73_[0-9a-f]{16}',value['parent']),'PUBLIC_REQUEST_PARENT')
     files=binding.PrivateFiles(value['parent'],(1000,1000));value_plan=q.read_plan(files)
     require(sha(canonical(value_plan))==value['plan_sha256'] and value_plan['helper_sha256']==sha((ROOT/'tools/pe73_ha_provision.py').read_bytes()) and value_plan['toolkit']==str(user_root/'tools'),'PUBLIC_PLAN_BINDING')
+    role='server' if action=='sign-server' else 'client'
+    stage('PUBLIC_CSR_READ')
+    raw=files.read(files.parent+'/'+role+'.csr')
+    require(type(raw)is bytes and 0<len(raw)<=16384,'CSR_SIZE_INVALID')
+    if role=='client':q.validate_request(value_plan,raw)
     vault=c.vault_files(q)
-    import warnings
-    with warnings.catch_warnings():
-        warnings.simplefilter('error',getpass.GetPassWarning)
-        password=getpass.getpass('Offline CA passphrase (not stored or echoed): ').encode()
+    stage('OFFLINE_CA_PASSPHRASE_INPUT')
+    password=q.private_input('Offline CA passphrase (not stored or echoed): ').encode()
     if action=='sign-server':
         require(len(password)>=16,'CA_PASSPHRASE_MINIMUM')
+        stage('OFFLINE_CA_INITIALIZATION',persistence=True)
         c.initialize_ca(q,vault,value_plan,password)
-    role='server' if action=='sign-server' else 'client'
-    raw=files.read(files.parent+'/'+role+'.csr')
+    stage('CERTIFICATE_ISSUANCE',persistence=True)
     return c.sign_request(q,vault,value_plan,password,role,raw)
 
 def delivery(q,binding,expected,verify=False):
+    stage('HA_PRIVATE_CONTEXT_VERIFICATION')
     files,value,ctx,fs=private(q,binding,'pi5')
     trust=binding.TrustSide('ha',files,binding.native_packet(files,files.parent+'/packet.json'),core_root=fs._root)
+    stage('HA_NATIVE_IDENTITY_VERIFICATION')
     proof=fs._proof
     host=binding.digest({k:proof[k] for k in ('boot_id','terminal','core_container','core','root')})
     capabilities=fs._probe.public_capabilities(proof['core_container'])
@@ -270,6 +313,7 @@ def delivery(q,binding,expected,verify=False):
     require('components/frontend/__init__.py' in approved,'LIVE_FRONTEND_SOURCE_REQUIRED')
     state=binding.NativeHAState(fs,files,files.parent+'/pe73-delivery-lease.json',value['reference'],host,approved,risk_acknowledgement=binding.RISKS)
     if verify:
+        stage('HA_TERMINAL_VERIFICATION')
         saved=json.loads(files.read(files.parent+'/ha-delivery-completion.json'))
         require(saved['manifest_sha256']==expected,'VERIFICATION_TOOLKIT_DRIFT')
         # Reuse the same proven host; no fresh lease or mutation in independent verification.
@@ -291,6 +335,7 @@ def delivery(q,binding,expected,verify=False):
             driver=binding.d.Delivery(fs,api,lambda:None,lambda _:None,lambda *_:b'',route_probe=route)
             driver.verify(j,dict(dashboard=binding.d.DASHBOARD,resource_url='/local/hioc-asset-editor.js'))
         return result('PASS_PE73_HA_INDEPENDENT_INSTALLATION_VERIFICATION',files=4,views=6,export_backup='PASS',trust='LOCAL_CERTIFICATE_PACKET_PASS_LIVE_PAIR_ACCEPTED_AT_DELIVERY')
+    stage('HA_DELIVERY_PREFLIGHT')
     require(not fs._existing,'EXISTING_HA_TRANSACTION_NO_RETRY')
     # All trust, API, route-origin and payload prerequisites are checked before first lease.
     with trust.context():pass
@@ -306,7 +351,7 @@ def delivery(q,binding,expected,verify=False):
         binding.d.artifacts(read_object)
         with binding.connect_peer(trust,value['guard_port'],value['reference']) as peer:
             packet=trust.read_packet();peer.check(packet)
-            state.acquire()
+            stage('HA_DELIVERY',persistence=True);state.acquire()
             driver=binding.native_delivery(fs,proxy,trust,peer,state,route,read_object)
             approved_plan=dict(resource_url='/local/hioc-asset-editor.js',dashboard=binding.d.DASHBOARD,
                 view=binding.d.VIEW,before_files={p:fs.snapshot(p,0o644) for p in binding.d.FILES.values()},
@@ -330,39 +375,49 @@ def result(code,**fields):
     return dict(RESULT=code,activation=False,automatic_retry=False,PI3_runtime_replaced=False,PE73='IN_PROGRESS',PE74='NOT_AUTHORIZED',STOP_REQUIRED=True,**fields)
 
 def run(action,expected):
-    toolkit(expected)
+    global _SOURCE_VERIFIED
+    stage('IMMUTABLE_TOOLKIT');toolkit(expected);_SOURCE_VERIFIED=True
     role='ca' if action.startswith('sign-') else 'pi5' if action in {'ha-request','ha-complete','deliver-ha','verify-ha'} else 'pi3'
-    q,binding=environment(role)
-    if action=='assess-backend':return assess_backend(q,binding)
+    stage('ISOLATED_ENVIRONMENT');q,binding=environment(role)
+    if action=='assess-backend':
+        stage('PREPARATION_ASSESSMENT');return assess_backend(q,binding)
     if action=='prepare-backend':return prepare_backend(q,binding)
     if action=='ha-request':return ha_request(q,binding,expected)
     if action.startswith('sign-'):return signer(q,binding,action)
     if action in {'deliver-ha','verify-ha'}:return delivery(q,binding,expected,action=='verify-ha')
+    stage('PRIVATE_CONTEXT_VERIFICATION')
     files,value,ctx,fs=private(q,binding,'pi5' if role=='pi5' else 'pi3')
     if action.startswith('pipe-'):
         require(not sys.stdout.isatty(),'PRIVATE_PIPE_ONLY')
         if action=='pipe-request':
-            raw=sys.stdin.buffer.read(16385);q.validate_request(value,raw);files.provision(files.parent+'/client.csr',raw)
+            raw=sys.stdin.buffer.read(16385);q.validate_request(value,raw)
+            stage('PUBLIC_CSR_IMPORT',persistence=True);files.provision(files.parent+'/client.csr',raw)
             return {'RESULT':'PASS_PUBLIC_CSR_IMPORTED'}
         raw=files.read(files.parent+'/plan.json') if action=='pipe-plan' else q.export_bundle(files,binding)
         sys.stdout.buffer.write(raw);sys.stdout.buffer.flush();return None
     if action.startswith('import-'):
         require(not sys.stdin.isatty(),'PUBLIC_SIGNER_PIPE_REQUIRED')
+        stage('PUBLIC_CERTIFICATE_IMPORT',persistence=True)
         module('pe73_ca_custody').accept_public(q,binding,files,value,action[7:],sys.stdin.buffer.read(LIMIT+1).rstrip(b'\n'))
         return result('PASS_PUBLIC_CERTIFICATE_IMPORTED')
-    if action=='complete-backend':return module('pe73_ca_custody').finish_runtime(q,binding,files,value)
-    if action=='ha-complete':return q.finish_ha(files,transfer('bundle',expected,ctx['ssh_port']),binding,fs._root)
+    if action=='complete-backend':
+        stage('BACKEND_TRUST_COMPLETION',persistence=True);return module('pe73_ca_custody').finish_runtime(q,binding,files,value)
+    if action=='ha-complete':
+        bundle=transfer('bundle',expected,ctx['ssh_port'])
+        stage('HA_TRUST_COMPLETION',persistence=True);return q.finish_ha(files,bundle,binding,fs._root)
     require(action=='guard-backend','ACTION_SCOPE')
     trust=binding.TrustSide('backend',files,binding.native_packet(files,files.parent+'/packet.json'))
     state=binding.NativeBackendState(files,files.parent+'/pe73-delivery-lease.json',value['reference'],SCHEDULER,risk_acknowledgement=binding.RISKS)
     # Read-only native prerequisites are established before creating the observer lease.
     binding.current_runtime()
     with trust.context():pass
-    state.acquire();print('PE73_GUARD=WAITING_FOR_ONE_AUTHENTICATED_PI5_SESSION',file=sys.stderr,flush=True)
+    stage('FINITE_OBSERVER',persistence=True);state.acquire();print('PE73_GUARD=WAITING_FOR_ONE_AUTHENTICATED_PI5_SESSION',file=sys.stderr,flush=True)
     binding.serve_guard(trust,state,value['guard_port'])
     return result('PASS_FINITE_PE73_TRUST_GUARD')
 
 def main():
+    global _STAGE,_SOURCE_VERIFIED,_PERSISTENCE_ATTEMPTED
+    _STAGE='ENTRY';_SOURCE_VERIFIED=False;_PERSISTENCE_ATTEMPTED=False
     parser=argparse.ArgumentParser();parser.add_argument('action',choices=('assess-backend','prepare-backend','ha-request','sign-server','import-server','sign-client','import-client','complete-backend','ha-complete','guard-backend','deliver-ha','verify-ha','pipe-plan','pipe-request','pipe-bundle'))
     parser.add_argument('--manifest-sha',required=True);args=parser.parse_args()
     try:
@@ -371,7 +426,12 @@ def main():
         return 0
     except BaseException as error:
         code=str(error) if type(error).__name__ in {'Stop','Blocked','QualificationError','Failure'} and re.fullmatch('[A-Z][A-Z0-9_]{0,127}',str(error)) else 'INPUT_IDENTITY_CAPABILITY_OR_UNCERTAIN_OPERATION'
-        print(canonical(result('FAIL_STOP_PE73_COMPLETION',action=args.action,failure_code=code,retained_state='PRESERVED_NO_AUTOMATIC_RECOVERY')).decode())
+        if isinstance(error,KeyboardInterrupt):code='OPERATOR_INTERRUPTED'
+        if isinstance(error,EOFError):code='OPERATION_EOF'
+        print(canonical(result('FAIL_STOP_PE73_COMPLETION',action=args.action,failure_code=code,
+            failure_stage=_STAGE,package_manifest_sha256=args.manifest_sha if re.fullmatch('[0-9a-f]{64}',args.manifest_sha) else None,
+            source_identity_verified=_SOURCE_VERIFIED,persistent_mutation_attempted=_PERSISTENCE_ATTEMPTED,
+            retained_state='PRESERVED_NO_AUTOMATIC_RECOVERY')).decode())
         return 1
 
 if __name__=='__main__':raise SystemExit(main())

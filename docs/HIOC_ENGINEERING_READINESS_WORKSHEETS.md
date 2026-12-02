@@ -1,0 +1,383 @@
+# HIOC Engineering Readiness Worksheets
+
+Status: PREPARATION ONLY. Engineering-development authority is distinct from
+integration readiness, production delivery, functional activation and formal
+acceptance. This document changes none of those lifecycle states. In particular,
+PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
+PRODUCTION_EXECUTION=NOT_AUTHORIZED; AUTOMATIC_RETRY=DISABLED.
+
+The original instructions in the supplemental overnight and parallel engineering
+authorizations remain authoritative and are not replaced by these worksheets.
+No production values, operating credentials, approved Assets, profiles, recipients,
+thresholds, schema changes or interfaces are approved by preparing this document.
+
+## Authority and evidence interpretation
+
+Baseline source references below are exact locations at
+5b8b8f91e432d8720a23396dc1b9a92bfed5477c. Later additions can change line numbers;
+the named source sections and immutable baseline still identify the authority.
+
+- docs/PE7_EXPECTED_AVAILABILITY_IMPLEMENTATION_CONTRACT.md:927–1049:
+  exact transitions, C01–C24 acceptance matrix and checkpoint sequence.
+- docs/PE7_FULL_INVENTORY_AUTHORIZATION_AMENDMENT.md:1–78:
+  accepted operation-specific population grants, explicit actors, strong creation,
+  writer-guard reauthorization and unchanged trust requirements.
+- docs/HIOC_MASTER_PLAN.md:2594–2654: PE-7 through PE-10 and preserved work.
+- docs/HIOC_MASTER_PLAN.md:5850–5909: status vocabulary, deferred hardening and
+  dependency relationships; no future item becomes current merely by being listed.
+- docs/PE73_REMAINING_DELIVERY.md:223–525: existing nine delivery operations.
+
+REPOSITORY_FACT means a fact read from source or retained committed evidence.
+OPERATOR_SUPPLIED remains the classification of production observations.
+PROPOSED means a design/worksheet recommendation awaiting the applicable decision.
+UNKNOWN means a material production or policy fact has not been established.
+Local fixtures are not production acceptance and public hashes are not permission.
+
+## 1. PE-7.3 remaining-delivery acceptance checklist
+
+Use the existing generated operator commands from PE73_REMAINING_DELIVERY.md;
+this checklist is not another deployment framework or authority to run them.
+Before any future preparation attempt, review the actual failure receipt and
+retained-state admission evidence under the corrected immutable package. No
+absence-of-session inference alone establishes safety. No instruction here repeats
+the completed PI3 13-artifact delivery or changes its promoted baseline/scheduler.
+
+| Operation | Target and boundary | Existing expected success evidence | Persistent state and stop rule |
+| --- | --- | --- | --- |
+| 1 prepare-backend | PI3 jazofv1, UID/GID1000; no sudo | PASS_PI3_TRUST_REQUEST_PREPARATION, exit0, correct immutable package/environment and validated explicit inputs | New private runtime plan/server key/CSR/assertion material and session only. No CA issuance. Any existing/partial/uncertain state stops; never retry automatically. |
+| 2 sign-server/import-server | PI3 manual root signing, separate UID1000 import | Both pipeline statuses0; PASS_PUBLIC_CERTIFICATE_IMPORTED; public response bound to exact plan/CSR/chain | Root-only encrypted offline CA and server issuance; importer gets public material only. Existing or uncertain issuance/import stops, no blind repeat. |
+| 3 ha-request | PI5 Terminal root using its existing isolated environment | PASS_PI5_LOCAL_CLIENT_KEY_REQUEST, exit0; exact authenticated PI3 source/plan transfer | Client key remains local to PI5; only public CSR transferred. Any lost acknowledgement or partial state stops. |
+| 4 sign-client/import-client | PI3 manual root signing and UID1000 importer | Both pipeline statuses0; PASS_PUBLIC_CERTIFICATE_IMPORTED; same plan/CA and exact stored client CSR | No client private key transfer. No repeat after uncertain signing/import. |
+| 5 complete-backend | PI3 jazofv1 | PASS_RUNTIME_DISABLED_TRUST_COMPLETION, exit0; matching public chains, pins and independent scope | Inactive backend packet/transfer bundle only; no product service activation or runtime payload replacement. |
+| 6 ha-complete | PI5 Terminal root | PASS_HA_DISABLED_TRUST_PROVISIONING, exit0; local key matches received chain and accepted scope | Inactive local trust packet; no configuration.yaml edit, integration reload or restart. |
+| 7 guard-backend | PI3 jazofv1, finite foreground observer | WAITING_FOR_ONE_AUTHENTICATED_PI5_SESSION is readiness only; eventual PASS_FINITE_PE73_TRUST_GUARD and exit0 after authenticated finish | Fresh current-baseline/scheduler/process/trust checks and private observer lease. Never interpret readiness as delivery PASS, nor automatically delete lease/release consumers. |
+| 8 deliver-ha | PI5 Terminal root while the finite PI3 observer is ready | PASS_PE73_HA_DELIVERED_DISABLED, exit0; exact installed files, served editor, own resource and additive Inventory card, exports/backups | Four pinned artifacts only plus necessary private transaction records. HIOC Dashboard v2 and all six views/unrelated resources preserved. Any uncertainty stops without retry or rollback. |
+| 9 verify-ha | Separate PI5 read-only process | PASS_PE73_HA_INDEPENDENT_INSTALLATION_VERIFICATION, exit0; exact terminal journal/trust/context, installed identities/modes, exports/backups, served resource and inactive integration | Creates no lease or publication; cannot turn an incomplete journal into acceptance. Return original sanitized receipt/exit status for independent review. |
+
+All nine rows require the established source/role/filesystem/security and
+transaction checks; old PASS evidence cannot replace fresh mutation-time checks.
+Privileged CA operations cannot use the UID1000 environment. No secret values,
+private ACL contents, raw Dashboard exports or exception text belong in receipts.
+Operations7/8 are the existing coordinated pair, not recurring activation.
+
+The current exact non-secret configuration checklist is: existing frontend origin,
+backend product port, temporary observer port, certificate subject labels/validity,
+PI3 SSH port, and an explicitly approved HA actor/operation grant. Existing evidence
+determines only values actually observed or accepted; unresolved choices remain
+UNKNOWN and are entered/approved locally before dependent mutation, not invented.
+
+## 2. PE-7.4 bounded acceptance worksheet
+
+This is preparation for the existing P matrix, not authorization to migrate, edit,
+evaluate, activate or collect production evidence. PE-7.3 must first be independently
+accepted, and PE-7.4 needs separate scope/authorization. The already accepted
+repository implementation is reused; do not rebuild it or repeat historical
+qualification without a concrete source/risk reason.
+
+### Original contractual criteria (verbatim)
+
+R is the existing repository qualification/independent acceptance obligation;
+P is the separately authorized PE-7.4 bounded operator validation and independent
+review; A is PE-7.5 activation/natural evidence. The source matrix follows unchanged.
+
+| ID | Criterion / validation method | Owner |
+| --- | --- | --- |
+| C01 | Four toggle combinations; exact labels; null vs explicit OFF; discovery/classification cannot set intent. Schema/evaluator/UI fixtures and actual UI saves. | R + P |
+| C02 | Six type identifiers+null, conditional selector, invalid enum, inactive retention/restoration, manufacturer separate. | R + P |
+| C03 | Strong creation, weak/duplicate/ambiguous/orphan, explicit create, no rendering writes/merges; IP/rediscovery persistence. | R + P |
+| C04 | Exact 1.0/2.0 dispatch, policy-only records, text metadata preservation, PE-6 compatibility projection/provenance, unsupported-version refusal. | R + P |
+| C05 | Migration/backup/hash/modes/owner, pre/post-replace interruption, fsync/status uncertainty, explicit rollback after edits and epoch ABA replay. | R + P |
+| C06 | Reload/backend/integration restart; no queued writes, initialization or migration; unavailable/loading never saved OFF. | R + P |
+| C07 | HA context identity+active/admin+allowlist, null/system/deactivated/forged user rejected; real connection-context behavior on installed HA. | R + P |
+| C08 | Wrong/revoked TLS cert/key/audience/issuer/signature/actor ACL rejected; no fallback or token leakage. | R + P |
+| C09 | Closed bodies/responses, duplicate/extra fields, size/depth/type limits, forbidden shell/path/profile/private-field operations. | R + P |
+| C10 | Revision conflicts, idempotent same request, changed-payload replay, expiry, quota/capacity, restart and COMMIT_UNKNOWN reconciliation; one application. | R + P |
+| C11 | Origin/CSRF-equivalent and unauthorized/cross-origin denial; no direct browser write/CORS or shared-service-credential-as-person. | R + P |
+| C12 | T01..T14 verify persisted fields, E state, incident/N effects, source gates and truthful UI. | R + P |
+| C13 | Strict observations/profiles; freshness and grace boundary; future/backward clocks; duplicates/same snapshot/out-of-order/source epoch reset. | R + P + A |
+| C14 | Source failure/incomplete/missing/stale, lease expiry and passive absence never create physical outage; conflict explicit. | R + P |
+| C15 | Strong HA mapping/entity membership, state scope, missing/denied/stale HA, minimal capture and no private state leakage. | R + P |
+| C16 | Qualified negative count AND grace; distinct positives for recovery; stale/no-candidate freeze; intentionally intermittent OFF. | R + P + A |
+| C17 | Multiple concurrent Assets, stable episode/dedup, flapping, suppression/re-enable not recovery, legacy incidents/history preserved. | R + P |
+| C18 | Warning mapping/no infrastructure escalation; start/recovery gating, durable event IDs/receiver dedup, OFF race and actual recipient delivery. | R + P + A |
+| C19 | Backend ACK vs draft/conflict/error, applied revision separate; no unrelated private fields in shared HA state; layout/theme/resource and storage-mode delivery. | R + P |
+| C20 | Asset/inventory/PE-4/PE-5/PE-6/cross-phase/privacy/schema/incident/notification/Dashboard/release regression plus full established native suite for source implementation. | R |
+| C21 | Complete eight-category captures, same-observation owner/group/mode/type/device/inode/link/size/time and required ancestors; no omissions/truncation. | P + A |
+| C22 | Exact source/job/lock/schedule identities; overlap, missed cycle, expiry/restart; >=3 consecutive natural cycles and output/notification identities. | R + A |
+| C23 | Old records/receipts immutable; no public inventory/MQTT drift, unauthorized producer/port/service/projection/write. | R + P + A |
+| C24 | Original receipt byte hash, release/tool/dependency identity, authorization, primary/protected outcomes and exact allowed differences; independent ACCEPT before closure. | P + A + PE-7.6 |
+
+### Practical evidence allocation (worksheet, not new criteria)
+
+| Rows | Evidence to prepare before separately authorized execution | Work remaining outside PE-7.4 |
+| --- | --- | --- |
+| C01–C04 | Approved bounded Asset/device identities; exact schema/epoch/store/record revisions; actual Dashboard saved values and provenance; explicit creation and compatibility evidence | No implicit bulk enrollment, identity merging or migration authority. |
+| C05–C06 | Exact pre-migration backup/status identities, permitted writes, interruption/uncertainty disposition and explicit restore boundary; restart scope that preserves unrelated HA | Fault/restart actions need their own approved safe scope; a fixture is not a native result. |
+| C07–C11 | Real HA actor/context and independent grants, refusal cases, revision/replay receipts and origin controls; sanitized records only | Do not expose or handle production secrets in repository evidence; do not weaken trust for testability. |
+| C12 | One line per T01–T14 using the form below, including expected persisted, evaluation, incident and notification effects | No blanket approval for all Assets or out-of-scope writes. |
+| C13–C17 | Approved source/mapping/profile revisions and numeric qualification bounds, actual source-quality/time evidence, per-Asset episode continuity and exact write permissions | Natural recurring behavior belongs to A where specified; no inference of outage from missing/stale evidence. |
+| C18–C19 | UI ACK/draft/conflict behavior, applied revision and existing shared notification path; exact authorization for any outbox/delivery observation | Actual notification activation/delivery remains within its approved P/A scope; no unsolicited production messages. |
+| C20 | References to applicable accepted repository evidence and precise change/risk analysis | The focused exception for the bounded PE-7.3 correction is not a blanket exception for future product changes. Any future validation-policy conflict must be resolved explicitly. |
+| C21 | Eight-category before/after capture plan with same-observation security/ancestors, completeness and independent outcomes | No later unbound inspection can manufacture missing historical evidence. |
+| C22 | Existing exact schedule/lock/source identity and overlap/missed-cycle/restart fixture references | PE-7.5 owns the required natural-cycle operational evidence. No activation now. |
+| C23–C24 | Historical artifact protection; original receipt bytes/digest, release/tool identities, permission bindings and independent adjudication | Final PE-7.6 closure follows accepted evidence; no historical receipt rewrite. |
+
+### Original contractual transitions (verbatim)
+
+## 11. Exact operator transitions
+
+P = persisted policy/revision; E = evaluation; I = incident; N = notification.
+Each row includes saved-state UI and applicable evidence; all writes require section 5/6.
+
+| ID | Transition | Persistent/effective state | Incident/notification effect | Evidence and Dashboard response |
+| --- | --- | --- | --- | --- |
+| T01 | Unconfigured -> Expected ON | true, revision+1; new E baseline | No instant outage/N | Strong attachment/profile and new samples; show ON, pending evaluation. |
+| T02 | Unconfigured -> explicit OFF | false, revision+1; NOT_MONITORED | No new case/N | Authorized save; show saved OFF distinct from unset. |
+| T03 | OFF -> ON with fresh positive | true; AVAILABLE if no open case | Open case RECOVERING until required positives; no instant resolved | Qualified positive; show evidence scope and application revision. |
+| T04 | OFF -> ON stale/missing | true; STALE/UNKNOWN | No new outage/recovery/N | Show ON and specific missing/stale evidence reason. |
+| T05 | ON -> OFF healthy | false; NOT_MONITORED | Policy event only, N none | Show OFF, never device recovered. |
+| T06 | ON -> OFF open case | false; freeze I, OPERATOR_DISABLED | Keep episode/history; cancel unsent PE-7 N | Show OFF plus retained suspended case, not reconnected. |
+| T07 | OFF -> ON suspended case | true; reset qualification baseline | Resume same episode; no duplicate start/reopen | New samples required; show resumed/pending. |
+| T08 | Infrastructure OFF/null -> ON | true, retained type/null; expected unchanged | No case/severity/N change | Show selector and explicit Unassigned if null. |
+| T09 | Infrastructure ON -> OFF | false, type retained inactive; expected unchanged | No case/N change | Hide selector, no effective infrastructure designation. |
+| T10 | Type changed while ON | enum/null, toggles unchanged | No case/severity/N change | Backend-confirmed saved type, operator provenance. |
+| T11 | Infrastructure re-enabled | true, retained type restored | No expected-policy/case/N change | Show restored type visibly. |
+| T12 | IP changes, same ID | Policy unchanged; refresh address evidence | Same key/history, no duplicate | Strong binding recheck; settings unchanged. |
+| T13 | Identity ambiguous/rotated | Preserve old Asset; UNKNOWN_IDENTITY | Freeze qualification; no recovery/new outage/N | Block unsafe ON/create; allow existing OFF; no migration. |
+| T14 | Two sessions conflict | First matching revision commits; second 409 | Committed policy applied once | Conflict + last confirmed value; reload/reapply explicitly. |
+
+
+
+### Per-transition record form
+
+For each T01–T14, prepare an UNEXECUTED row recording: exact criterion/transition;
+approved Asset/device and source/profile/mapping references; authority and allowed
+writes; before/after schema/epoch/store/record revisions; actual saved UI state;
+evaluation/incident/notification expectation from the original row; actual result
+and process exit; original sanitized receipt identity; protected captures/security/
+differences and independent disposition. Private values stay in their authorized
+private evidence location. An empty field remains UNKNOWN, not PASS.
+
+These are evidence-recording labels, not a new runtime schema or new acceptance
+gate. Known primary failure is FAIL; missing mandatory evidence is
+INSUFFICIENT_EVIDENCE. Preserve independent primary/protected failures separately.
+Existing independently authorized PE-5 writes require exact adjudication if they
+change protected state; there is no automatic producer exemption or scheduler stop.
+
+No production case/authorization/profile/Asset selection is prefilled here.
+
+## 3. PE-8 functional-impact interface proposal
+
+PROPOSED ONLY; no runtime schema, source permission, relationship type, endpoint,
+collector or production claim is adopted. Approved roadmap requirement:
+docs/HIOC_MASTER_PLAN.md:2606–2609 maps HA automations/scripts/scenes/triggers/entities/
+Assets to operator-visible functional impact. PE-8 owns functional relationships;
+it does not assert the technical failure cause owned by PE-9.
+
+### Candidate component boundaries
+
+| Component | Proposed input/output responsibility | Existing reuse and blocked decisions |
+| --- | --- | --- |
+| Source adapter | Accept an immutable, bounded, capability-qualified export from an approved HA interface; return source identity, observation scope and completeness without secrets | PE-4 registry evidence does not itself authorize automation-config access. Exact supported interface/permission/data minimization needs design/observed capability. No production discovery is prepared here. |
+| Identity resolver | Resolve source-owned references only against accepted Asset/device/entity associations; return a confirmed reference or an explicit unresolved/ambiguous result | Reuse stable IDs and accepted associations; no heuristic physical merging, invented ID or public-inventory write. Reference/version contract needs acceptance. |
+| Functional relation builder | Construct only source-supported functional relations and retain provenance; preserve unresolved dynamic/template references | Exact relation vocabulary/direction, handling of indirect/dynamic references, dedup and stable relation identity remain design decisions. Mere presence of an automation is not proof of a working function. |
+| Impact query | Explain which functions depend on a selected accepted reference, with evidence scope, incompleteness and unresolved relations visible | Reuse shared incidents/notification/Dashboard models; do not create another graph/UI/incident engine or select severity policy. |
+
+Proposed pure evaluation seam: validated immutable source snapshot plus accepted
+identity bindings in; bounded source-supported relations and explicit unresolved
+results out. This seam is an implementation proposal, not an approved signature or
+schema. It must not acquire credentials, call HA, write Assets, infer availability,
+or mutate public projections. Existing delivery uses only HIOC Dashboard v2.
+
+### Implementation/fixture plan once the unresolved contract is approved
+
+1. Pin source schema/capability, identity/version references and relationship
+   semantics before naming runtime files or serialized fields.
+2. Build the smallest pure resolver/builder candidate in an isolated branch if the
+   conditional engineering criteria and explicit phase-entry contract permit it.
+3. Use synthetic direct trigger/action references; scripts/scenes; nested calls;
+   missing entities; ambiguous bindings; templated/dynamic references; cyclic
+   relations; duplicate snapshots; malformed/oversized input and secret fields.
+4. Require deterministic, non-mutating results; complete provenance and explicit
+   unknowns; no fabricated causal/operational conclusion; no private-output leakage.
+5. Review integration with existing source, graph, Asset and Dashboard contracts.
+   Deployment/acceptance and lifecycle remain in their approved sequence.
+
+Not ready to implement a complete PE-8 adapter or serialized relation model until
+the listed decisions are settled. The proposed fixture inventory can be prepared
+independently without claiming the sources or interfaces exist in production.
+
+## 4. PE-9 technical dependency interface proposal
+
+PROPOSED ONLY. Approved scope: docs/HIOC_MASTER_PLAN.md:2610–2616 and2752–2775;
+technical services, dependency/cause, failure propagation and infrastructure topology.
+It consumes/relates to PE-8 functional impact rather than replacing it. Surveillance
+must later consume shared camera/WAN/cloud/HA/MQTT/recorder/storage dependencies,
+not a separate graph or one incident for every downstream camera.
+
+Existing inventory.py:1485 build_topology(), :1512 build_dependencies() and :1529
+enrich_services() already produce inventory projection relationships. These must
+be inspected and reused at an accepted integration seam, not duplicated or modified
+under an isolated future candidate without the necessary authority. Their existence
+does not establish a complete technical-causality contract.
+
+| Proposed component | Exact proposed boundary | Required decisions/evidence before implementation |
+| --- | --- | --- |
+| Relationship evidence adapter | Read approved immutable service/inventory/config observations with source/time/quality; no active scanning or runtime changes | Accepted sources, permission/capability contract and freshness/completeness semantics. |
+| Dependency resolver | Produce only evidence-supported technical dependency candidates, preserving confirmed/operator-managed versus inferred authority | Edge vocabulary/direction, stable node/relation identity, conflict precedence, cycles and operator approval. |
+| Propagation/impact evaluator | Given accepted graph and source-quality-qualified fault evidence, identify reachable affected domains/functions and uncertainty | AND/OR/redundancy/alternative-route semantics, evidence qualification, source failure vs service failure and multi-fault behavior. |
+| Shared presentation/handoff | Explain root-cause candidates and affected functions through existing incident/notification/Dashboard patterns | Dedup/correlation authority, severity and integration/storage policy; no automatic recovery. |
+
+Potential isolated pure seam after contract approval: accepted graph plus qualified
+input evidence in; explained affected nodes/paths and bounded uncertainty out.
+Do not interpret simple reachability as proof of causal failure, invent redundancy
+semantics or turn missing graph edges into evidence of independence.
+
+Fixture inventory: linear chain, shared dependency, duplicate relation, cycle,
+disconnected node, conflicting evidence, stale/unavailable source, explicitly modeled
+alternative paths, multiple simultaneous failures and source-limited unknowns.
+No fixture can decide unresolved policy. It must preserve Asset identity, public
+inventory, MQTT, current incident behavior and original production components.
+
+No complete PE-9 implementation is ready before the listed semantics/source contract
+is accepted. Preparing fixture descriptions and integration seams does not advance
+the phase or create a new architecture.
+
+## 5. Retention/archive decision worksheet
+
+Status: PROPOSAL/UNRESOLVED. Authority: MasterPlan:2448–2457,2631–2634,
+5865–5907; PASSIVE_ENRICHMENT_ARCHITECTURE.md:403–453. Asset policy must precede
+aggressive archival; stale age alone is insufficient. No deletion/expiry threshold,
+new schema/lifecycle state, historian rewrite or scheduler is selected here.
+
+| Decision | Facts required | Safe boundary pending decision |
+| --- | --- | --- |
+| Retention population and ownership | Which observations, enrichment, Assets, projections, incidents/history and backups are governed by each policy; authoritative writers/readers | Do not conflate disposable observation projections with operator intent or immutable history. |
+| Active/retired/archived policy | Accepted lifecycle vocabulary, operator authority and protections for monitored/infrastructure/intentional-offline Assets | Do not infer retirement/deletion from passive absence, lease expiry or stale enrichment. |
+| Historical identity continuity | Whether historical weak IDs stay immutable, resolve through approved aliases/promotions, or migrate; explicit ambiguous/randomized-MAC linkage policy | No heuristic physical merging, implicit alias table or loss of evidence references. |
+| Eligibility and timing | Approved age/source-quality/usefulness conditions, exclusions, clock semantics and bounded operator review | No chosen age threshold or automatic eligibility decision in this worksheet. |
+| Archive format, privacy and access | Storage schema/location, owner/mode/ACL, versioning, encryption/secret boundaries, export readers and data minimization | No new private/public field, credential copy or off-device destination is approved. |
+| Restore and transaction behavior | Stable identity/revisions, concurrent-writer guards, durable intent/backup, interrupted-state handling, exact readback and rollback disposition | No cleanup, automatic recovery, history rewrite or duplicate Asset creation. |
+| Backup/DR and capacity | Approved retained backup coverage, off-device custody/restore evidence, capacity limits and safe failure behavior | Archive existence is not backup or disaster-recovery proof. No production cleanup to make space. |
+| Acceptance and operational cadence | Bounded fixture/production scope, protection captures, authorization, independent review and any later recurring schedule | No native action, scheduler or retention activation by preparing this document. |
+
+Implementation-ready sequence after decisions: inventory existing readers/writers
+and schemas; approve a closed policy/transaction contract; create an isolated pure
+eligibility evaluator and transaction fixtures where permitted; qualify historical
+references/privacy/restore; separately authorize bounded native delivery/evidence;
+activate only after the owning acceptance gate. No speculative archive engine is
+needed before policy approval.
+
+## 6. Integration and effort assumptions
+
+This worksheet preparation is independent of the current PE-7.3 input blocker.
+Implementation, integration, production delivery and acceptance are not equivalent.
+No candidate branch or executable component is created by this document.
+
+The consolidated effort ranges and assumptions appear in the complete frontier
+below. They describe further contract/evidence preparation after this initial
+worksheet, not work already implemented or a delivery commitment. Actual runtime
+implementation estimates require approved schemas, sources and semantics first;
+native waiting, operator availability and unknown production behavior are excluded.
+
+The next operational action remains the corrected, immutable-source-bound
+PE-7.3 command under separate operator authorization, not any future-phase action.
+After delivery/independent acceptance: PE-7.4 bounded P evidence, PE-7.5 A evidence,
+PE-7.6 final closure, then the ordered later roadmap. Parallel engineering candidates
+may exist only where every conditional authorization requirement and explicit
+phase-entry contract permits; none may merge speculative functionality into main.
+
+---
+
+## 7. Complete remaining-project engineering frontier
+
+Planning only. No future-phase architecture is adopted, implementation integrated, production delivered, function activated or acceptance granted by this document. PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED; PRODUCTION_EXECUTION=NOT_AUTHORIZED; AUTOMATIC_RETRY=DISABLED.
+
+### Authority and classification
+
+The supplemental parallel authorization permits category B and independently specified category C engineering when ALL seven conditions pass: approved exact requirements; no unresolved architecture/policy; no assumed preceding production acceptance; isolated qualification possible; no accepted production component modified; no explicit contractual advance-entry prohibition overridden; no lifecycle advancement. Candidate isolation/publication requirements still apply. This is conditional authority, not a blanket future-phase ban.
+
+A: specified and already authorized. B: specified/independent, conditionally authorized now. C: partly specified, with independent preparation or components. D: unresolved architecture/policy. E: native evidence or prerequisite acceptance. Classifications below apply to atoms, not entire phases.
+
+Result: no ADDITIONAL future-phase executable package was established as satisfying all seven conditions. PE-7.3 corrections are category A. Existing PE-7 Asset/migration/editor/evaluation capabilities and their synthetic fixtures already exist; duplicating them is not progress. Outcome-level future plans do not establish closed source, privacy, schema, policy and integration contracts. No speculative branch or commit is warranted merely to populate a report. This conclusion preserves the conditional grant: a later demonstrably eligible atomic component may use it without reimposing a generic sequential-engineering ban.
+
+### Frontier matrix
+
+| Package | Category and independent work | Actual remaining boundary |
+| --- | --- | --- |
+| PE-7.3 terminal/input/diagnostics and demonstrated delivery defects | A: bounded implementation, qualification, packaging and publication | Native production result remains E; no preparation retry here. |
+| PE-7.3 nine-operation handoff | A: exact receipt/status/allowed-state/stop checklist | E: actual trust, installed HA and transaction observations; no invented production facts. |
+| PE-7.4 migration, creation, policy/UI and evaluation | C: C01-C24/T01-T14 worksheet using existing implementation/evidence | E: approved Assets, profiles, actual UI/evaluation/P evidence and separate execution authority. Existing source and tests do not need replacement. |
+| PE-7.5 recurring execution/notifications | C: job/lock/schedule, overlap, missed-cycle, restart/freshness/delivery acceptance plan | D/E: actual numeric profiles, schedule/recipient facts, accepted P evidence, activation and >=3 natural cycles. |
+| PE-7.6 closure | C: final evidence index/template | E: complete accepted P/A evidence; repository tests cannot close it early. |
+| PE-8 functional automation impact | C: source-authority, privacy, reference-resolution and interface proposal | D: accepted automation/script/scene acquisition interface; dynamic-template/missing-reference semantics; closed relationship schema. |
+| PE-9 technical dependency intelligence | C: inventory existing graphs; propose edge authority/conflict/cycle/shared-root/uncertainty contracts | D: causal-edge semantics and integration/storage contract. Existing inventory graph producers are accepted components, not disposable prototypes. |
+| PE-10 integration/entity freshness | C: ten-layer evidence map and safe source qualification proposal | D/E: mechanism, cadence, approved APIs, corroboration and actual installed capability. |
+| PE-10 Cast/media assurance | C: layered non-disruptive observation matrix | D/E: harmless application probe/interface contract. Never play media merely to prove health. |
+| Surveillance 1: inventory/policy/addressing | C: Asset extension and identity/address-authority worksheet | D/E: future fields, camera policies, actual capabilities; reservations/address changes require separate authority. |
+| Surveillance 2: layered health | C: vendor/path evidence map, shared-root and privacy scenarios | D/E: installed-version source contracts, cadence and approved non-secret fields. |
+| Surveillance 3: recording/protection | C: continuous/event recording and media-integrity acceptance matrix | D/E: thresholds, cadence, media tool/API, protection schema and actual footage evidence explicitly remain future decisions. |
+| Surveillance 4: Ring capture POC | C: T0-T4 timing, failure and coverage protocol | E: separately authorized production experiment; no capture/fault injection now. |
+| Surveillance 5: Ring Protect decision | C: measured capture/latency/integrity/coverage worksheet | D/E: extended POC evidence; no subscription conclusion or cancellation. |
+| Surveillance 6 / general remediation | C: hazard/authorization/cooldown/post-validation requirements | D/E: selected policy and safe recovery proof; no implicit automatic action. |
+| DHCP capacity/transaction monitoring | C: source/pool/lease authority and normal/warn/critical/exhaustion/selective-failure fixtures | D/E: collection mechanism, threshold/incident policy and native evidence. A standalone arithmetic helper would not deliver the specified capability. |
+| Compatibility Dashboard/persistent notification UX | C: status-to-message and quiet-compatible/updated acceptance proposal | D: significant-degradation/severity/routing/quiet-period/presentation choices. Existing compatibility producer remains protected. |
+| UPS/NUT and internet notification semantics | C: state/cause/severity/action decision worksheet | D: severity, thresholds, rate limiting and delivery policy; no guessed mappings. |
+| Retention/archive | C: domain/protection/archive/restore/continuity decision worksheet | D: approved lifecycle, age/deletion, archive format and restoration semantics absent; no pruning. |
+| Historical/randomized-MAC identity continuity | C: consequences of immutable evidence IDs versus alias/promotion/migration | D: explicit deferred identity architecture; never guess that rotated MACs are one physical device. |
+| Deferred local/canonical-address hardening | C: general-case/evidence-gap inventory, separate from completed selector correction | D/E: unresolved rules/observations; no new demonstrated source defect or authorized production exception. |
+| Backup/DR/hardware migration | C: service/config/state/secret/ACL/scheduler/network inventory and restore matrix | D/E: custody, off-device storage, encryption, complete-host restore and migration contracts. Release backups alone are not host DR. |
+| Abrupt-power-loss/cold boot | C: persistence/ordering/retry/incident evidence plan | E: separately authorized actual fault/boot proof; synthetic fixtures cannot establish it. |
+| Incident-history validator hardening | C: exact/legacy-field and mixed-schema decision inventory | D: unresolved normalization/compatibility rules; changing accepted validator fails the protected-component condition; duplicate validator prohibited. |
+| Trends, prediction, analytics and graph visualization | C: input/history/provenance and operator-outcome requirements | D: approved query/storage/aggregation/UI contracts missing; no premature shared engine. |
+| Active Discovery | C: preserved requirements only | E: explicitly postponed until Phase 7A completion; D: approved safe probing policy. |
+
+Traceability and existing boundaries
+
+Master Plan: 2524-2538 Active Discovery; 2542-2570 DHCP; 2605-2624 PE-8/9/10 ownership; 2633-2654 auxiliary preserved work; 2656-2702 compatibility UX; 2811-3069 surveillance six checkpoints; 3057-3069 expressly unresolved cadence/threshold/interface/schema/tool decisions; 3070 onward original 73-section surveillance requirements; 5865-5905 retention, identity continuity and dependency order.
+
+PE-7 contract: 927-947 transitions; 949-1004 acceptance/evidence matrix; 1006-1020 sequential checkpoint authority and production boundaries. PE-2 specification: 129-131 human-owner deferral; 351-358 absent lifecycle; 507-513 deferred capabilities. Compatibility Resilience line289 defers severity grouping, quiet periods and phone wording.
+
+Reuse inventory.build_topology() at inventory.py1485 and build_dependencies() at1512, with DATA_MODEL212-218. Existing edges are parent_id/child_id/relationship and from_id/to_id/type. Do not silently promote inferred network relationships into causal or functional authority. Existing test_pe7_evaluation/dashboard/assets/security/dispatch/ha fixtures already exercise qualified-source, UI, authentication and mutation behavior; another general harness is not justified.
+
+### Remaining dependency graph (integration/acceptance order, not a prohibition on parallel preparation)
+
+```text
+Accepted passive identity + PE1..PE6
+  -> accepted PE7 repository implementation
+  -> PE7.3 corrected delivery tooling/readiness
+  -> operator trust + guarded disabled HA/UI delivery evidence
+  -> independent PE7.3 acceptance/closure
+  -> separate PE7.4 authority + approved Assets/profiles + bounded P evidence
+  -> separate PE7.5 authority + exact recurring/notification activation
+  -> >=3 natural cycles + complete A evidence
+  -> PE7.6 closure -> PE8 functional impact -> PE9 technical dependencies
+  -> PE10 service assurance -> surveillance specialization.
+
+Asset policy + classification -> retention/archive design -> later implementation.
+Explicit identity-continuity decision -> future linkage/history resolution.
+Completed Phase7A + separate authority -> Safe Active Discovery.
+PE8 + PE9 -> PE10 integration freshness / Cast / surveillance assurance.
+Surveillance1 -> layered health2 -> recording/protection3 -> separate Ring POC4
+  -> evidence-based subscription decision5; remediation6 requires separate policy.
+Compatibility UX -> shared notifications, not a second notification architecture.
+DHCP monitoring -> existing health/incidents/Dashboard, not a separate engine.
+Backup/DR -> explicit restore/migration proof; cold boot -> actual authorized fault proof.
+Retained identity + relationships + history -> trends/prediction/analytics.
+```
+
+### Integration and authorization sequence
+
+Finish the category-A PE-7.3 correction and publication; review actual state before any operator continuation; complete remaining delivery and independent acceptance. Prepare PE-7.4/5 evidence in parallel, but perform each native successor only under its authority. Close PE-7 before integrating PE-8/9/10. Future proposals must explicitly close source/privacy/schema/policy questions before implementation; eligible isolated engineering may proceed before production only when every conditional requirement is proven. Do not extend the PE-7.3 focused-validation exception to unrelated candidates.
+
+### Effort assumptions and uncertainty
+
+Estimates are preliminary engineer-days for one engineer familiar with this code, not calendar promises. Native waiting, operator availability and unresolved production failures are excluded. New runtime implementation estimates remain UNKNOWN until required contracts close.
+
+PE-7.4 worksheet:0.5-2d; PE-7.5 evidence plan:0.5-1.5d plus >=3 chosen-cadence natural cycles; PE-7.6 evidence index:0.25-0.75d. PE-8 source/interface contract:2-5d; PE-9 graph/cause contract:2-5d; PE-10 integration/Cast contract:2-6d. Each surveillance checkpoint plan:0.5-3d, with substantial native uncertainty for recording/POC/subscription conclusions. DHCP contract/fixture plan:1-3d; compatibility/notification UX contract:1-3d; retention and identity decision packages:1-3d each; backup/DR/cold-boot plans:2-5d combined; analytics/visualization scope:0.5-2d. These ranges estimate preparation, not claim complete feature implementation. The PE-7.3 correction is qualified in this checkpoint; actual native delivery duration remains unknown.
+
+### Permanent parallel strategy proposal
+
+Keep one integration owner for main, manifests, lifecycle, Git and production handoff. Give other agents disjoint source ownership or read-only independent review. Require exact requirement/decision/evidence traceability before classifying a future candidate as executable. Use separate branches/worktrees and independently reviewable commits for each eligible future implementation, never speculative main integration. Keep production delivery, activation and formal acceptance sequential while contracts, fixtures and qualified isolated development run in parallel. Reuse frozen evidence for unchanged artifacts; invalidate only affected dependencies. Stop only the blocked atom and label its blocker as architecture, policy, validation authority, integration or native evidence. No new framework or governance policy is adopted by this proposal.
+
+No additional future executable branch or commit was created: none established full eligibility. This is a bounded, evidence-based frontier result, not a withdrawal of the supplemental conditional authority.

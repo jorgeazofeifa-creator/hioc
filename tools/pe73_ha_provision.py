@@ -146,7 +146,10 @@ def validate_plan(plan):
             require(type(ids)is list and 1<=len(ids)<=256 and len(ids)==len(set(ids))
                 and all(type(x)is str and re.fullmatch('dev_[0-9a-f]{16}',x) for x in ids),'EXACT_ASSET_SCOPE_REQUIRED')
     from urllib.parse import urlsplit
-    url=urlsplit(plan['frontend_origin'])
+    try:
+        url=urlsplit(plan['frontend_origin']);port=url.port
+    except (ValueError,TypeError):raise Blocked('APPROVED_EXISTING_HTTPS_FRONTEND_REQUIRED') from None
+    require(port is None or 1<=port<=65535,'APPROVED_EXISTING_HTTPS_FRONTEND_REQUIRED')
     require(url.scheme=='https' and url.hostname and not url.username and not url.password
         and url.path in ('','/') and not url.query and not url.fragment,'APPROVED_EXISTING_HTTPS_FRONTEND_REQUIRED')
     require(re.fullmatch('[A-Za-z0-9_-]{8,96}',plan['reference']) and re.fullmatch('[0-9a-f]{64}',plan['helper_sha256']), 'PROVISION_REFERENCE_INVALID')
@@ -351,11 +354,40 @@ def ssh(binding,toolkit,helper_sha,parent,ssh_port,operation,payload=b''):
 
 
 def policy_input(label):
-    with open('/dev/tty','r+',encoding='utf-8') as terminal:
-        require(terminal.isatty(),'CONTROLLING_TERMINAL_REQUIRED')
-        terminal.write(label+': ');terminal.flush();answer=terminal.readline(4097)
-    require(bool(answer) and len(answer)<=4096 and bool(answer.strip()),'EXPLICIT_POLICY_INPUT_REQUIRED')
+    """Controlling TTY only; independent streams need no seekable r+ buffer."""
+    try:
+        with open('/dev/tty','r',encoding='utf-8') as reader:
+            require(reader.isatty(),'CONTROLLING_TERMINAL_REQUIRED')
+            fd=os.open('/dev/tty',os.O_WRONLY|os.O_CLOEXEC|os.O_NOFOLLOW)
+            try:writer=os.fdopen(fd,'w',encoding='utf-8')
+            except BaseException:
+                os.close(fd);raise
+            with writer:
+                require(writer.isatty(),'CONTROLLING_TERMINAL_REQUIRED')
+                writer.write(label+': ');writer.flush();answer=reader.readline(4097)
+    except KeyboardInterrupt:raise Blocked('OPERATOR_INPUT_INTERRUPTED') from None
+    except EOFError:raise Blocked('OPERATOR_INPUT_EOF') from None
+    except OSError:raise Blocked('CONTROLLING_TERMINAL_IO_UNAVAILABLE') from None
+    except UnicodeError:raise Blocked('POLICY_INPUT_ENCODING_INVALID') from None
+    require(bool(answer),'OPERATOR_INPUT_EOF')
+    require(len(answer)<=4096 and bool(answer.strip()),'EXPLICIT_POLICY_INPUT_REQUIRED')
     return answer.strip()
+
+
+def private_input(label):
+    """Never permit getpass's visible-input fallback, even under redirected stdin."""
+    import warnings
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter('error',getpass.GetPassWarning)
+            answer=getpass.getpass(label)
+    except KeyboardInterrupt:raise Blocked('OPERATOR_INPUT_INTERRUPTED') from None
+    except EOFError:raise Blocked('OPERATOR_INPUT_EOF') from None
+    except (OSError,getpass.GetPassWarning):raise Blocked('PRIVATE_CONTROLLING_TERMINAL_UNAVAILABLE') from None
+    except UnicodeError:raise Blocked('POLICY_INPUT_ENCODING_INVALID') from None
+    require(type(answer)is str and len(answer)<=4096,'EXPLICIT_PRIVATE_INPUT_REQUIRED')
+    return answer
+
 
 def operator_values(action):
     """No hashes, operation IDs, JSON editing or approval challenges to copy."""

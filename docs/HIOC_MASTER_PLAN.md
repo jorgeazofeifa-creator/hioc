@@ -2590,7 +2590,9 @@ The authoritative passive-enrichment roadmap is ordered and mandatory:
    **PE-5 - MQTT and Passive Service Association** — not started.
    Current PE-5.1 is an authorized private pure-library implementation candidate; broader runtime integration is NOT_STARTED / NOT AUTHORIZED. The following preparation status is historical at f3730ba5a8745361934ff822a9c29c16c9d0767b.
    Implementation remains NOT_STARTED. Selected next roadmap checkpoint by executive decision; Implementation Preparation is current and PREPARED_FOR_REVIEW. Runtime/production implementation requires separate authorization.
-6. **PE-6 - Classification & Metadata Quality** — PE-6.0 COMPLETE/PASS; PE-6.1 repository implementation COMPLETE/PASS. PE-6 IN_PROGRESS; no production deployment/execution. Next PE-6.2 requires separate authorization.
+6. **PE-6 - Classification & Metadata Quality** — COMPLETE/PASS through accepted PE-6.5 closure, including bounded PE-6.4 production acceptance. Historical observations retain OPERATOR_SUPPLIED limitations; no ongoing execution or current health is inferred.
+   Historical roadmap sentence retained verbatim (superseded by the accepted closure):
+   > 6. **PE-6 - Classification & Metadata Quality** — PE-6.0 COMPLETE/PASS; PE-6.1 repository implementation COMPLETE/PASS. PE-6 IN_PROGRESS; no production deployment/execution. Next PE-6.2 requires separate authorization.
 7. **PE-7 - Expected Availability & Permanent IoT Monitoring** — IN_PROGRESS.
    PE-7.3 remains IN_PROGRESS: original runtime baseline recovery accepted from
    OPERATOR_SUPPLIED evidence; successor feature delivery remains incomplete.
@@ -6272,6 +6274,27 @@ is a permanent Working Agreement completion requirement.
 
 # Implementation Status
 
+### PE-7.3 supplemental overnight correction — current engineering result
+
+PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
+PRODUCTION_EXECUTION=NOT_AUTHORIZED; AUTOMATIC_RETRY=DISABLED.
+The operator-supplied post-hidden-input failure is retained separately from the
+older missing-installer failure. The source-supported non-seekable terminal defect,
+hidden-input safety and public failure-stage diagnostics are corrected and locally
+qualified, with independent ACCEPT; no exact native exception or execution is claimed.
+Malformed frontend ports fail early and CSR reads precede CA initialization.
+The explicit owner-directed focused C20 disposition applies only to this correction.
+Original instructions/records/contract remain unchanged; see
+[supplementary evidence](PE7_EXPECTED_AVAILABILITY_IMPLEMENTATION.md#supplemental-overnight-terminal-and-delivery-readiness-correction).
+The completed PI3 payload deployment/baseline remains accepted OPERATOR_SUPPLIED.
+Remaining HA integration/UI/trust is IMPLEMENTED_NOT_DEPLOYED, not PE-7.3 completion.
+Next single native action is a reviewed/separately authorized read-only assessment
+under the corrected immutable package, not a preparation retry or activation.
+[Readiness worksheets](HIOC_ENGINEERING_READINESS_WORKSHEETS.md) preserve the full
+roadmap/frontier and proposed future interfaces without adopting decisions or
+advancing any phase. No eligible additional future executable candidate was found
+under every conditional gate; no duplicate framework or speculative main changes.
+
 ### PE-7.3 remaining-delivery compatibility correction — current
 
 PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED.
@@ -8625,6 +8648,19 @@ Phase 7A - Passive Living Inventory
 
 ## Current Objective
 
+### CURRENT PE-7.3 corrected input and remaining-delivery readiness
+
+The authorized Windows correction, focused qualification, independent review and
+immutable operator package are qualified; publication is established by this
+checkpoint's Git evidence. Preserve
+the successful PI3 delivery; no redeployment/environment repair is required by this
+correction. Review the [next assessment command](PE73_REMAINING_DELIVERY.md#next-single-action-separately-authorized-assessment-not-preparation-retry)
+for separate operator execution authority. Do not retry preparation on absent-session
+inference. PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED. All future preparation
+in the readiness worksheets remains engineering-only, unintegrated/unaccepted.
+
+### Historical objective before the supplemental overnight correction (preserved)
+
 ### CURRENT PE-7.3 preparation compatibility before remaining HA delivery
 
 The failed operation1 is retained as OPERATOR_SUPPLIED evidence. First establish
@@ -10034,6 +10070,19 @@ Durable Post-Run Reconciliation is PASS/CLOSED with explicit UNAVAILABLE origina
 revalidation and RECORDED evidence limitation. See [durable reconciliation closure](PE4_HOME_ASSISTANT_ASSOCIATION_DURABLE_POST_RUN_RECONCILIATION_CLOSURE.md).
 
 ## Next Planned Task
+
+### CURRENT PE-7.3 separately authorized post-correction assessment
+
+Next single operator action: PI3 NUT&PIHOLE as jazofv1, use the immutable-source-bound
+assess-backend command in [remaining delivery](PE73_REMAINING_DELIVERY.md#next-single-action-separately-authorized-assessment-not-preparation-retry)
+only after review and separate operator authorization. Public-code bootstrap is
+distinct from its read-only assessment. Return the actual receipt/exit status before
+any separately authorized preparation continuation. No key/session/CA creation,
+runtime replacement, scheduler action or automatic recovery is performed by that
+assessment. Unknown private state stops. PE73_STATUS=IN_PROGRESS;
+PE74_STATUS=NOT_AUTHORIZED; no production action was performed by Codex.
+
+### Historical next action before the supplemental overnight correction (preserved)
 
 ### CURRENT PE-7.3 compatibility assessment before any preparation retry
 
