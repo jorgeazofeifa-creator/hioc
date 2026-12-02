@@ -21,15 +21,18 @@ import os
 import stat
 from urllib.parse import urlsplit
 
-RELEASE = '51398bab4e2293b578b2cdac2d0740c3738cab2f'
+BASE_RELEASE = '51398bab4e2293b578b2cdac2d0740c3738cab2f'
 MANIFEST = {
     'homeassistant/custom_components/hioc_operator/__init__.py': ('ebf4d61bdc2bdd1d5757d420c0fd520c08101ff665976d8128c105eb8ad2547d', 'aba3acac0b0674fbb6421026ab6832b67ce60ca8'),
     'homeassistant/custom_components/hioc_operator/manifest.json': ('ab5b8cc72802cd1330c07162569eb83072081f9043666b8e065e73be734c5bb0', '1575e986a22fede52eb2a88de05706a0b8c7227a'),
     'homeassistant/custom_components/hioc_operator/services.yaml': ('22e558f73800f4250ece8e136a745ddac2700c13007b6a3689d70876d11b91e1', 'eef7d43cc0f03824e83e2a8b3a922afaff3d0c02'),
-    'homeassistant/www/hioc-asset-editor.js': ('f8ff3c590a111545f9dac452c8c93eb9b1abc97694d1b90a77e92f9fd039f52c', '472b5fa4345f296cee27980a5a9266ae84553a85'),
+    'homeassistant/www/hioc-asset-editor.js': ('ed1228d1d4b221c015c0e1fb09bd0e5d39212437dc2f8049cf5eac3b90ed337f', '77325e82415a1bfa8833dd0e8e251d747ea9bf94'),
     'homeassistant/dashboards/hioc_dashboard_v2.yaml': ('aa675cd1fdd0164064f6f28c909dd06dde4a29f3c89fae14a014a5b11dddcb34', '3eca99a1010b912534626821482e74a6a11822ca'),
     'homeassistant/packages/hioc_incident_center.yaml': ('910668e283dcd158664e720eed591a98b2e44ac79303a752c1f8f16a31fa722b', '031d3583b6c1fdc14eb431d7b5b1818dd37d8c3e'),
 }
+# Exact immutable six-blob successor set; BASE_RELEASE remains historical provenance.
+RELEASE = 'sha256:0096779f66b2c7fda5f3ea54639b5a97e03f3141c7d29b9c12470325f9f0e99c'
+
 FILES = {
     source: source.removeprefix('homeassistant/')
     for source in MANIFEST if '/custom_components/' in source or '/www/' in source

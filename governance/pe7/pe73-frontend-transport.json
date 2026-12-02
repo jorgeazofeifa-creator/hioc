@@ -1,0 +1,192 @@
+{
+  "acceptance": {
+    "focused_authority": "CURRENT_HTTP_SPECIFIC_OWNER_INSTRUCTION_NOT_REUSE_OF_OVERNIGHT_EXCEPTION",
+    "independent_editor_review": "ACCEPT",
+    "independent_transport_source_review": "ACCEPT",
+    "native_browser_validation": false,
+    "original_C20_unchanged": true,
+    "validation": {
+      "bytes_unchanged": true,
+      "class_level_skips": 0,
+      "complete": true,
+      "elapsed_seconds": 50.38,
+      "errors": [],
+      "failures": [],
+      "passed": 407,
+      "planned": 407,
+      "run": 407,
+      "selection": [
+        "test_pe73_completion",
+        "test_pe73_ha_delivery",
+        "test_pe73_ha_production",
+        "test_pe73_ha_provision",
+        "test_pe73_ca_custody",
+        "test_pe73_pi3_provision_environment.ActualAPIWindowsTests",
+        "test_pe7_dashboard.DashboardTests",
+        "test_pe7_ha.HAIdentityTests",
+        "test_pe7_security.SecurityTests"
+      ],
+      "skipped": [],
+      "success": true
+    }
+  },
+  "artifacts": [
+    {
+      "git_blob": "77325e82415a1bfa8833dd0e8e251d747ea9bf94",
+      "path": "homeassistant/www/hioc-asset-editor.js",
+      "sha256": "ed1228d1d4b221c015c0e1fb09bd0e5d39212437dc2f8049cf5eac3b90ed337f"
+    },
+    {
+      "git_blob": "4b15d088e24edb9c35c4ca50ea47735768bec00f",
+      "path": "tools/pe73_ha_delivery.py",
+      "sha256": "6d1377ba16730f29985a33d1b090aaacebb0bfe876df44ec13e808a3bec0ff03"
+    },
+    {
+      "git_blob": "5d8a34d3852690f85d81afa28c51e42a7efa6830",
+      "path": "tools/pe73_ha_production.py",
+      "sha256": "baaa530b3d44537be95eda15b80ba33bf8e1efb9df4d813e66ae32fc7cc5e870"
+    },
+    {
+      "git_blob": "f00d34ec2c2e291f149ef804b17633d6eebc6cdd",
+      "path": "tools/pe73_ha_provision.py",
+      "sha256": "0f6810cddefcf47b7f6b04b7c9787e068c9efefc389355a45979002195ab2632"
+    },
+    {
+      "git_blob": "abba9df59358d446568d004cbb1c6e5660d04bff",
+      "path": "tools/pe73_completion.py",
+      "sha256": "12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070"
+    },
+    {
+      "git_blob": "26c025b7752bad10a8b934ca8c021e777c47ad82",
+      "path": "tools/pe73_pi3_provision_environment.py",
+      "sha256": "f13b638f60e66ea4a8695c1859980accc4f584309bb675bd8f23040325802ab5"
+    },
+    {
+      "git_blob": "4dbda2997ffd93461745b318f38dffc8038ba0e4",
+      "path": "tools/pe73_completion_commands.py",
+      "sha256": "ed701af0e2720ff2b47977824b7cf68190171ecb76e136f3d06244ba768638ee"
+    },
+    {
+      "git_blob": "1112aa1d6af76bc9d20d72647818d050eb9cd841",
+      "path": "tests/test_pe73_ha_delivery.py",
+      "sha256": "afffb9eb60d7c20f3a13355f81fb28b41256d70c0929c281ec823840d1d35694"
+    },
+    {
+      "git_blob": "0404d3f190b1bc95f0828861575fd5fcfbdd6dfe",
+      "path": "tests/test_pe73_ha_production.py",
+      "sha256": "5b600adf778ac1eeb49885343b36d124b6950dcea921e26431cfbcf3d35ea3ed"
+    },
+    {
+      "git_blob": "f8234ac1c53d20b48db27ecfa61fc93ac2d63d30",
+      "path": "tests/test_pe73_ha_provision.py",
+      "sha256": "2c6ebe56974b34f9f997a523391c30c77bdcae49a4905530ec2f4eb712f8ede8"
+    },
+    {
+      "git_blob": "54c49e8d2c2d3f7ad63a5813b1ce83862d749fd2",
+      "path": "tests/test_pe73_completion.py",
+      "sha256": "6764005b9d68a7068cd4e02848fc54e3885371e41e231b3ff9d5aba11c0680b9"
+    },
+    {
+      "git_blob": "9d5de113faef84b320d18df219011b66e5b90aa8",
+      "path": "tests/test_pe7_dashboard.py",
+      "sha256": "670623712e31bcfa9c1e9992e51ba4bc893cb9119972972651e08f04270c530b"
+    },
+    {
+      "git_blob": "7a816d641cabb4c21f7fcc006b634f026c318fbd",
+      "path": "tools/pe73-completion-package.json",
+      "sha256": "96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5"
+    },
+    {
+      "git_blob": "c5b198f30647277aca72b86e1206458021a0489d",
+      "path": "release/pe73-completion-package.zip",
+      "sha256": "35da14fb643ef5a43d27b4aea32557dfea64174c7347e4fcac1c5b728e9ff2ed"
+    },
+    {
+      "git_blob": "8b403bdd3f59c766215fbcd167915ce8cb42a6b3",
+      "path": "docs/HIOC_MASTER_PLAN.md",
+      "sha256": "93f5a46a5e52b5a1530102ad37943dd8827d1a7986540f5a99fef5df846849c2"
+    },
+    {
+      "git_blob": "e8b23914e5956ca7b2128697f1333219bc444e55",
+      "path": "docs/PE7_EXPECTED_AVAILABILITY_IMPLEMENTATION.md",
+      "sha256": "6613d81f75390bea1845764d5d310a508e627143a45da797a496da9b8a04f87e"
+    },
+    {
+      "git_blob": "ff0d37879e592f06d3e285fb11a15199ac2e4549",
+      "path": "docs/PE73_REMAINING_DELIVERY.md",
+      "sha256": "64b325dc937c146fadbe75e7eb4a1d8caa10a5ad8ef70b8f813810232786a474"
+    },
+    {
+      "git_blob": "1fdbbbda3d5f684cc05aadaeebbea4500cfeee2a",
+      "path": "docs/PE73_FRONTEND_TRANSPORT_AND_OPERATOR_INPUTS.md",
+      "sha256": "2e4046da998a913f0b071cd396063590470d041f84d5d8aeab06598bc957c41c"
+    },
+    {
+      "git_blob": "922561e70fa1da5b93badccea23700b704115d2c",
+      "path": "governance/pe7/pe7-implementation-candidate.json",
+      "sha256": "7a74823e3d3a4d58f73f65e1efba8ca7345e8bbcb06eb56d3ba410e05ef79573"
+    }
+  ],
+  "baseline_commit": "03cb2c4c8aa0856ef902726025393fd4054e24e8",
+  "lifecycle": {
+    "PE73": "IN_PROGRESS",
+    "PE74": "NOT_AUTHORIZED",
+    "activation": false,
+    "cleanup": false,
+    "deployment": false,
+    "preparation_retry": false,
+    "production_access": false
+  },
+  "next_operator_action": "STOP_CURRENT_ACTIVE_PUBLIC_INPUT_CAPTURE_ACTUAL_RECEIPT_AND_STATUS_THEN_REVIEW_NO_RETRY",
+  "original_frontend_prerequisite_retained": "- The frontend origin must already have valid system-trusted HTTPS resolving to\n 192.168.100.251. No CA is added to system trust and no frontend transport is changed.\n  A credential-free TLS/actual-peer preflight occurs before HA publication; the exact\n  /local/hioc-asset-editor.js content is checked after publication and before API writes.",
+  "owner_risk_acceptance_verbatim": "The operator accepts the existing browser-to-HA HTTP transport and its associated confidentiality risk. This does not authorize weakening the HA-to-HIOC protected transport.",
+  "owner_validation_instruction_verbatim": "Perform focused validation, independent review, immutable package regeneration and publication.",
+  "payload": {
+    "HA_payload_release": "sha256:0096779f66b2c7fda5f3ea54639b5a97e03f3141c7d29b9c12470325f9f0e99c",
+    "HA_release_is_git_commit": false,
+    "PI3_payload_release": "20f7f4c64fd32865f006ecfb2135ae6bbcada16c",
+    "artifacts": {
+      "homeassistant/custom_components/hioc_operator/__init__.py": {
+        "git_blob": "aba3acac0b0674fbb6421026ab6832b67ce60ca8",
+        "sha256": "ebf4d61bdc2bdd1d5757d420c0fd520c08101ff665976d8128c105eb8ad2547d"
+      },
+      "homeassistant/custom_components/hioc_operator/manifest.json": {
+        "git_blob": "1575e986a22fede52eb2a88de05706a0b8c7227a",
+        "sha256": "ab5b8cc72802cd1330c07162569eb83072081f9043666b8e065e73be734c5bb0"
+      },
+      "homeassistant/custom_components/hioc_operator/services.yaml": {
+        "git_blob": "eef7d43cc0f03824e83e2a8b3a922afaff3d0c02",
+        "sha256": "22e558f73800f4250ece8e136a745ddac2700c13007b6a3689d70876d11b91e1"
+      },
+      "homeassistant/dashboards/hioc_dashboard_v2.yaml": {
+        "git_blob": "3eca99a1010b912534626821482e74a6a11822ca",
+        "sha256": "aa675cd1fdd0164064f6f28c909dd06dde4a29f3c89fae14a014a5b11dddcb34"
+      },
+      "homeassistant/packages/hioc_incident_center.yaml": {
+        "git_blob": "031d3583b6c1fdc14eb431d7b5b1818dd37d8c3e",
+        "sha256": "910668e283dcd158664e720eed591a98b2e44ac79303a752c1f8f16a31fa722b"
+      },
+      "homeassistant/www/hioc-asset-editor.js": {
+        "git_blob": "77325e82415a1bfa8833dd0e8e251d747ea9bf94",
+        "sha256": "ed1228d1d4b221c015c0e1fb09bd0e5d39212437dc2f8049cf5eac3b90ed337f"
+      }
+    },
+    "base_HA_git_revision": "51398bab4e2293b578b2cdac2d0740c3738cab2f",
+    "changed_HA_paths": [
+      "homeassistant/www/hioc-asset-editor.js"
+    ],
+    "legacy_v1_compatibility_retained": true,
+    "manifest_version": 2
+  },
+  "record_type": "PE73_OWNER_ACCEPTED_HTTP_FRONTEND_COMPATIBILITY",
+  "schema_version": 1,
+  "scope": {
+    "HA_infrastructure_change_required": false,
+    "HTTP_integrity_limit_disclosed": true,
+    "actor_acl_replay_changed": false,
+    "backend_mtls_changed": false,
+    "evidence_class": "OPERATOR_SUPPLIED",
+    "frontend_origin": "http://192.168.100.251:8123",
+    "plaintext_scope": "BROWSER_HA_FRONTEND_AND_CREDENTIAL_FREE_PUBLIC_EDITOR_ROUTE_ONLY"
+  }
+}

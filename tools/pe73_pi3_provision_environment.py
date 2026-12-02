@@ -113,7 +113,7 @@ EXTRA_SMOKE=r'''
 # Import the exact existing provisioning glue; no CLI or production functions.
 import importlib.util,datetime,secrets
 helper=root/'tools/pe73_ha_provision.py'
-assert hashlib.sha256(helper.read_bytes()).hexdigest()=='a31231e00e67d8234615d564492315c2a2d272b48bbda67db501bba68cea3a06'
+assert hashlib.sha256(helper.read_bytes()).hexdigest()=='0f6810cddefcf47b7f6b04b7c9787e068c9efefc389355a45979002195ab2632'
 spec=importlib.util.spec_from_file_location('pe73_pi3_api_smoke',helper)
 q=importlib.util.module_from_spec(spec);spec.loader.exec_module(q)
 q.crypto();q.native()
@@ -133,7 +133,7 @@ assert len(x509.load_pem_x509_certificates(leaf.public_bytes(serialization.Encod
 
 # The accepted isolated installer downloads its immutable historical toolkit.
 # Keep that smoke exact; EXTRA_SMOKE above owns only the current repository API.
-HISTORICAL_EXTRA_SMOKE=EXTRA_SMOKE.replace('a31231e00e67d8234615d564492315c2a2d272b48bbda67db501bba68cea3a06',
+HISTORICAL_EXTRA_SMOKE=EXTRA_SMOKE.replace('0f6810cddefcf47b7f6b04b7c9787e068c9efefc389355a45979002195ab2632',
     '2594d985f76d51b02365ca2ef98f02ac4372e566559be893762a41e6ccb39d89')
 
 def profile(engine):

@@ -12,6 +12,21 @@ a1b692bad44745feabcace25981bf69b are preserved. None of these commands reinstall
 13 artifacts, changes cron, rewrites the baseline or accesses its historical journal.
 Fresh current-baseline/runtime checks during the HA guard are continuity safeguards.
 
+## Current HTTP frontend correction: stop the old interactive process first
+
+Owner-supplied frontend http://192.168.100.251:8123 is supported only as the exact
+browser/HA exception. HA-to-HIOC mTLS, signed actor assertions, independent ACLs
+and replay/credential controls remain mandatory. No HA infrastructure change.
+[The consolidated input worksheet and immediate stop procedure](PE73_FRONTEND_TRANSPORT_AND_OPERATOR_INPUTS.md)
+cover ALL remaining inputs. The current already-running prepare-backend cannot
+use newly published source. Stop its active public-origin input safely, preserve
+the actual receipt and automatic exit status, then STOP for review. Do not run
+the assessment or retry preparation before separate authorization. The prepared
+commands below are updated for future authorized execution, not an immediate run.
+HTTP lacks browser-leg confidentiality/integrity; no TLS-equivalence is claimed.
+The new editor is explicitly pinned in a content-addressed six-blob HA successor;
+the13 PI3 artifacts and original historical payloads remain unchanged.
+
 ## Current terminal-input correction and readiness handoff
 
 This section supplements the preserved original instructions and historical failure
@@ -81,10 +96,10 @@ UID=1000
 HOME='/home/jazofv1'
 ENV='/home/jazofv1/.hioc-pe73-provision-environment'
 ACTION='assess-backend'
-MSHA='604cfbae92f09d63815c061a760ebab10e0d65530771e5eda8c863f736b59f00'
-BLOB='e75fa9a577ae4e5efaf2c9b5aea4f2040e6e0806'
-SHA='c38e740733d93f6093bb5bfdcb4580b4375ed011d6d94f66da63a568614dbe18'
-SIZE=160939
+MSHA='96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5'
+BLOB='c5b198f30647277aca72b86e1206458021a0489d'
+SHA='35da14fb643ef5a43d27b4aea32557dfea64174c7347e4fcac1c5b728e9ff2ed'
+SIZE=161735
 import base64,hashlib,io,json,os,pathlib,stat,subprocess,sys,urllib.request,zipfile
 def need(ok):
     if not ok:raise ValueError("SOURCE_OR_PRIVATE_TOOLKIT_NOT_ESTABLISHED")
@@ -195,10 +210,10 @@ PRODUCTION_EXECUTION=NOT_AUTHORIZED; AUTOMATIC_RETRY=DISABLED.
   remain unbound until entered; no values are invented or requested in chat.
   The accepted population architecture/amendment is selected automatically; no
   exact-ID-versus-population decision, hash copying or operation-ID entry is required.
-- The frontend origin must already have valid system-trusted HTTPS resolving to
- 192.168.100.251. No CA is added to system trust and no frontend transport is changed.
-  A credential-free TLS/actual-peer preflight occurs before HA publication; the exact
-  /local/hioc-asset-editor.js content is checked after publication and before API writes.
+- The frontend is the owner-accepted exact HTTP origin http://192.168.100.251:8123,
+  or separately approved verified HTTPS. The HTTP exception sends no credentials,
+  checks actual peer/port and exact public editor bytes, and never downgrades HTTPS.
+  Backend/observer mTLS is unchanged. See the consolidated transport worksheet.
 - Keep manual Asset/classification/administrative callers and other deployment or
   Dashboard editors out of this bounded window. Native scans/leases remain mandatory;
   procedural responsibility does not prove universal exclusion of cached modules,
@@ -294,10 +309,10 @@ UID=1000
 HOME='/home/jazofv1'
 ENV='/home/jazofv1/.hioc-pe73-provision-environment'
 ACTION='assess-backend'
-MSHA='604cfbae92f09d63815c061a760ebab10e0d65530771e5eda8c863f736b59f00'
-BLOB='e75fa9a577ae4e5efaf2c9b5aea4f2040e6e0806'
-SHA='c38e740733d93f6093bb5bfdcb4580b4375ed011d6d94f66da63a568614dbe18'
-SIZE=160939
+MSHA='96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5'
+BLOB='c5b198f30647277aca72b86e1206458021a0489d'
+SHA='35da14fb643ef5a43d27b4aea32557dfea64174c7347e4fcac1c5b728e9ff2ed'
+SIZE=161735
 import base64,hashlib,io,json,os,pathlib,stat,subprocess,sys,urllib.request,zipfile
 def need(ok):
     if not ok:raise ValueError("SOURCE_OR_PRIVATE_TOOLKIT_NOT_ESTABLISHED")
@@ -395,10 +410,10 @@ UID=1000
 HOME='/home/jazofv1'
 ENV='/home/jazofv1/.hioc-pe73-provision-environment'
 ACTION='prepare-backend'
-MSHA='604cfbae92f09d63815c061a760ebab10e0d65530771e5eda8c863f736b59f00'
-BLOB='e75fa9a577ae4e5efaf2c9b5aea4f2040e6e0806'
-SHA='c38e740733d93f6093bb5bfdcb4580b4375ed011d6d94f66da63a568614dbe18'
-SIZE=160939
+MSHA='96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5'
+BLOB='c5b198f30647277aca72b86e1206458021a0489d'
+SHA='35da14fb643ef5a43d27b4aea32557dfea64174c7347e4fcac1c5b728e9ff2ed'
+SIZE=161735
 import base64,hashlib,io,json,os,pathlib,stat,subprocess,sys,urllib.request,zipfile
 def need(ok):
     if not ok:raise ValueError("SOURCE_OR_PRIVATE_TOOLKIT_NOT_ESTABLISHED")
@@ -467,15 +482,15 @@ Target: **PI3 NUT&PIHOLE / manual root signing**.
 Root custody must be prepared and unused for this new plan. The CA is encrypted in the root-only vault; only the public response crosses the local pipe to jazofv1. The importer independently validates plan/CSR/certificate bindings. Enter the CA passphrase only at the controlling terminal. Both pipeline statuses must be0 and the importer must report PASS_PUBLIC_CERTIFICATE_IMPORTED. Existing/partial CA state refuses; never rerun issuance.
 
 ```bash
-sudo /usr/bin/python3 -I -S -B - <<'PE73' | /home/jazofv1/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /home/jazofv1/.hioc-pe73-completion-604cfbae92f09d63/tools/pe73_completion.py 161bfe35db6050628e0eaed6fe112ac39b839712e0bb80b9397259aa65ef5f30 import-server --manifest-sha 604cfbae92f09d63815c061a760ebab10e0d65530771e5eda8c863f736b59f00
+sudo /usr/bin/python3 -I -S -B - <<'PE73' | /home/jazofv1/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /home/jazofv1/.hioc-pe73-completion-96cdbf4f64328b9f/tools/pe73_completion.py 12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070 import-server --manifest-sha 96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5
 UID=0
 HOME='/root'
 ENV='/root/.hioc-pe73-ca-signing-environment'
 ACTION='sign-server'
-MSHA='604cfbae92f09d63815c061a760ebab10e0d65530771e5eda8c863f736b59f00'
-BLOB='e75fa9a577ae4e5efaf2c9b5aea4f2040e6e0806'
-SHA='c38e740733d93f6093bb5bfdcb4580b4375ed011d6d94f66da63a568614dbe18'
-SIZE=160939
+MSHA='96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5'
+BLOB='c5b198f30647277aca72b86e1206458021a0489d'
+SHA='35da14fb643ef5a43d27b4aea32557dfea64174c7347e4fcac1c5b728e9ff2ed'
+SIZE=161735
 import base64,hashlib,io,json,os,pathlib,stat,subprocess,sys,urllib.request,zipfile
 def need(ok):
     if not ok:raise ValueError("SOURCE_OR_PRIVATE_TOOLKIT_NOT_ESTABLISHED")
@@ -549,10 +564,10 @@ UID=0
 HOME='/root'
 ENV='/root/.hioc-pe73-provision-environment'
 ACTION='ha-request'
-MSHA='604cfbae92f09d63815c061a760ebab10e0d65530771e5eda8c863f736b59f00'
-BLOB='e75fa9a577ae4e5efaf2c9b5aea4f2040e6e0806'
-SHA='c38e740733d93f6093bb5bfdcb4580b4375ed011d6d94f66da63a568614dbe18'
-SIZE=160939
+MSHA='96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5'
+BLOB='c5b198f30647277aca72b86e1206458021a0489d'
+SHA='35da14fb643ef5a43d27b4aea32557dfea64174c7347e4fcac1c5b728e9ff2ed'
+SIZE=161735
 import base64,hashlib,io,json,os,pathlib,stat,subprocess,sys,urllib.request,zipfile
 def need(ok):
     if not ok:raise ValueError("SOURCE_OR_PRIVATE_TOOLKIT_NOT_ESTABLISHED")
@@ -621,7 +636,7 @@ Target: **PI3 NUT&PIHOLE / manual root signing**.
 Uses the same root-only CA and exact stored plan/CSR. No runtime key/HMAC is read by the signer. Both pipeline statuses must be0; importer RESULT=PASS_PUBLIC_CERTIFICATE_IMPORTED. No repeat after lost acknowledgement.
 
 ```bash
-sudo /root/.hioc-pe73-ca-signing-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /root/.hioc-pe73-completion-604cfbae92f09d63/tools/pe73_completion.py 161bfe35db6050628e0eaed6fe112ac39b839712e0bb80b9397259aa65ef5f30 sign-client --manifest-sha 604cfbae92f09d63815c061a760ebab10e0d65530771e5eda8c863f736b59f00 | /home/jazofv1/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /home/jazofv1/.hioc-pe73-completion-604cfbae92f09d63/tools/pe73_completion.py 161bfe35db6050628e0eaed6fe112ac39b839712e0bb80b9397259aa65ef5f30 import-client --manifest-sha 604cfbae92f09d63815c061a760ebab10e0d65530771e5eda8c863f736b59f00
+sudo /root/.hioc-pe73-ca-signing-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /root/.hioc-pe73-completion-96cdbf4f64328b9f/tools/pe73_completion.py 12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070 sign-client --manifest-sha 96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5 | /home/jazofv1/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /home/jazofv1/.hioc-pe73-completion-96cdbf4f64328b9f/tools/pe73_completion.py 12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070 import-client --manifest-sha 96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5
 pe73_status=( "${PIPESTATUS[@]}" )
 printf "PE73_SIGNER_EXIT=%s PE73_IMPORT_EXIT=%s\n" "${pe73_status[0]}" "${pe73_status[1]}"
 ```
@@ -633,7 +648,7 @@ Target: **PI3 NUT&PIHOLE / jazofv1**.
 Validates public chains/pins and writes the inactive independent backend packet and HA transfer bundle last. Expected RESULT=PASS_RUNTIME_DISABLED_TRUST_COMPLETION. No product adapter is started and no active runtime configuration is written.
 
 ```bash
-/home/jazofv1/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /home/jazofv1/.hioc-pe73-completion-604cfbae92f09d63/tools/pe73_completion.py 161bfe35db6050628e0eaed6fe112ac39b839712e0bb80b9397259aa65ef5f30 complete-backend --manifest-sha 604cfbae92f09d63815c061a760ebab10e0d65530771e5eda8c863f736b59f00
+/home/jazofv1/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /home/jazofv1/.hioc-pe73-completion-96cdbf4f64328b9f/tools/pe73_completion.py 12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070 complete-backend --manifest-sha 96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5
 pe73_status=$?
 printf "PE73_EXIT_STATUS=%s\n" "$pe73_status"
 ```
@@ -645,7 +660,7 @@ Target: **PI5 HA / Terminal root**.
 Uses the authenticated pipe to obtain the matching chain/HMAC/independent ACL packet; validates its own local client key and writes the disabled packet last. Expected RESULT=PASS_HA_DISABLED_TRUST_PROVISIONING. No configuration.yaml change, integration reload or restart.
 
 ```bash
-/root/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /root/.hioc-pe73-completion-604cfbae92f09d63/tools/pe73_completion.py 161bfe35db6050628e0eaed6fe112ac39b839712e0bb80b9397259aa65ef5f30 ha-complete --manifest-sha 604cfbae92f09d63815c061a760ebab10e0d65530771e5eda8c863f736b59f00
+/root/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /root/.hioc-pe73-completion-96cdbf4f64328b9f/tools/pe73_completion.py 12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070 ha-complete --manifest-sha 96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5
 pe73_status=$?
 printf "PE73_EXIT_STATUS=%s\n" "$pe73_status"
 ```
@@ -657,7 +672,7 @@ Target: **PI3 NUT&PIHOLE / jazofv1, leave foreground session open**.
 Freshly verifies current approved baseline/no active transaction, payload integrity, original scheduler, disabled PE-7 roles and native consumer conditions. It creates only its private observer lease and listens for one authenticated PI5 session. WAITING_FOR_ONE_AUTHENTICATED_PI5_SESSION is readiness, not success. Leave this terminal open, then execute operation8 on PI5. Expected terminal RESULT=PASS_FINITE_PE73_TRUST_GUARD after authenticated FINISH; no consumer release or automatic lease deletion occurs.
 
 ```bash
-/home/jazofv1/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /home/jazofv1/.hioc-pe73-completion-604cfbae92f09d63/tools/pe73_completion.py 161bfe35db6050628e0eaed6fe112ac39b839712e0bb80b9397259aa65ef5f30 guard-backend --manifest-sha 604cfbae92f09d63815c061a760ebab10e0d65530771e5eda8c863f736b59f00
+/home/jazofv1/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /home/jazofv1/.hioc-pe73-completion-96cdbf4f64328b9f/tools/pe73_completion.py 12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070 guard-backend --manifest-sha 96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5
 pe73_status=$?
 printf "PE73_EXIT_STATUS=%s\n" "$pe73_status"
 ```
@@ -669,7 +684,7 @@ Target: **PI5 HA / Terminal root, while the finite PI3 guard waits**.
 Performs live native/Core filesystem proof, frontend TLS proof, exact Dashboard/resource continuity, mTLS/HMAC/independent ACL checks and fresh guard observations. A distinct HA transaction preserves exact private Dashboard/resource exports and file backups before mutation. Publishes four pinned files and verifies the served editor before exactly one resource/create and one additive Inventory card save. Preserves all six views/layout/unrelated resources. Expected RESULT=PASS_PE73_HA_DELIVERED_DISABLED. Trust identities, exports and terminal journal binding remain private; no service activation/migration/evaluation occurs.
 
 ```bash
-/root/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /root/.hioc-pe73-completion-604cfbae92f09d63/tools/pe73_completion.py 161bfe35db6050628e0eaed6fe112ac39b839712e0bb80b9397259aa65ef5f30 deliver-ha --manifest-sha 604cfbae92f09d63815c061a760ebab10e0d65530771e5eda8c863f736b59f00
+/root/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /root/.hioc-pe73-completion-96cdbf4f64328b9f/tools/pe73_completion.py 12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070 deliver-ha --manifest-sha 96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5
 pe73_status=$?
 printf "PE73_EXIT_STATUS=%s\n" "$pe73_status"
 ```
@@ -681,7 +696,7 @@ Target: **PI5 HA / Terminal root**.
 Starts a separate process, creates no lease and performs no publication. Verifies exact terminal journal/trust/context, actual four installed files/modes, full live additive Dashboard/resource state, private export/backups and exact HTTPS-served editor content. Checks hioc_operator remains unloaded and its services absent. Expected RESULT=PASS_PE73_HA_INDEPENDENT_INSTALLATION_VERIFICATION. It does not claim PE-7.4 UI saves or monitoring behavior has run.
 
 ```bash
-/root/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /root/.hioc-pe73-completion-604cfbae92f09d63/tools/pe73_completion.py 161bfe35db6050628e0eaed6fe112ac39b839712e0bb80b9397259aa65ef5f30 verify-ha --manifest-sha 604cfbae92f09d63815c061a760ebab10e0d65530771e5eda8c863f736b59f00
+/root/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /root/.hioc-pe73-completion-96cdbf4f64328b9f/tools/pe73_completion.py 12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070 verify-ha --manifest-sha 96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5
 pe73_status=$?
 printf "PE73_EXIT_STATUS=%s\n" "$pe73_status"
 ```

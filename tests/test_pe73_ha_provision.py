@@ -393,4 +393,17 @@ class PrivateFallbackTests(unittest.TestCase):
     def test_empty_private_answer_retains_consumer_owned_validation(self):
         with patch.object(q.getpass,'getpass',return_value=''):self.assertEqual(q.private_input('Hidden fixture: '),'')
 
+
+class OwnerAcceptedHTTPPlanTests(unittest.TestCase):
+    def test_exact_frontend_http_does_not_change_backend_protected_transport(self):
+        value=plan();value['frontend_origin']='http://192.168.100.251:8123'
+        self.assertIs(q.validate_plan(value),value)
+        packet=q.packet(value,'a'*64,p)
+        self.assertTrue(packet['ha']['hioc_operator']['operator']['server_url'].startswith('https://'))
+        self.assertFalse(packet['backend']['enabled'])
+    def test_other_plaintext_frontends_are_not_authorized(self):
+        for origin in ('http://ha.example','http://192.168.100.251:80','http://192.168.100.252:8123'):
+            value=plan();value['frontend_origin']=origin
+            with self.assertRaises(q.Blocked):q.validate_plan(value)
+
 if __name__=='__main__':unittest.main()

@@ -384,46 +384,59 @@ class Peer:
 
 
 class RouteProbe:
-    """Only the explicitly approved HA HTTPS origin, no redirects/auth export."""
-    def __init__(self, origin, expected_address, *, ca_file=None, _connection=http.client.HTTPSConnection):
-        url = urlsplit(origin)
-        require(url.scheme == 'https' and url.hostname and not url.username and not url.password
-            and url.path in ('','/') and not url.query and not url.fragment, 'HA_HTTP_ORIGIN_REQUIRED')
-        self.host, self.port = url.hostname, url.port or 443
-        address = ipaddress.ip_address(expected_address)
-        require(address.version == 4 and address.is_private and not address.is_loopback
-            and not address.is_unspecified and not address.is_multicast, 'APPROVED_PI5_FRONTEND_ADDRESS_REQUIRED')
-        self.expected_address = expected_address
-        self.context = ssl.create_default_context(cafile=ca_file)
-        self.context.minimum_version = ssl.TLSVersion.TLSv1_2
-        self.connection = _connection
-
+    """Credential-free public editor GET; HTTPS or exact owner-accepted HTTP."""
+    HTTP_ORIGIN='http://192.168.100.251:8123'
+    def __init__(self,origin,expected_address,*,ca_file=None,_connection=None):
+        try:url=urlsplit(origin);port=url.port
+        except (ValueError,TypeError):raise Stop('HA_HTTP_ORIGIN_REQUIRED') from None
+        require(url.hostname and not url.username and not url.password and url.path in ('','/')
+            and not url.query and not url.fragment and (port is None or 1<=port<=65535),'HA_HTTP_ORIGIN_REQUIRED')
+        self.scheme=url.scheme;self.host=url.hostname
+        self.port=port if port is not None else 443
+        self.origin=origin.rstrip('/')
+        require(self.scheme=='https' or (self.origin==self.HTTP_ORIGIN and expected_address=='192.168.100.251'),'HA_HTTP_ORIGIN_REQUIRED')
+        address=ipaddress.ip_address(expected_address)
+        require(address.version==4 and address.is_private and not address.is_loopback and not address.is_unspecified
+            and not address.is_multicast,'APPROVED_PI5_FRONTEND_ADDRESS_REQUIRED')
+        self.expected_address=expected_address
+        self.context=ssl.create_default_context(cafile=ca_file) if self.scheme=='https' else None
+        if self.context is not None:self.context.minimum_version=ssl.TLSVersion.TLSv1_2
+        self.connection=_connection or (http.client.HTTPSConnection if self.scheme=='https' else http.client.HTTPConnection)
+    def policy(self):
+        if self.scheme=='https':
+            require(self.context.check_hostname and self.context.verify_mode==ssl.CERT_REQUIRED
+                and self.context.minimum_version>=ssl.TLSVersion.TLSv1_2,'EDITOR_TLS_POLICY_DRIFT')
+        else:
+            require(self.scheme=='http' and self.origin==self.HTTP_ORIGIN and self.host==self.expected_address=='192.168.100.251'
+                and self.port==8123 and self.context is None,'EDITOR_HTTP_POLICY_DRIFT')
+    def native_transport(self):
+        self.policy()
+        return self.connection is (http.client.HTTPSConnection if self.scheme=='https' else http.client.HTTPConnection)
+    def opened(self):
+        self.policy()
+        kwargs=dict(timeout=15)
+        if self.scheme=='https':kwargs['context']=self.context
+        return self.connection(self.host,self.port,**kwargs)
+    def peer(self,connection):
+        actual=connection.sock.getpeername()
+        require(actual[0]==self.expected_address and actual[1]==self.port,'HA_FRONTEND_PEER_ADDRESS_MISMATCH')
     def endpoint(self):
-        """Read-only TLS/actual-peer preflight, before publication of an absent file."""
-        require(self.context.check_hostname and self.context.verify_mode==ssl.CERT_REQUIRED
-            and self.context.minimum_version>=ssl.TLSVersion.TLSv1_2,'EDITOR_TLS_POLICY_DRIFT')
-        connection=self.connection(self.host,self.port,context=self.context,timeout=15)
-        try:
-            connection.connect()
-            require(connection.sock.getpeername()[0]==self.expected_address,'HA_FRONTEND_PEER_ADDRESS_MISMATCH')
+        connection=self.opened()
+        try:connection.connect();self.peer(connection)
         finally:connection.close()
-
-    def __call__(self, url, expected):
-        require(url == '/local/hioc-asset-editor.js' and re.fullmatch('[0-9a-f]{64}', expected), 'EDITOR_ROUTE_SCOPE')
-        require(self.context.check_hostname and self.context.verify_mode == ssl.CERT_REQUIRED
-            and self.context.minimum_version >= ssl.TLSVersion.TLSv1_2, 'EDITOR_TLS_POLICY_DRIFT')
-        connection = self.connection(self.host, self.port, context=self.context, timeout=15)
+    def __call__(self,url,expected):
+        require(url=='/local/hioc-asset-editor.js' and re.fullmatch('[0-9a-f]{64}',expected),'EDITOR_ROUTE_SCOPE')
+        connection=self.opened()
         try:
-            connection.connect()
-            require(connection.sock.getpeername()[0] == self.expected_address, 'HA_FRONTEND_PEER_ADDRESS_MISMATCH')
-            connection.request('GET', url, headers={'Accept-Encoding':'identity', 'Cache-Control':'no-cache'})
-            response = connection.getresponse()
-            require(response.status == 200 and response.getheader('Content-Encoding') in (None, 'identity')
-                and response.getheader('Location') is None, 'EDITOR_HTTP_RESPONSE_INVALID')
-            raw = response.read(MAX + 1)
-            require(len(raw) <= MAX and d.sha(raw) == expected, 'EDITOR_HTTP_BYTES_MISMATCH')
+            connection.connect();self.peer(connection)
+            connection.request('GET',url,headers={'Accept-Encoding':'identity','Cache-Control':'no-cache'})
+            response=connection.getresponse()
+            require(response.status==200 and response.getheader('Content-Encoding') in (None,'identity')
+                and response.getheader('Location') is None,'EDITOR_HTTP_RESPONSE_INVALID')
+            raw=response.read(MAX+1)
+            require(len(raw)<=MAX and d.sha(raw)==expected,'EDITOR_HTTP_BYTES_MISMATCH')
             return {'url':url,'sha256':expected,'status':200,'identity_encoding':True}
-        finally: connection.close()
+        finally:connection.close()
 
 
 class Bindings:
@@ -758,7 +771,7 @@ def native_delivery(fs, proxy, trust, peer, local_state, route, read_object):
         and isinstance(proxy.sock, socket.socket) and proxy.sock.getpeername()[0] == '172.30.32.2'
         and isinstance(peer.channel, ssl.SSLSocket) and peer.channel.context.check_hostname
         and peer.channel.context.verify_mode == ssl.CERT_REQUIRED
-        and type(route) is RouteProbe and route.connection is http.client.HTTPSConnection,
+        and type(route) is RouteProbe and route.native_transport(),
         'NATIVE_BINDING_TYPES_REQUIRED')
     api = DeliveryAPI(proxy, fs)
     bindings = Bindings(fs, api, trust, peer, local_state)
@@ -788,7 +801,7 @@ def requirements():
             'shared_32_byte_HMAC_key_with_issuer_and_key_id',
             'independently_owned_backend_exact_actor_operation_asset_ACL_and_HA_allowlist',
             'approved_backend_address_port_HA_source_and_bounded_guard_endpoint',
-            'approved_verified_HTTPS_HA_frontend_origin_and_CA',
+            'approved_HA_frontend_verified_HTTPS_or_exact_owner_accepted_HTTP',
             'whole_process_reference_and_durable_exclusive_delivery_responsibility',
             'fresh_live_mTLS_peer_and_native_host_Core_root_proof'],
         'PE73':'IN_PROGRESS','PE74':'NOT_AUTHORIZED','production_ready':False,

@@ -22,7 +22,7 @@ import test_pe73_pi3_delivery as existing
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('pe73_ha_test', ROOT/'tools/pe73_ha_delivery.py')
 h = importlib.util.module_from_spec(spec); spec.loader.exec_module(h)
-SOURCE = {p:existing.git('show',h.RELEASE+':'+p) for p in h.MANIFEST}
+SOURCE = {p:existing.git('cat-file','blob',h.MANIFEST[p][1]) for p in h.MANIFEST}
 
 
 class Files(existing.FixtureFS):

@@ -42,8 +42,12 @@ def toolkit(expected,root=None):
     root=ROOT if root is None else root
     raw=(root/MANIFEST).read_bytes();require(sha(raw)==expected,'TOOLKIT_MANIFEST_IDENTITY')
     value=json.loads(raw)
-    require(set(value)=={'version','payload_release','files'} and value['version']==1 and
+    expected_keys={'version','payload_release','files'}|({'ha_payload_release'} if value.get('version')==2 else set())
+    require(set(value)==expected_keys and value['version'] in (1,2) and
         value['payload_release']=='20f7f4c64fd32865f006ecfb2135ae6bbcada16c','TOOLKIT_SCOPE')
+    if value['version']==2:
+        payloads={name.removeprefix('payloads/'):[row['sha256'],row['git_blob']] for name,row in value['files'].items() if name.startswith('payloads/')}
+        require(value['ha_payload_release']=='sha256:'+sha(canonical(payloads)),'HA_PAYLOAD_SET_IDENTITY')
     for name,row in value['files'].items():
         require(re.fullmatch(r'(?:tools|governance/pe7|payloads)/[A-Za-z0-9_./-]+',name) and
             '..' not in Path(name).parts,'TOOLKIT_PATH')
@@ -214,7 +218,7 @@ def plan(q):
         stage('SUBJECT_INPUT');subjects[name]=ask(label)
         require(1<=len(subjects[name])<=64 and all(32<=ord(ch)<127 for ch in subjects[name]),'EXPLICIT_CERTIFICATE_SUBJECT_REQUIRED')
     valid_days=number('Approved certificate validity days','VALIDITY_INPUT',1,3650)
-    stage('ORIGIN_INPUT');frontend_origin=ask('Existing approved HTTPS HA frontend origin')
+    stage('ORIGIN_BINDING');frontend_origin='http://192.168.100.251:8123'  # Exact owner-supplied production fact.
     issuer=uuid.uuid4().hex;name='hioc_pe73_'+secrets.token_hex(8)
     actors={actor:{op:{'scope':q.POPULATION_SCOPES[op],'amendment':AMENDMENT,'acceptance_reference':ACCEPTANCE} for op in operations}}
     value=dict(backend_address='192.168.100.252',ha_address='192.168.100.251',

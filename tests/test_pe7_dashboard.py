@@ -19,7 +19,7 @@ class Element {
 }
 let fixtureNow=Date.parse('2026-10-21T00:00:00.000000Z');
 const context = {Date:class extends Date {static now(){return fixtureNow;}}, HTMLElement:Element, document:{createElement:tag=>new Element(tag)},
-  customElements:{define:()=>{}}, crypto:{randomUUID:require('node:crypto').randomUUID}};
+  customElements:{define:()=>{}}, isSecureContext:false, crypto:{getRandomValues:array=>require('node:crypto').randomFillSync(array)}};
 vm.createContext(context);
 vm.runInContext(fs.readFileSync(process.argv[1],'utf8')+'\nglobalThis.Card=HiocAssetEditor;',context);
 const Card=context.Card; const id='dev_0123456789abcdef';
@@ -109,6 +109,14 @@ async function card(){const value=new Card();value.setConfig({asset_id:id});valu
  await observed.reload();assert.equal(observed.phase,'ready');assert.equal(observed.status,null);
  assert.equal(toggle(observed,'Expected Availability').checked,true);
  assert(all(observed).some(n=>String(n.textContent).includes('Status unavailable; no evaluated state assumed')));tested++;
+ const cryptoFixture=context.crypto;
+ context.crypto={}; const noRandom=await card(); const noRandomCount=calls.length;
+ await noRandom.save();assert.equal(noRandom.phase,'failed');assert.equal(calls.length,noRandomCount);
+ context.crypto=cryptoFixture;await noRandom.reload();await noRandom.save();
+ assert.equal(noRandom.phase,'ready');assert(calls.some(x=>x.service==='update_asset_policy' && /^[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$/.test(x.service_data.operation_id)));tested++;
+ context.crypto={getRandomValues:()=>{throw Error('fixture unavailable');}};
+ const brokenRandom=await card();const brokenCount=calls.length;await brokenRandom.save();
+ assert.equal(brokenRandom.phase,'failed');assert.equal(calls.length,brokenCount);context.crypto=cryptoFixture;tested++;
  console.log(JSON.stringify({javascript_cases:tested,result:'PASS',direct_adapter_calls:0,storage_writes:0}));
 })().catch(error=>{console.error(error);process.exitCode=1;});
 '''
@@ -126,7 +134,7 @@ class DashboardTests(unittest.TestCase):
                                 capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stderr)
         value = json.loads(result.stdout)
-        self.assertEqual(value['javascript_cases'], 17)
+        self.assertEqual(value['javascript_cases'], 19)
         self.assertEqual(value['result'], 'PASS')
 
     def test_minimal_dashboard_delivery_and_narrow_legacy_exclusion(self):

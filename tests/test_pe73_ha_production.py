@@ -660,4 +660,40 @@ class IntegratedBindingsTests(unittest.TestCase):
         self.assertEqual(self.fixture.fs.begins,0)
 
 
+
+class ExactHTTPFrontendTests(unittest.TestCase):
+    def probe(self,status=200,body=b'editor',headers=None):
+        response=Mock();response.status=status;response.read.return_value=body
+        response.getheader.side_effect=lambda k:(headers or {}).get(k)
+        self.connection=Mock();self.connection.sock.getpeername.return_value=('192.168.100.251',8123)
+        self.connection.getresponse.return_value=response;self.factory=Mock(return_value=self.connection)
+        return p.RouteProbe('http://192.168.100.251:8123','192.168.100.251',_connection=self.factory)
+    def test_exact_http_origin_credential_free_hash_bound_resource_read(self):
+        probe=self.probe();value=probe('/local/hioc-asset-editor.js',hashlib.sha256(b'editor').hexdigest())
+        self.assertEqual(value['status'],200);self.assertIsNone(probe.context)
+        self.assertNotIn('context',self.factory.call_args.kwargs)
+        self.connection.request.assert_called_once_with('GET','/local/hioc-asset-editor.js',headers={'Accept-Encoding':'identity','Cache-Control':'no-cache'})
+        self.connection.close.assert_called_once()
+    def test_every_other_plaintext_origin_or_credentials_refused(self):
+        for origin in ('http://192.168.100.251','http://192.168.100.251:8124','http://192.168.100.252:8123','http://ha.example:8123','http://user:secret@192.168.100.251:8123','http://192.168.100.251:8123/path','http://192.168.100.251:8123?x=1'):
+            with self.subTest(origin=origin),self.assertRaises(p.Stop):p.RouteProbe(origin,'192.168.100.251')
+    def test_actual_peer_and_port_are_mandatory(self):
+        for actual in (('192.168.100.252',8123),('192.168.100.251',80)):
+            probe=self.probe();self.connection.sock.getpeername.return_value=actual
+            with self.assertRaisesRegex(p.Stop,'PEER_ADDRESS'):probe.endpoint()
+            self.connection.request.assert_not_called()
+    def test_http_redirect_compression_and_wrong_bytes_fail_closed(self):
+        for kwargs in ({'status':302},{'headers':{'Location':'http://elsewhere/'}},{'headers':{'Content-Encoding':'gzip'}},{'body':b'changed'}):
+            probe=self.probe(**kwargs)
+            with self.subTest(kwargs=kwargs),self.assertRaises(p.Stop):probe('/local/hioc-asset-editor.js',hashlib.sha256(b'editor').hexdigest())
+    def test_http_policy_drift_and_custom_native_transport_refused(self):
+        probe=self.probe();self.assertFalse(probe.native_transport());probe.port=80
+        with self.assertRaisesRegex(p.Stop,'HTTP_POLICY_DRIFT'):probe.endpoint()
+        self.factory.assert_not_called()
+    def test_https_failure_never_falls_back_to_http(self):
+        factory=Mock(side_effect=ssl.SSLError('fixture'))
+        probe=p.RouteProbe('https://ha.example','192.168.100.251',_connection=factory)
+        with self.assertRaises(ssl.SSLError):probe.endpoint()
+        self.assertEqual(probe.scheme,'https');factory.assert_called_once()
+
 if __name__=='__main__':unittest.main()

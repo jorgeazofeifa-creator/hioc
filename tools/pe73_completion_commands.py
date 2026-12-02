@@ -14,7 +14,8 @@ def build():
     files={**{'tools/'+p+'.py':(ROOT/'tools'/(p+'.py')).read_bytes().replace(b'\r\n',b'\n') for p in TOOLS},
         **{p:(ROOT/p).read_bytes().replace(b'\r\n',b'\n') for p in GOV},
         **{'payloads/'+p:(ROOT/p).read_bytes().replace(b'\r\n',b'\n') for p in PAYLOADS}}
-    manifest=json.dumps(dict(version=1,payload_release='20f7f4c64fd32865f006ecfb2135ae6bbcada16c',
+    manifest=json.dumps(dict(version=2,payload_release='20f7f4c64fd32865f006ecfb2135ae6bbcada16c',
+        ha_payload_release='sha256:'+sha(json.dumps({name.removeprefix('payloads/'):[sha(raw),blob(raw)] for name,raw in files.items() if name.startswith('payloads/')},sort_keys=True,separators=(',',':')).encode()),
         files={p:dict(sha256=sha(raw),git_blob=blob(raw)) for p,raw in sorted(files.items())}),sort_keys=True,indent=2).encode()+b'\n'
     (ROOT/MANIFEST).write_bytes(manifest);files[MANIFEST]=manifest
     stream=io.BytesIO()

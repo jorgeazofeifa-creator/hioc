@@ -5,6 +5,58 @@ Status: PE-7.1 COMPLETE/PASS; independent focused recheck ACCEPT. Repository imp
 The final governance disposition below supersedes preparation-time status and next-action labels.
 Earlier narratives remain historical evidence, including the original independent REJECT.
 
+## Exact owner-accepted HTTP frontend compatibility correction
+
+PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED; no production execution.
+OPERATOR_SUPPLIED: existing browser frontend http://192.168.100.251:8123; preparation
+is incomplete in an existing interactive process. The owner accepts this frontend
+transport's confidentiality risk and expressly preserves HA-to-HIOC mTLS/security.
+Contract§5 protects that independent backend leg; no mandatory actor, permission,
+Origin/CSRF, replay, key-custody or backend TLS control is removed.
+
+Exact origin only; no alias/alternateHTTPport/credentials/redirect/downgrade. Resource
+probe is credential-free, actual-peer/port checked, bounded200 identity-encoded
+GET of only the pinned public editor. HTTP does not provide browser-leg transport
+confidentiality/integrity; socket identity/hash is not TLS authentication.
+
+The secure-context randomUUID editor dependency also required correction for
+operation over ordinary LANHTTP. CSPRNG getRandomValues preserves UUIDv4 bits and
+32hex protocol identity, with no weak fallback and refusal before pending/service
+mutation. Original five HA blobs remain exact; only the editor is a pinned successor.
+Current d.RELEASE is contentSHA of six SHA/Gitblob tuples, not a Git commit;
+d.BASE_RELEASE retains51398. Manifestv2 separately identifies HA successor versus
+unchanged PI3release20f7; legacyv1 immutable compatibility remains, new commandspinv2.
+Tests read immutable Git blobs, including the new public editor blob, not a mutable
+checkout substitute. Historical objects, accepted seals and source pins are unchanged.
+
+The owner explicitly requests focused validation for this correction. This is not
+an extension by assumption of the previous TTY exception; original C20 remains.
+Exact explicit suite selection, direct totals, historical replay and frozen source/
+archive identities are retained in the transport record. The initial run found
+stale current artifact rows and a Windows empty inheritedGit-config propagation
+error. Current authorized rows are refreshed. The external harness preserves the
+complete existing environment explicitly for Git subprocesses, changing no config
+values/security checks or historical assertions. No full regression is run.
+
+Source review and focused editor review ACCEPT.
+Final qualification:407 executed,407 passed,0 failures,0 errors,0 individual
+skips and0 class skips. Explicit selection: test_pe73_completion,
+test_pe73_ha_delivery, test_pe73_ha_production, test_pe73_ha_provision,
+test_pe73_ca_custody, test_pe73_pi3_provision_environment.ActualAPIWindowsTests,
+test_pe7_dashboard.DashboardTests, test_pe7_ha.HAIdentityTests,
+test_pe7_security.SecurityTests. Established bundled Windows Python -B stdin,
+repository cwd, shell-free Git PATH, HIOC_TEST_SHELL cleared,
+sys.path[:0]=['tests','pi4/lib']; named immutable historical replay unchanged.
+The external harness explicitly preserves inherited Git environment values on
+Windows; no repository harness, config value or historical assertion was weakened.
+Actual Node editor fixture:19 cases, insecure context/no randomUUID, native Node
+CSPRNG, missing/throwing RNG refusal and no pending latch. Local cryptographic and
+TLS fixtures passed; no native PI3/PI5/browser or production execution is claimed.
+Source/package bytes were frozen before/after. No full regression or broad discovery.
+ No native HA/browser or PI3 behavior is claimed. The current process
+must be stopped at its input and its actual receipt/status reviewed, not hotpatched,
+cleaned or retried. [Complete operator inputs and stop procedure](PE73_FRONTEND_TRANSPORT_AND_OPERATOR_INPUTS.md).
+
 ## Supplemental overnight terminal and delivery readiness correction
 
 PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED; no production execution.

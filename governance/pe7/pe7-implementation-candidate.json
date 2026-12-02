@@ -1,18 +1,18 @@
 {
   "artifacts": [
     {
-      "file_sha256": "14497820b44670c3f8637be2296e4b102608ba5e88cd22fb0075a4c828fba348",
-      "git_blob": "9212322e8b952abbb8abc47a4a9b96b789bb8e9a",
+      "file_sha256": "93f5a46a5e52b5a1530102ad37943dd8827d1a7986540f5a99fef5df846849c2",
+      "git_blob": "8b403bdd3f59c766215fbcd167915ce8cb42a6b3",
       "mode": "100644",
       "path": "docs/HIOC_MASTER_PLAN.md",
-      "sha256": "14497820b44670c3f8637be2296e4b102608ba5e88cd22fb0075a4c828fba348"
+      "sha256": "93f5a46a5e52b5a1530102ad37943dd8827d1a7986540f5a99fef5df846849c2"
     },
     {
-      "file_sha256": "39df253fe16070aad0f84c1893ed27881131a20f45d83d9b987900876f75e968",
-      "git_blob": "b2320e881308cfca4a85d575eb586a86a0a3cfa9",
+      "file_sha256": "6613d81f75390bea1845764d5d310a508e627143a45da797a496da9b8a04f87e",
+      "git_blob": "e8b23914e5956ca7b2128697f1333219bc444e55",
       "mode": "100644",
       "path": "docs/PE7_EXPECTED_AVAILABILITY_IMPLEMENTATION.md",
-      "sha256": "39df253fe16070aad0f84c1893ed27881131a20f45d83d9b987900876f75e968"
+      "sha256": "6613d81f75390bea1845764d5d310a508e627143a45da797a496da9b8a04f87e"
     },
     {
       "file_sha256": "db8e25ba10e7038ee56a66aa12481d11c18b731a22ee4dfdc4de761031a9e14d",
@@ -57,11 +57,11 @@
       "sha256": "910668e283dcd158664e720eed591a98b2e44ac79303a752c1f8f16a31fa722b"
     },
     {
-      "file_sha256": "f8ff3c590a111545f9dac452c8c93eb9b1abc97694d1b90a77e92f9fd039f52c",
-      "git_blob": "472b5fa4345f296cee27980a5a9266ae84553a85",
+      "file_sha256": "ed1228d1d4b221c015c0e1fb09bd0e5d39212437dc2f8049cf5eac3b90ed337f",
+      "git_blob": "77325e82415a1bfa8833dd0e8e251d747ea9bf94",
       "mode": "100644",
       "path": "homeassistant/www/hioc-asset-editor.js",
-      "sha256": "f8ff3c590a111545f9dac452c8c93eb9b1abc97694d1b90a77e92f9fd039f52c"
+      "sha256": "ed1228d1d4b221c015c0e1fb09bd0e5d39212437dc2f8049cf5eac3b90ed337f"
     },
     {
       "file_sha256": "43d84f837243606ee58fb64f3febbc28f7766d05378045b42213c7adf48127ab",
@@ -239,11 +239,11 @@
       "sha256": "e45f5357e353b4b25388cc8648799a3b3940e53f0e8f2849983017f22a3c6632"
     },
     {
-      "file_sha256": "045ea4695b0b7adab2aec7e21c7e768f6cbe895d512bc89e3480ed03abcf823f",
-      "git_blob": "77e38f80be2e667c162b940fd7f111b614e07b57",
+      "file_sha256": "670623712e31bcfa9c1e9992e51ba4bc893cb9119972972651e08f04270c530b",
+      "git_blob": "9d5de113faef84b320d18df219011b66e5b90aa8",
       "mode": "100644",
       "path": "tests/test_pe7_dashboard.py",
-      "sha256": "045ea4695b0b7adab2aec7e21c7e768f6cbe895d512bc89e3480ed03abcf823f"
+      "sha256": "670623712e31bcfa9c1e9992e51ba4bc893cb9119972972651e08f04270c530b"
     },
     {
       "file_sha256": "1b77ac7c147a426046674f74f28e0d193a029faebf17ca7e0c190326d3af869b",

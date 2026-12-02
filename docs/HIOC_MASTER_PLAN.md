@@ -6274,6 +6274,20 @@ is a permanent Working Agreement completion requirement.
 
 # Implementation Status
 
+### PE-7.3 exact HTTP frontend correction — current
+
+PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED; AUTOMATIC_RETRY=DISABLED.
+The owner establishes http://192.168.100.251:8123 as the existing browser frontend
+and accepts its confidentiality risk. Exact frontend-only compatibility preserves
+HA-to-HIOC/observer mTLS, actor context, independent ACLs, replay and key custody.
+The editor's CSPRNG operation IDs now work without a secure context; its new Git
+blob is explicitly pinned in a six-blob HA content set. The13 PI3 payloads and all
+historical accepted artifacts remain unchanged. No HA infrastructure change or
+production access/deployment/activation is performed. Current preparation is still
+an old live process: stop its active input safely and review the actual receipt
+before further action. [All remaining inputs and procedure](PE73_FRONTEND_TRANSPORT_AND_OPERATOR_INPUTS.md).
+No preparation retry, cleanup or PE-7.4 activity is authorized.
+
 ### PE-7.3 supplemental overnight correction — current engineering result
 
 PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
@@ -8648,6 +8662,17 @@ Phase 7A - Passive Living Inventory
 
 ## Current Objective
 
+### CURRENT PE-7.3 frontend compatibility and pending-process disposition
+
+Complete the bounded published correction for the exact owner-accepted HTTP
+frontend, with mandatory backend mTLS and authenticated operator controls intact.
+The current live prepare-backend cannot load the correction. Next operator action
+is the worksheet's safe active-prompt stop/status capture, then receipt review;
+no new preparation, assessment, cleanup or activation follows automatically.
+PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED.
+
+### Historical objective before the HTTP frontend correction (preserved)
+
 ### CURRENT PE-7.3 corrected input and remaining-delivery readiness
 
 The authorized Windows correction, focused qualification, independent review and
@@ -10070,6 +10095,18 @@ Durable Post-Run Reconciliation is PASS/CLOSED with explicit UNAVAILABLE origina
 revalidation and RECORDED evidence limitation. See [durable reconciliation closure](PE4_HOME_ASSISTANT_ASSOCIATION_DURABLE_POST_RUN_RECONCILIATION_CLOSURE.md).
 
 ## Next Planned Task
+
+### CURRENT PE-7.3 stop pending old input and review its receipt
+
+Use the [consolidated operator worksheet](PE73_FRONTEND_TRANSPORT_AND_OPERATOR_INPUTS.md)
+for the exact still-active public prompt stop and status capture. Do not paste a
+new source command into that prompt. Preserve the actual nonzero receipt/status
+and STOP for review before any separately authorized continuation. Publishing a
+correction is not preparation-retry authority. No Codex PI3/PI5 access, production
+operation, cleanup, migration or activation. PE73_STATUS=IN_PROGRESS;
+PE74_STATUS=NOT_AUTHORIZED; AUTOMATIC_RETRY=DISABLED.
+
+### Historical next action before the HTTP frontend correction (preserved)
 
 ### CURRENT PE-7.3 separately authorized post-correction assessment
 

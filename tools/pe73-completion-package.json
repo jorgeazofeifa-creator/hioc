@@ -29,8 +29,8 @@
       "sha256": "910668e283dcd158664e720eed591a98b2e44ac79303a752c1f8f16a31fa722b"
     },
     "payloads/homeassistant/www/hioc-asset-editor.js": {
-      "git_blob": "472b5fa4345f296cee27980a5a9266ae84553a85",
-      "sha256": "f8ff3c590a111545f9dac452c8c93eb9b1abc97694d1b90a77e92f9fd039f52c"
+      "git_blob": "77325e82415a1bfa8833dd0e8e251d747ea9bf94",
+      "sha256": "ed1228d1d4b221c015c0e1fb09bd0e5d39212437dc2f8049cf5eac3b90ed337f"
     },
     "tools/hioc-pe73-pi3-delivery.py": {
       "git_blob": "2e485c1cb1f40735a3645f84b45b272b683a97b2",
@@ -41,36 +41,36 @@
       "sha256": "b0d0a6a47f50e294204beac40946b7a446979bb5577ea08d13ea79b0c85bc4c9"
     },
     "tools/pe73_completion.py": {
-      "git_blob": "66134eb278dab3ebe1d9f6347752158f41304e2f",
-      "sha256": "161bfe35db6050628e0eaed6fe112ac39b839712e0bb80b9397259aa65ef5f30"
+      "git_blob": "abba9df59358d446568d004cbb1c6e5660d04bff",
+      "sha256": "12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070"
     },
     "tools/pe73_ha_assess.py": {
       "git_blob": "fa982856b6ff877f2f528b6da6d61b8ae9c7f4e9",
       "sha256": "da4c97ef7e5acaf5840b9cbca03ee0cd888183e784a3f55bb8671b45b8372443"
     },
     "tools/pe73_ha_delivery.py": {
-      "git_blob": "c84d41fc85725dbe4cc61957d5ec7b6b40d81538",
-      "sha256": "3b36ce056f8b43b119a3a5fd489e06d7511bad3cf9eab5bcd2fab7dfd8bb9480"
+      "git_blob": "4b15d088e24edb9c35c4ca50ea47735768bec00f",
+      "sha256": "6d1377ba16730f29985a33d1b090aaacebb0bfe876df44ec13e808a3bec0ff03"
     },
     "tools/pe73_ha_live_qualify.py": {
       "git_blob": "9aeb9b6ef4574bb17d0346e23c962ab42d4fa59a",
       "sha256": "ce4bbd30fdb268ec28637f990b85e9640d174a120eba971ed730f7ba94dfb845"
     },
     "tools/pe73_ha_production.py": {
-      "git_blob": "de9b99cecb754cf6ad8b3e32a4e7dcea281091a0",
-      "sha256": "2426d3cc16c4a9e7dc9614480cb6ac9a6d4d48eabe31ed700faebaafab835275"
+      "git_blob": "5d8a34d3852690f85d81afa28c51e42a7efa6830",
+      "sha256": "baaa530b3d44537be95eda15b80ba33bf8e1efb9df4d813e66ae32fc7cc5e870"
     },
     "tools/pe73_ha_provision.py": {
-      "git_blob": "7b8cd411c5050fa0458b4aa8158f81b5937cce03",
-      "sha256": "a31231e00e67d8234615d564492315c2a2d272b48bbda67db501bba68cea3a06"
+      "git_blob": "f00d34ec2c2e291f149ef804b17633d6eebc6cdd",
+      "sha256": "0f6810cddefcf47b7f6b04b7c9787e068c9efefc389355a45979002195ab2632"
     },
     "tools/pe73_maintenance_window.py": {
       "git_blob": "16ad5ed65622c143de5ed5ce0c58e9b2916e8895",
       "sha256": "756eb3ad2c43047a60a43398afb4c34d165dad8729803099dc367da90f1bd741"
     },
     "tools/pe73_pi3_provision_environment.py": {
-      "git_blob": "c8e9ec7976ba560c8d96e3a3a89964f40592fc6d",
-      "sha256": "e7d6a3241e92575c11dd103541c7578771473ff9299795de298aa2c203bdba87"
+      "git_blob": "26c025b7752bad10a8b934ca8c021e777c47ad82",
+      "sha256": "f13b638f60e66ea4a8695c1859980accc4f584309bb675bd8f23040325802ab5"
     },
     "tools/pe73_provision_environment.py": {
       "git_blob": "0f8782556612c26e32474be3f432b21c5797a61d",
@@ -85,6 +85,7 @@
       "sha256": "906f028323b9786a864b825998786e93b9dfb9be3ba82f9f4f84b7d565a0b97b"
     }
   },
+  "ha_payload_release": "sha256:0096779f66b2c7fda5f3ea54639b5a97e03f3141c7d29b9c12470325f9f0e99c",
   "payload_release": "20f7f4c64fd32865f006ecfb2135ae6bbcada16c",
-  "version": 1
+  "version": 2
 }

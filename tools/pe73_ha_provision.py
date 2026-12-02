@@ -33,8 +33,8 @@ import uuid
 
 BASE = '686be8841f461eacd57a9076948acf632bbf7bea'
 PINS = {
- 'pe73_ha_production':'2426d3cc16c4a9e7dc9614480cb6ac9a6d4d48eabe31ed700faebaafab835275',
- 'pe73_ha_delivery':'3b36ce056f8b43b119a3a5fd489e06d7511bad3cf9eab5bcd2fab7dfd8bb9480',
+ 'pe73_ha_production':'baaa530b3d44537be95eda15b80ba33bf8e1efb9df4d813e66ae32fc7cc5e870',
+ 'pe73_ha_delivery':'6d1377ba16730f29985a33d1b090aaacebb0bfe876df44ec13e808a3bec0ff03',
  'pe73_ha_assess':'da4c97ef7e5acaf5840b9cbca03ee0cd888183e784a3f55bb8671b45b8372443',
  'pe73_ha_live_qualify':'ce4bbd30fdb268ec28637f990b85e9640d174a120eba971ed730f7ba94dfb845',
  'pe73_maintenance_window':'756eb3ad2c43047a60a43398afb4c34d165dad8729803099dc367da90f1bd741',
@@ -150,7 +150,7 @@ def validate_plan(plan):
         url=urlsplit(plan['frontend_origin']);port=url.port
     except (ValueError,TypeError):raise Blocked('APPROVED_EXISTING_HTTPS_FRONTEND_REQUIRED') from None
     require(port is None or 1<=port<=65535,'APPROVED_EXISTING_HTTPS_FRONTEND_REQUIRED')
-    require(url.scheme=='https' and url.hostname and not url.username and not url.password
+    require((url.scheme=='https' or plan['frontend_origin'] in ('http://192.168.100.251:8123','http://192.168.100.251:8123/')) and url.hostname and not url.username and not url.password
         and url.path in ('','/') and not url.query and not url.fragment,'APPROVED_EXISTING_HTTPS_FRONTEND_REQUIRED')
     require(re.fullmatch('[A-Za-z0-9_-]{8,96}',plan['reference']) and re.fullmatch('[0-9a-f]{64}',plan['helper_sha256']), 'PROVISION_REFERENCE_INVALID')
     require(type(plan['toolkit'])is str and PurePosixPath(plan['toolkit']).is_absolute() and '..' not in PurePosixPath(plan['toolkit']).parts,'TOOLKIT_PATH_INVALID')
@@ -427,7 +427,7 @@ def plan_wizard(toolkit):
         'ca_name':ask('Offline CA subject label'),'server_name':ask('Server certificate subject label'),
         'client_name':ask('HA client certificate subject label'),'valid_days':int(ask('Certificate validity days')),
         'issuer':issuer,'key_id':'pe73_'+secrets.token_hex(8),'actors':actors,
-        'frontend_origin':ask('Existing approved HTTPS HA frontend origin'),
+        'frontend_origin':ask('Approved HA frontend origin (owner-accepted HTTP or verified HTTPS)'),
         'reference':'PE73_PROVISION_'+issuer,'toolkit':str(toolkit),
         'helper_sha256':sha(Path(__file__).read_bytes())}
     return validate_plan(plan)

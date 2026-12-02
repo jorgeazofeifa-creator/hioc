@@ -5,6 +5,13 @@ const HIOC_TYPES = [
   ["smart_home_hub_bridge", "Smart Home Hub / Bridge"], ["other_infrastructure", "Other Infrastructure"],
 ];
 const HIOC_PENDING = new Set();
+function hiocOperationId() {
+  // Browser CSPRNG is available on the owner-accepted HTTP HA origin too.
+  if (!globalThis.crypto || typeof globalThis.crypto.getRandomValues !== "function") throw new Error("Secure randomness unavailable");
+  const bytes = new Uint8Array(16); globalThis.crypto.getRandomValues(bytes);
+  bytes[6] = (bytes[6] & 15) | 64; bytes[8] = (bytes[8] & 63) | 128;
+  return Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+}
 class HiocAssetEditor extends HTMLElement {
   setConfig(config) {
     if (!config || (config.asset_id && !/^dev_[0-9a-f]{16}$/.test(config.asset_id)) ||
@@ -50,8 +57,10 @@ class HiocAssetEditor extends HTMLElement {
     if (this.phase !== "ready" || !this.confirmed || HIOC_PENDING.has(key)) return;
     if (this.confirmed.revision === null && this.confirmed.attachment !== "strong") return;
     if (this.draft.expected_availability === true && this.confirmed.attachment !== "strong") return;
+    let operation_id;
+    try { operation_id = hiocOperationId(); }
+    catch (_) { this.phase = "failed"; this.render(); return; }
     HIOC_PENDING.add(key); ++this.generation;
-    const operation_id = crypto.randomUUID().replaceAll("-", "");
     const data = {asset_id: key, store_epoch: this.confirmed.store_epoch,
       expected_store_revision: this.confirmed.store_revision, expected_revision: this.confirmed.revision,
       operation_id, fields: {...this.draft}};

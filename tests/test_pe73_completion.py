@@ -289,7 +289,7 @@ class OperatorJourneyTests(unittest.TestCase):
     def test_entire_input_boundary_uses_actual_nonseekable_policy_helper(self):
         q=self.q();opened,calls,sink=self.answer()
         with __import__('test_pe73_ha_provision').terminal_boundary(opened),patch.object(q.getpass,'getpass',side_effect=['fixture_actor',' get, create, update, result, availability_status ']):value=c.plan(q)
-        self.assertEqual(value['backend_port'],12345);self.assertEqual(len(calls),14)
+        self.assertEqual(value['backend_port'],12345);self.assertEqual(len(calls),12);self.assertEqual(value['frontend_origin'],'http://192.168.100.251:8123')
         self.assertEqual(set(value['actors']['fixture_actor']),set(q.POPULATION_SCOPES))
         self.assertNotIn(b'fixture_actor',sink);self.assertNotIn(b'eligible_inventory',sink)
     def test_non_numeric_policy_has_stage_without_private_value(self):
@@ -348,5 +348,18 @@ class ReadinessReviewTests(unittest.TestCase):
         def interrupted(*args):c.stage('TRUST_WRITES',persistence=True);raise KeyboardInterrupt()
         with patch.object(c.sys,'argv',['runner','prepare-backend','--manifest-sha','a'*64]),patch.object(c,'run',side_effect=interrupted),patch('builtins.print') as output:self.assertEqual(c.main(),1)
         receipt=json.loads(output.call_args.args[0]);self.assertEqual(receipt['failure_code'],'OPERATOR_INTERRUPTED');self.assertTrue(receipt['persistent_mutation_attempted']);self.assertEqual(receipt['failure_stage'],'TRUST_WRITES')
+
+
+class HTTPPayloadIdentityTests(unittest.TestCase):
+    def test_current_payload_set_is_content_addressed_and_base_remains_historical(self):
+        value=json.loads((ROOT/c.MANIFEST).read_bytes());d=c.module('pe73_ha_delivery')
+        self.assertEqual(value['version'],2);self.assertEqual(value['ha_payload_release'],d.RELEASE)
+        self.assertEqual(d.BASE_RELEASE,'51398bab4e2293b578b2cdac2d0740c3738cab2f')
+        self.assertEqual(d.RELEASE,'sha256:'+c.sha(c.canonical(d.MANIFEST)))
+    def test_inconsistent_payload_set_identity_is_rejected_before_native_access(self):
+        value=json.loads((ROOT/c.MANIFEST).read_bytes());value['ha_payload_release']='sha256:'+'0'*64
+        with tempfile.TemporaryDirectory() as name,patch.object(c,'ROOT',Path(name)):
+            path=Path(name)/c.MANIFEST;path.parent.mkdir();path.write_bytes(c.canonical(value))
+            with self.assertRaisesRegex(c.Stop,'HA_PAYLOAD_SET_IDENTITY'):c.toolkit(c.sha(path.read_bytes()))
 
 if __name__=='__main__':unittest.main()
