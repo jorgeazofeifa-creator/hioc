@@ -1,0 +1,294 @@
+{
+  "artifacts": [
+    {
+      "git_blob": "732968b7b2956cadc7a1de81f9de1690b1a9b87d",
+      "path": "docs/HIOC_MASTER_PLAN.md",
+      "sha256": "8fe8a3539bc4cbc53efc6d2d034385ea1639fe5c7d2be1db104c018561608a26"
+    },
+    {
+      "git_blob": "2dd3216c2884aa80b4441ae49dd536fdb8c8dd58",
+      "path": "docs/PE7_EXPECTED_AVAILABILITY_IMPLEMENTATION.md",
+      "sha256": "be021d759f40d915db6aad2b1adbe1223a22f563d14e86c93e4485021376d6fa"
+    },
+    {
+      "git_blob": "aac59e0a74672b72f455518a23956fcb7f07ceba",
+      "path": "docs/PE73_REMAINING_DELIVERY.md",
+      "sha256": "fbce06622235424d5b8f43428b79acea851e67ca1908607ab02fc23b1e8ef9ff"
+    },
+    {
+      "git_blob": "978ec90d69aa6e8bf5380a0b2685ae12ae780e6c",
+      "path": "docs/PE73_PI5_DURABLE_PROVISIONING.md",
+      "sha256": "295f5001336081bf690c760ebe3a00431ac29426ade95b52c8175beec94e2aa8"
+    },
+    {
+      "git_blob": "8a54d3214d4f6ba7cb2e65328e4125e5cb93eea9",
+      "path": "docs/PE73_FRONTEND_TRANSPORT_AND_OPERATOR_INPUTS.md",
+      "sha256": "3221768d188f0980a3303050aed746ff0ca0786c44cf2cc68901bc75821df994"
+    },
+    {
+      "git_blob": "d66a778417be4a4220edd9046c0f669ae28b0157",
+      "path": "governance/pe7/pe7-implementation-candidate.json",
+      "sha256": "e88a6aa11a2531d252be9ecf86981281a9bc003f2d3c7776a45e34f1c0dfdcae"
+    }
+  ],
+  "authority": {
+    "checklist": "docs/PE73_REMAINING_DELIVERY.md#final-closure-evidence",
+    "contract": "docs/PE7_EXPECTED_AVAILABILITY_IMPLEMENTATION_CONTRACT.md",
+    "section": "13. Bounded checkpoint sequence and implementation scope",
+    "user_task": "PE-7.3 \u2014 Final Production Acceptance and Formal Closure"
+  },
+  "baseline_commit": "904de6b99c6ba03fc4e2a9fd3666cd927dcafb3d",
+  "boundaries": {
+    "Codex_PI3_access": false,
+    "Codex_PI5_access": false,
+    "activation": false,
+    "certificate_regeneration": false,
+    "cleanup": false,
+    "environment_changes": false,
+    "installation": false,
+    "migration": false,
+    "production_execution": false,
+    "tests_run": 0
+  },
+  "evidence": {
+    "Codex_on_host_observation": false,
+    "all_nine_accepted": true,
+    "classification": "OPERATOR_SUPPLIED",
+    "live_pair_accepted_at_operation8": true,
+    "operation6_field_preserved": true,
+    "operation9_new_observer_lease": false,
+    "operations": [
+      {
+        "accepted": true,
+        "evidence_class": "OPERATOR_SUPPLIED",
+        "input_completeness": "REPORTED_FIELDS_ONLY",
+        "operation": 1,
+        "reported_exit_statuses": {
+          "PE73_EXIT_STATUS": 0
+        },
+        "reported_receipt": {
+          "RESULT": "PASS_PI3_TRUST_REQUEST_PREPARATION"
+        }
+      },
+      {
+        "accepted": true,
+        "evidence_class": "OPERATOR_SUPPLIED",
+        "input_completeness": "REPORTED_FIELDS_ONLY",
+        "operation": 2,
+        "reported_exit_statuses": {
+          "PE73_IMPORT_EXIT": 0,
+          "PE73_SIGNER_EXIT": 0
+        },
+        "reported_receipt": {
+          "RESULT": "PASS_PUBLIC_CERTIFICATE_IMPORTED"
+        }
+      },
+      {
+        "accepted": true,
+        "evidence_class": "OPERATOR_SUPPLIED",
+        "input_completeness": "REPORTED_FIELDS_ONLY",
+        "operation": 3,
+        "reported_exit_statuses": {
+          "PE73_EXIT_STATUS": 0
+        },
+        "reported_receipt": {
+          "RESULT": "PASS_PI5_LOCAL_CLIENT_KEY_REQUEST"
+        }
+      },
+      {
+        "accepted": true,
+        "evidence_class": "OPERATOR_SUPPLIED",
+        "input_completeness": "REPORTED_FIELDS_ONLY",
+        "operation": 4,
+        "reported_exit_statuses": {
+          "PE73_IMPORT_EXIT": 0,
+          "PE73_SIGNER_EXIT": 0
+        },
+        "reported_receipt": {
+          "RESULT": "PASS_PUBLIC_CERTIFICATE_IMPORTED"
+        }
+      },
+      {
+        "accepted": true,
+        "evidence_class": "OPERATOR_SUPPLIED",
+        "input_completeness": "REPORTED_FIELDS_ONLY",
+        "operation": 5,
+        "reported_exit_statuses": {
+          "PE73_EXIT_STATUS": 0
+        },
+        "reported_receipt": {
+          "RESULT": "PASS_RUNTIME_DISABLED_TRUST_COMPLETION",
+          "activation": false
+        }
+      },
+      {
+        "accepted": true,
+        "evidence_class": "OPERATOR_SUPPLIED",
+        "input_completeness": "REPORTED_FIELDS_ONLY",
+        "operation": 6,
+        "reported_exit_statuses": {
+          "PE73_EXIT_STATUS": 0
+        },
+        "reported_receipt": {
+          "RESULT": "PASS_HA_DISABLED_TRUST_PROVISIONING",
+          "activation": false,
+          "cross_host_live_validation": "REQUIRED"
+        }
+      },
+      {
+        "accepted": true,
+        "evidence_class": "OPERATOR_SUPPLIED",
+        "input_completeness": "COMPLETE_JSON_AS_SUPPLIED",
+        "operation": 7,
+        "reported_exit_statuses": {
+          "PE73_EXIT_STATUS": 0
+        },
+        "reported_receipt": {
+          "PE73": "IN_PROGRESS",
+          "PE74": "NOT_AUTHORIZED",
+          "PI3_runtime_replaced": false,
+          "RESULT": "PASS_FINITE_PE73_TRUST_GUARD",
+          "STOP_REQUIRED": true,
+          "activation": false,
+          "automatic_retry": false
+        }
+      },
+      {
+        "accepted": true,
+        "evidence_class": "OPERATOR_SUPPLIED",
+        "input_completeness": "COMPLETE_JSON_AS_SUPPLIED",
+        "operation": 8,
+        "reported_exit_statuses": {
+          "PE73_EXIT_STATUS": 0
+        },
+        "reported_receipt": {
+          "PE73": "IN_PROGRESS",
+          "PE74": "NOT_AUTHORIZED",
+          "PI3_runtime_replaced": false,
+          "RESULT": "PASS_PE73_HA_DELIVERED_DISABLED",
+          "STOP_REQUIRED": true,
+          "activation": false,
+          "automatic_retry": false,
+          "export_backup": "PASS",
+          "files": 4,
+          "trust": "LIVE_MTLS_HMAC_INDEPENDENT_ACL_PASS",
+          "views": 6
+        }
+      },
+      {
+        "accepted": true,
+        "evidence_class": "OPERATOR_SUPPLIED",
+        "input_completeness": "COMPLETE_JSON_AS_SUPPLIED",
+        "operation": 9,
+        "reported_exit_statuses": {
+          "PE73_EXIT_STATUS": 0
+        },
+        "reported_receipt": {
+          "PE73": "IN_PROGRESS",
+          "PE74": "NOT_AUTHORIZED",
+          "PI3_runtime_replaced": false,
+          "RESULT": "PASS_PE73_HA_INDEPENDENT_INSTALLATION_VERIFICATION",
+          "STOP_REQUIRED": true,
+          "activation": false,
+          "automatic_retry": false,
+          "export_backup": "PASS",
+          "files": 4,
+          "trust": "LOCAL_CERTIFICATE_PACKET_PASS_LIVE_PAIR_ACCEPTED_AT_DELIVERY",
+          "views": 6
+        }
+      }
+    ],
+    "original_receipt_byte_hashes_manufactured": false,
+    "raw_production_bytes_received": false
+  },
+  "maintenance": {
+    "closure_blockers": false,
+    "exact_certificate_expiry": "NOT_SUPPLIED",
+    "implemented_or_validated_by_this_closure": false,
+    "items": [
+      "RENEW_BEFORE_ACTUAL_EXPIRY_UNDER_APPROVED_365_DAY_VALIDITY",
+      "SECURE_OFFLINE_CA_AND_PERSISTENT_PI5_SSH_BACKUP_COVERAGE",
+      "REQUALIFY_PI5_INTERPRETER_AND_NATIVE_DEPENDENCY_COMPATIBILITY_AFTER_UPDATES",
+      "ACCEPTED_HTTP_FRONTEND_CONFIDENTIALITY_AND_INTEGRITY_LIMITATIONS",
+      "POSSIBLE_FUTURE_SSH_COMMAND_LEVEL_HARDENING"
+    ]
+  },
+  "next_checkpoint": {
+    "id": "PE-7.4",
+    "recurring_activation": false,
+    "scope": "Separate bounded migration/operator edits/evaluation on approved Assets and numeric profiles",
+    "separate_authorization_required": true,
+    "status": "NOT_STARTED / NOT_AUTHORIZED"
+  },
+  "package_bindings": {
+    "PI3": {
+      "manifest_sha256": "96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5",
+      "release": "0de881438007b39660fd3e730c0aa66961e1aae7",
+      "runner_sha256": "12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070"
+    },
+    "PI5": {
+      "archive_sha256": "ea9c332a527023a2ed954d06590832af6749b62c1f282f077322efc78b77f166",
+      "manifest_sha256": "42e517344ddee62bd82900400bd2bbb3bcc5610c7263eb1d2cc5293fbaf47f97",
+      "release": "904de6b99c6ba03fc4e2a9fd3666cd927dcafb3d",
+      "runner_sha256": "6eb0d3db5c93d9b4694d00c87d97a6195929ec813fdd383517be57052af560a4"
+    }
+  },
+  "preserved": {
+    "HA_payloads": 6,
+    "PI3_payloads": 13,
+    "historical_failures_and_receipts_unchanged": true,
+    "protected_identities": 449,
+    "source_implementation_unchanged": true,
+    "successor_bindings": 39,
+    "trust_artifacts_backups_journals_sessions_preserved": true
+  },
+  "record_type": "PE73_FINAL_PRODUCTION_ACCEPTANCE_AND_FORMAL_CLOSURE",
+  "retained_failures": [
+    {
+      "history_rewritten": false,
+      "original_consumer_drain_cause": "UNKNOWN",
+      "outcome": "CONTROLLED_RESTORATION_ACCEPTED",
+      "stage": "HISTORICAL_PARTIAL_PI3_INSTALLATION"
+    },
+    {
+      "correction": "EXPLICIT_DURABLE_PI5_PROFILE_ACCEPTED",
+      "historical_loss_mechanism": "UNKNOWN",
+      "root_storage": "CURRENT_OVERLAY_OBSERVED",
+      "stage": "PI5_ENVIRONMENT_MISSING"
+    },
+    {
+      "exit_status": 1,
+      "failure_code": "PRIVATE_TRANSFER_UNCERTAIN",
+      "operator_confirmed_cause": "PI5_SSH_CLIENT_IDENTITY_MISSING",
+      "persistent_mutation_attempted": false,
+      "resumption": "GUARDED_ORIGINAL_PACKAGE_AND_SESSION_ADMISSION_THEN_OPERATION3_PASS",
+      "source_identity_verified": true,
+      "stage": "PUBLIC_PLAN_TRANSFER"
+    }
+  ],
+  "review_date": "2026-12-07",
+  "schema_version": 1,
+  "ssh": {
+    "HIOC_exclusive_command_allowlist_established": false,
+    "authorized_account": "jazofv1",
+    "authorized_source": "192.168.100.251",
+    "evidence_class": "OPERATOR_SUPPLIED",
+    "existing_authorizations_preserved": true,
+    "identity": "DEDICATED_ED25519_PERSISTENT_PI5_DATA_SSH",
+    "options": [
+      "from-source-restriction",
+      "restrict"
+    ],
+    "private_material_published": false,
+    "strict_host_key_and_noninteractive_exit": 0
+  },
+  "status": {
+    "PE7": "IN_PROGRESS",
+    "PE73": "COMPLETE/PASS",
+    "PE73_evidence_acceptance": "ACCEPT_FOR_DISABLED_DELIVERY",
+    "PE74": "NOT_AUTHORIZED",
+    "PE74_started": false,
+    "activation": false,
+    "automatic_retry": false
+  }
+}

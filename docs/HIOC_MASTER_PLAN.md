@@ -6274,6 +6274,45 @@ is a permanent Working Agreement completion requirement.
 
 # Implementation Status
 
+### PE-7.3 final disabled-delivery acceptance and formal closure — current
+
+PE73_STATUS=COMPLETE/PASS; PE73_INDEPENDENT_EVIDENCE_ACCEPTANCE=ACCEPT.
+PE7_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED; PE74_STARTED=FALSE;
+PE74_AUTHORIZED=FALSE; AUTOMATIC_RETRY=DISABLED. PE-7.0/7.1/7.2 and PE-6 remain
+COMPLETE/PASS. This is guarded artifact/integration/UI/trust delivery closure,
+not PE-7 functional activation or overall PE-7 completion.
+
+All nine native operations completed PASS with their reported exit codes0:
+PI3 request preparation, existing offline CA/server issuance and public import,
+PI5 local client request, existing-CA client issuance/public import, inactive
+backend/HA trust completion, finite authenticated backend guard, disabled HA
+publication, and separate read-only installation verification. All production
+observations remain OPERATOR_SUPPLIED. Operation8 reports four files, six views,
+verified exports/backups and LIVE_MTLS_HMAC_INDEPENDENT_ACL_PASS; Operation9
+reports LOCAL_CERTIFICATE_PACKET_PASS_LIVE_PAIR_ACCEPTED_AT_DELIVERY. Its local
+verification does not claim a new live pair or new lease. Operation6's original
+cross_host_live_validation=REQUIRED field remains unchanged; Operation8 supplies
+that later delivery-time evidence. No Codex production observation is claimed.
+
+Original PI3 package96cdb.../runner12900... and durable PI5 package42e517... at
+904de6b remain immutable. Completed Operations1–9 must not be rerun. Historical
+failed attempts, controlled restoration and guarded resumptions remain preserved;
+the historical environment-loss cause and original consumer-drain cause remain
+UNKNOWN. Persistent PI5 ED25519 SSH authentication, source192.168.100.251 plus
+OpenSSH restrict, strict host keys and noninteractive success are OPERATOR_SUPPLIED;
+no HIOC-exclusive command allowlist, private key or private configuration is claimed.
+
+The approved365-day certificate renewal, secure CA/SSH backup coverage, post-update
+PI5 interpreter compatibility, accepted HTTP confidentiality/integrity limitations
+and possible future SSH command restrictions are retained operational considerations,
+not new closure blockers or completed maintenance. Exact certificate expiry dates
+and backup/restore validation were not supplied. No migration, edits, evaluator,
+recurring jobs, notifications or PE-7.4 authority is granted by this closure.
+[Concise closure evidence](PE7_EXPECTED_AVAILABILITY_IMPLEMENTATION.md#pe-73-final-production-evidence-acceptance-and-governance-closure)
+and [machine-readable acceptance](../governance/pe7/pe73-final-production-acceptance-closure.json).
+All older current-status snapshots below are preserved historical evidence.
+
+
 ### PE-7.3 durable PI5 provisioning correction — current
 
 PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED; AUTOMATIC_RETRY=DISABLED.
@@ -10117,6 +10156,21 @@ Durable Post-Run Reconciliation is PASS/CLOSED with explicit UNAVAILABLE origina
 revalidation and RECORDED evidence limitation. See [durable reconciliation closure](PE4_HOME_ASSISTANT_ASSOCIATION_DURABLE_POST_RUN_RECONCILIATION_CLOSURE.md).
 
 ## Next Planned Task
+
+### CURRENT next checkpoint: PE-7.4 — bounded functional acceptance
+
+PE-7.3 is COMPLETE/PASS. The existing contract's next checkpoint is PE-7.4:
+separate bounded migration/operator edits/evaluation on approved Assets and numeric
+profiles, complete applicable P matrix, exact allowed writes, actual UI and
+independent acceptance; no recurring activation. PE74_STATUS=NOT_AUTHORIZED;
+PE74_STARTED=FALSE; PE74_AUTHORIZED=FALSE. Separate authorization is required.
+No PE-7.4 preparation/implementation/production action is started by this closure.
+PE-7.5 recurring activation and PE-7.6 final PE-7 closure remain later, with PE-8
+following completed PE-7; none is promoted ahead of PE-7.4.
+[Existing authoritative sequence](PE7_EXPECTED_AVAILABILITY_IMPLEMENTATION_CONTRACT.md#13-bounded-checkpoint-sequence-and-implementation-scope).
+AUTOMATIC_RETRY=DISABLED. All older next-action snapshots below are historical;
+completed provisioning/delivery commands are not current execution instructions.
+
 
 ### CURRENT PE-7.3 separately authorized durable PI5 environment installation
 

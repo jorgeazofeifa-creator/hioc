@@ -1,5 +1,150 @@
 # PE-7.1 Expected Availability repository implementation
 
+## PE-7.3 final production evidence acceptance and governance closure
+
+CURRENT: PE73_STATUS=COMPLETE/PASS; PE73_INDEPENDENT_EVIDENCE_ACCEPTANCE=ACCEPT;
+PE7_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED; PE74_STARTED=FALSE;
+AUTOMATIC_RETRY=DISABLED. Review date2026-12-07 is a repository reconciliation date,
+not an invented production execution or certificate issuance timestamp.
+
+### Accepted native results
+
+Every row is OPERATOR_SUPPLIED, not direct Codex production observation. The supplied
+source-bound success/exit evidence is accepted for the existing PE-7.3 disabled
+delivery contract and nine-operation closure checklist. No operation was repeated
+for this review, and no fresh production access, diagnosis or executable change
+was performed. Original receipts retain their then-current IN_PROGRESS lifecycle;
+this successor record changes governance status, not historical receipt bytes.
+
+| Operation | Actual reported RESULT | Reported exit status |
+| --- | --- | --- |
+| 1 | PASS_PI3_TRUST_REQUEST_PREPARATION | 0 |
+| 2 | PASS_PUBLIC_CERTIFICATE_IMPORTED | signer0 / import0 |
+| 3 | PASS_PI5_LOCAL_CLIENT_KEY_REQUEST | 0 |
+| 4 | PASS_PUBLIC_CERTIFICATE_IMPORTED | signer0 / import0 |
+| 5 | PASS_RUNTIME_DISABLED_TRUST_COMPLETION | 0 |
+| 6 | PASS_HA_DISABLED_TRUST_PROVISIONING | 0 |
+| 7 | PASS_FINITE_PE73_TRUST_GUARD | 0 |
+| 8 | PASS_PE73_HA_DELIVERED_DISABLED | 0 |
+| 9 | PASS_PE73_HA_INDEPENDENT_INSTALLATION_VERIFICATION | 0 |
+
+Operation6 retained activation=false and cross_host_live_validation=REQUIRED.
+Operation7 then reported a successful finite authenticated guard, and Operation8
+reported activation=false, four installed files, six views, export_backup=PASS and
+LIVE_MTLS_HMAC_INDEPENDENT_ACL_PASS. Operation9 separately reported four files,
+six views, verified exports/backups, disabled state and
+LOCAL_CERTIFICATE_PACKET_PASS_LIVE_PAIR_ACCEPTED_AT_DELIVERY. Operation9 is a
+separate read-only installation verification; it creates no observer lease and
+reuses Operation8's live-pair acceptance rather than fabricating another pairing.
+The exact reported JSON objects/fields and exit codes are retained in the
+[successor closure record](../governance/pe7/pe73-final-production-acceptance-closure.json).
+Full raw receipts were not supplied for every early operation; no original byte
+hash or unseen production file/certificate/receipt content is manufactured.
+
+### Acceptance scope and immutable continuity
+
+Contract section13 assigns PE-7.3 guarded artifact/integration/UI/trust delivery
+with backups/rollback, path/hash/mode/owner/ancestor and observed supported HA
+capability evidence, while leaving adapter/editing/evaluator disabled. The existing
+remaining-delivery checklist defines closure after actual results for1–9 and one
+concise documentation/Git reconciliation. Those obligations are now accepted.
+The earlier PI3 delivery/restoration chronology remains preserved; successful
+baseline recovery alone was not treated as feature-delivery completion.
+
+PI3 uses the original completed immutable package from0de881438007b39660fd3e730c0aa66961e1aae7:
+manifest96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5,
+runner12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070.
+The durable PI5 successor is904de6b99c6ba03fc4e2a9fd3666cd927dcafb3d:
+manifest42e517344ddee62bd82900400bd2bbb3bcc5610c7263eb1d2cc5293fbaf47f97,
+archiveea9c332a527023a2ed954d06590832af6749b62c1f282f077322efc78b77f166,
+runner6eb0d3db5c93d9b4694d00c87d97a6195929ec813fdd383517be57052af560a4.
+Its transfers retain the original PI3 runner/manifest/toolkit, approved plan and
+existing CA/certificates/request material. The final closure changes neither
+package,13 PI3/six HA payloads nor installed files, Dashboard content, trust,
+journals, backups, leases, recovery claims or intent. No cleanup is authorized.
+
+Qualified persistent storage: PI5 dependencies and toolkit/session are /data-backed;
+client private key/trust and delivery transaction/export/backups remain in qualified
+HA configuration. OPERATOR_SUPPLIED native durable installation passed with Python
+3.14.10, cryptography50.0.2,cffi2.0.0,pycparser2.23, native_smoke=PASS and exit0;
+no Core/global-package/production-runtime changes or production credentials were
+reported for that dependency step. Interpreter patch/executable hash and exact
+seal/fingerprint checks remain mandatory; no automatic install, migration or reseal.
+
+### Failed attempts and subsequent guarded completion
+
+- Earlier partial PI3 installation, five installed entries and controlled restoration
+  remain as originally documented. The original KNOWN_CONSUMERS_NOT_DRAINED cause
+  remains UNKNOWN; successful restoration is not rewritten as initial delivery success.
+- Existing historical input/harness/source-binding/HTTP compatibility failures and
+  accepted corrections are retained. The current HTTP exception did not change
+  HA-to-HIOC mTLS, authenticated operator identity, explicit ACLs, replay or custody.
+- Operation3 initially stopped because the /root provisioning environment/interpreter
+  was absent. Current /root overlay and persistent /data were observed; the historical
+  disappearance mechanism and original container context remain UNKNOWN. The explicit
+  PI5-only durable correction was published, then natively installed/qualified.
+- The later Operation3 attempt failed PRIVATE_TRANSFER_UNCERTAIN at PUBLIC_PLAN_TRANSFER,
+  with source_identity_verified=true, persistent_mutation_attempted=false and exit1.
+  The source ordering places this before client-key/CSR generation and private writes.
+  OPERATOR_SUPPLIED native SSH diagnosis established the missing PI5 client identity.
+  A dedicated persistent ED25519 identity was configured in /data/.ssh; strict
+  host-key/noninteractive authentication passed, PE73_SSH_CONNECTIVITY_EXIT_STATUS=0.
+  The guarded resumption retained immutable identities, refused any retained session
+  and then produced the successful Operation3 receipt above. No successful result
+  is substituted for either earlier failure; no existing certificate was regenerated.
+
+### SSH authorization boundary and evidence limits
+
+OPERATOR_SUPPLIED: the public key was authorized for jazofv1 on PI3 with source
+192.168.100.251 and the OpenSSH restrict option; previous authorizations were
+preserved. Source restriction narrows where that key may authenticate. restrict
+removes forwarding/PTY/user-rc capabilities; it is not an authorized-command allowlist
+and does not itself confine remote execution to HIOC commands. No forced-command,
+HIOC-exclusive command policy, command-level enforcement test or universal caller
+exclusion is claimed. The approved bound runner still requires exact source,
+existing host trust, noninteractive authentication and its own operation/security
+checks. No key bytes, credentials, private operator ID, ACL contents, key filename
+or other private configuration are published.
+Primary semantics: [OpenSSH authorized_keys options](https://man.openbsd.org/sshd.8#AUTHORIZED_KEYS_FILE_FORMAT).
+
+These are sanitized operator reports adjudicated against unchanged repository
+contracts and bound tool semantics, not Codex-authenticated on-host captures or
+receipt signatures. No universal absence of transient changes, cached readers or
+manual launchers is proven. Manual-caller procedural limitations and approved
+residual risks remain. No continuing freshness/health claim is made beyond the
+reported observations. OPERATOR_SUPPLIED receipt fields do not become new raw
+production artifacts, cryptographic observations or implemented operational policy.
+
+### Future maintenance considerations; not closure blockers
+
+- Renew certificates before their actual NotAfter under the approved365-day validity.
+  Exact issuance/expiry times were not supplied; do not invent a renewal deadline.
+- Establish secure backup/restore coverage for the offline CA custody and persistent
+  PI5 SSH identity. Such backup completeness and recovery tests are not claimed PASS.
+- Requalify compatibility after Terminal/add-on/Python changes under the existing
+  exact path/executable/patch/seal refusal rules; persistence alone does not prove ABI
+  or native-loader compatibility. No automatic recreation/migration/reseal is added.
+- Retain accepted browser-to-HA HTTP confidentiality AND integrity risks. The fixed
+  frontend remains ordinary HTTP; backend mTLS and independent authorization are not
+  weakened, and editor hashing is not transport authentication.
+- Consider narrowly scoped SSH command-level restrictions in a future authorized task;
+  no forced-command/HIOC-only allowlist is claimed implemented or validated now.
+
+### Closure decision and handoff
+
+INDEPENDENT_EVIDENCE_ACCEPTANCE=ACCEPT_FOR_PE73_DISABLED_DELIVERY;
+PE73_STATUS=COMPLETE/PASS. This is not PE-7.4 functional/UI/edit/evaluator acceptance,
+Asset migration, numeric-profile activation, recurring monitoring, notifications,
+service activation or full PE-7 closure. PE7_STATUS=IN_PROGRESS. Contract section13
+continues with PE-7.4 separate bounded migration/operator edits/evaluation on approved
+Assets and numeric profiles, complete applicable P evidence and independent acceptance;
+PE74_STATUS=NOT_AUTHORIZED; PE74_STARTED=FALSE. No automatic follow-on action.
+No application tests or broad regression are run: no executable contract changed.
+Only focused documentation/reference/lifecycle/governance identities and Git integrity
+are checked. Publication and clean synchronization are the remaining repository gate.
+All subsequent older current/next-action text is historical and does not reopen1–9.
+
+
 ## Durable PI5 environment and completed-PI3-operation compatibility — current
 
 OPERATOR_SUPPLIED, not Codex production observation: Operation1

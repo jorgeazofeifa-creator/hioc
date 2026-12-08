@@ -1,5 +1,13 @@
 # PE-7.3 remaining trust and disabled Home Assistant delivery
 
+> PE-7.3 CLOSED: COMPLETE/PASS. All Operations1–9 completed with OPERATOR_SUPPLIED
+> PASS/exit0 evidence. These preparation and execution instructions are retained
+> historical references, not commands to rerun. Existing trust, artifacts, sessions,
+> backups, journals and leases must be preserved. PE-7.4 is NOT_AUTHORIZED.
+> Current authority: [final acceptance and closure](PE7_EXPECTED_AVAILABILITY_IMPLEMENTATION.md#pe-73-final-production-evidence-acceptance-and-governance-closure).
+> No installation, cleanup, migration, certificate renewal or activation is authorized.
+
+
 > CURRENT durable-PI5 successor: Operations1/2 have completed; do not repeat them.
 > Their private configuration is established and retained on PI3. The prior live
 > prompt/UNKNOWN-input text below is historical, not a request to enter it again.
@@ -566,6 +574,8 @@ Target: **PI5 HA / Terminal root**.
 
 Enter only the existing PI3 SSH port locally. The authenticated pipe obtains the exact prepared plan and transfers the public CSR. Expected RESULT=PASS_PI5_LOCAL_CLIENT_KEY_REQUEST. The private client key remains on PI5.
 
+> **OBSOLETE PI5 COMMAND — DO NOT EXECUTE.** This preserved historical block references the former ephemeral `/root/.hioc-pe73-provision-environment`. Durable PI5 execution used the accepted `/data` successor. All nine operations are now complete; this closure authorizes no rerun.
+
 ```bash
 /usr/bin/python3 -I -S -B - <<'PE73'
 UID=0
@@ -667,6 +677,8 @@ Target: **PI5 HA / Terminal root**.
 
 Uses the authenticated pipe to obtain the matching chain/HMAC/independent ACL packet; validates its own local client key and writes the disabled packet last. Expected RESULT=PASS_HA_DISABLED_TRUST_PROVISIONING. No configuration.yaml change, integration reload or restart.
 
+> **OBSOLETE PI5 COMMAND — DO NOT EXECUTE.** This preserved historical block references the former ephemeral `/root/.hioc-pe73-provision-environment`. Durable PI5 execution used the accepted `/data` successor. All nine operations are now complete; this closure authorizes no rerun.
+
 ```bash
 /root/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /root/.hioc-pe73-completion-96cdbf4f64328b9f/tools/pe73_completion.py 12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070 ha-complete --manifest-sha 96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5
 pe73_status=$?
@@ -691,6 +703,8 @@ Target: **PI5 HA / Terminal root, while the finite PI3 guard waits**.
 
 Performs live native/Core filesystem proof, frontend TLS proof, exact Dashboard/resource continuity, mTLS/HMAC/independent ACL checks and fresh guard observations. A distinct HA transaction preserves exact private Dashboard/resource exports and file backups before mutation. Publishes four pinned files and verifies the served editor before exactly one resource/create and one additive Inventory card save. Preserves all six views/layout/unrelated resources. Expected RESULT=PASS_PE73_HA_DELIVERED_DISABLED. Trust identities, exports and terminal journal binding remain private; no service activation/migration/evaluation occurs.
 
+> **OBSOLETE PI5 COMMAND — DO NOT EXECUTE.** This preserved historical block references the former ephemeral `/root/.hioc-pe73-provision-environment`. Durable PI5 execution used the accepted `/data` successor. All nine operations are now complete; this closure authorizes no rerun.
+
 ```bash
 /root/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /root/.hioc-pe73-completion-96cdbf4f64328b9f/tools/pe73_completion.py 12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070 deliver-ha --manifest-sha 96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5
 pe73_status=$?
@@ -702,6 +716,8 @@ printf "PE73_EXIT_STATUS=%s\n" "$pe73_status"
 Target: **PI5 HA / Terminal root**.
 
 Starts a separate process, creates no lease and performs no publication. Verifies exact terminal journal/trust/context, actual four installed files/modes, full live additive Dashboard/resource state, private export/backups and exact HTTPS-served editor content. Checks hioc_operator remains unloaded and its services absent. Expected RESULT=PASS_PE73_HA_INDEPENDENT_INSTALLATION_VERIFICATION. It does not claim PE-7.4 UI saves or monitoring behavior has run.
+
+> **OBSOLETE PI5 COMMAND — DO NOT EXECUTE.** This preserved historical block references the former ephemeral `/root/.hioc-pe73-provision-environment`. Durable PI5 execution used the accepted `/data` successor. All nine operations are now complete; this closure authorizes no rerun.
 
 ```bash
 /root/.hioc-pe73-provision-environment/venv/bin/python3 -I -B -c 'import hashlib,sys; p=sys.argv[1]; r=open(p,'"'"'rb'"'"').read(1048577); assert len(r)<=1048576 and hashlib.sha256(r).hexdigest()==sys.argv[2]; sys.argv=[p,*sys.argv[3:]]; exec(compile(r,p,'"'"'exec'"'"'),{'"'"'__name__'"'"':'"'"'__main__'"'"','"'"'__file__'"'"':p})' /root/.hioc-pe73-completion-96cdbf4f64328b9f/tools/pe73_completion.py 12900d8cdfb32f4a699aba4d6abce511cf4e1cdfd294d42d95a5f1f78100d070 verify-ha --manifest-sha 96cdbf4f64328b9f48bc0f9a53d9fda321fe7c526424b86b406f2a0fdeea5da5

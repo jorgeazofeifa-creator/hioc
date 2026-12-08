@@ -1,5 +1,13 @@
 # PE-7.3 Durable PI5 Provisioning and Completed-Operation Continuity
 
+> PE-7.3 CLOSED: COMPLETE/PASS. All Operations1–9 completed with OPERATOR_SUPPLIED
+> PASS/exit0 evidence. These preparation and execution instructions are retained
+> historical references, not commands to rerun. Existing trust, artifacts, sessions,
+> backups, journals and leases must be preserved. PE-7.4 is NOT_AUTHORIZED.
+> Current authority: [final acceptance and closure](PE7_EXPECTED_AVAILABILITY_IMPLEMENTATION.md#pe-73-final-production-evidence-acceptance-and-governance-closure).
+> No installation, cleanup, migration, certificate renewal or activation is authorized.
+
+
 CURRENT PI5-only correction. PE73_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
 AUTOMATIC_RETRY=DISABLED. No Codex production access or execution.
 
