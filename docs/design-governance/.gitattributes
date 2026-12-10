@@ -1,0 +1,2 @@
+# Preserve approved handoff bytes on add and checkout; no EOL conversion.
+* -text

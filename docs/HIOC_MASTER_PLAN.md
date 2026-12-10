@@ -6274,6 +6274,30 @@ is a permanent Working Agreement completion requirement.
 
 # Implementation Status
 
+### Design governance closeout — documentation candidate for review
+
+DESIGN_GOVERNANCE_CLOSEOUT=PREPARED_FOR_REVIEW; no engineering checkpoint added.
+The approved completed-product BlueprintV4 and Scenario LaboratoryV2, their source
+manifest, permanent governance and24-group capability matrix are preserved unchanged
+under [design governance](DESIGN_GOVERNANCE.md). The62-scenario V2 register remains
+DRAFT_DEMO_NOT_EXHAUSTIVE, not exhaustive scenario/producer/browser acceptance.
+All existing and approved future capabilities need explicit frontend dispositions;
+exact source/status/units/permissions/actions/recovery/history/combinations remain
+acceptance obligations of their existing phases. Current implementation limitations
+must not reduce the final-product experience. No backend enum, threshold, navigation
+route, producer or corrective procedure is invented by this integration.
+
+The protected historical design/layout documents and all implementation contracts
+remain unchanged. The approved seven-destination final experience is not a new
+frontend project, production Dashboard migration or replacement of its current six
+views. No accepted engineering checkpoint is reopened and no future/deferred scope
+is removed, reordered or started. PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS;
+PE74_STATUS=NOT_AUTHORIZED; PE74_STARTED=FALSE; PE74_AUTHORIZED=FALSE.
+The handoff baseline matches actual6dfc6f6; all approved files pass exact identities.
+Only focused documentation/reference/hash checks; no application testing, production
+access or activation. STOP_FOR_REVIEW before commit/push, per the supplied handoff.
+
+
 ### PE-7.3 final disabled-delivery acceptance and formal closure — current
 
 PE73_STATUS=COMPLETE/PASS; PE73_INDEPENDENT_EVIDENCE_ACCEPTANCE=ACCEPT.
@@ -10156,6 +10180,14 @@ Durable Post-Run Reconciliation is PASS/CLOSED with explicit UNAVAILABLE origina
 revalidation and RECORDED evidence limitation. See [durable reconciliation closure](PE4_HOME_ASSISTANT_ASSOCIATION_DURABLE_POST_RUN_RECONCILIATION_CLOSURE.md).
 
 ## Next Planned Task
+
+Design-governance closeout is a documentation-only review candidate and leaves the
+following existing next checkpoint unchanged: PE-7.4 bounded migration/operator
+edits/evaluation on approved Assets and numeric profiles. PE74_STATUS=NOT_AUTHORIZED;
+PE74_STARTED=FALSE; PE74_AUTHORIZED=FALSE. It does not start a frontend project or
+promote any later/deferred phase. [Integrated design authority](DESIGN_GOVERNANCE.md).
+Stop for review before committing/pushing this governance candidate.
+
 
 ### CURRENT next checkpoint: PE-7.4 — bounded functional acceptance
 

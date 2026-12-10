@@ -1,0 +1,117 @@
+{
+  "artifacts": [
+    {
+      "git_blob": "df6ffa4f5a53529626bac78dcc260fdb8b8b29d6",
+      "path": "docs/design-governance/hioc-product-blueprint-v4.html",
+      "sha256": "d8a39180a783a0c085c2e03e455fba1262c1bed25f4ec133ff2597718ef074de"
+    },
+    {
+      "git_blob": "387b53f48b70cfc0678c48fbcec1306d7679b5ce",
+      "path": "docs/design-governance/hioc-scenario-laboratory-v2.html",
+      "sha256": "50b5d388d08e69bc73c8abd922c39c5a69ace793a6a8a997ca7349479101a8a9"
+    },
+    {
+      "git_blob": "ce4c3ad6ed34924626e175c95fdca37a002de075",
+      "path": "docs/design-governance/hioc-scenario-register-v2.json",
+      "sha256": "3ead9255ed304eb78cd3f753d1991bf212cbe276d5ffe8d1fc33a22d5c5483ff"
+    },
+    {
+      "git_blob": "49b4b53992679e911a5e9703e831a8bc1ab14761",
+      "path": "docs/design-governance/DESIGN_GOVERNANCE.md",
+      "sha256": "e277df0046bf08e464f659c9cf84b5b7223caa1e7e37fc0b1fff43f14d0a92d2"
+    },
+    {
+      "git_blob": "c79dead0fe7534c31251ca9fdc91ab2c15ab7c79",
+      "path": "docs/design-governance/CAPABILITY_TRACEABILITY.csv",
+      "sha256": "8d9d9f1c76740c62a0ea9736d9ff641cea457f796cedd4827e71ef3e4f8f6404"
+    },
+    {
+      "git_blob": "543c7d9479faaee18f2d6e59739be6f649a280aa",
+      "path": "docs/design-governance/CODEX_HANDOFF.md",
+      "sha256": "0361967e1ed9bed06ba21b1ed7c0af2ac78cde06005b998dc94d688242adf88c"
+    },
+    {
+      "git_blob": "27ce57f00177e25d61ac6bcfd0afce26a759db3b",
+      "path": "docs/design-governance/SHA256_MANIFEST.json",
+      "sha256": "07ab96c367671c907c76fb999bdc85791111927edc92c1b284ac98853313cd82"
+    },
+    {
+      "git_blob": "b4ce46f10271cb8ffc4d783a17002531c2c3ffcd",
+      "path": "docs/DESIGN_GOVERNANCE.md",
+      "sha256": "a9fd5e47568c36d0b896468b9d54f1590417feb1970008a7dc7621de0fbe78a9"
+    },
+    {
+      "git_blob": "c59183348602e58e82dcf7644ea51dda1dbf3f71",
+      "path": "docs/HIOC_MASTER_PLAN.md",
+      "sha256": "daa24dc56c36ae633911a0626d39e71626f431b7cc32d9fcfda2bbc8dede538c"
+    },
+    {
+      "git_blob": "7837d4e17ac96f2b8c9a1e28e6413a33cb3fbcfb",
+      "path": "governance/pe7/pe7-implementation-candidate.json",
+      "sha256": "7a266fdbdb482f3475ff28a4313d7c8195d24d966f129c7f9b7bcd4af3cd4beb"
+    },
+    {
+      "git_blob": "070fc52d934cd109d32d0e2d0888bdad6d4b4f5d",
+      "path": "docs/design-governance/.gitattributes",
+      "sha256": "72fa2778f9700e3660e6b818b0c3a859230ed0b5e7b16dfe8bbceb4c00fef0ff"
+    }
+  ],
+  "authority": {
+    "accepted_implementation_contracts_unchanged": true,
+    "handoff": "docs/design-governance/CODEX_HANDOFF.md",
+    "integration": "docs/DESIGN_GOVERNANCE.md",
+    "master_plan": "docs/HIOC_MASTER_PLAN.md",
+    "protected_previous_design_documents_unchanged": true,
+    "supplied_contract": "docs/design-governance/DESIGN_GOVERNANCE.md"
+  },
+  "baseline_commit": "6dfc6f6284618cb1c8313877d645ef7afff8235c",
+  "boundaries": {
+    "HTML_executed": false,
+    "PI3_access": false,
+    "PI5_access": false,
+    "activation": false,
+    "application_tests_run": 0,
+    "commit_created": false,
+    "deployment": false,
+    "implementation_changed": false,
+    "production_access": false,
+    "push_performed": false,
+    "stop_for_review": true
+  },
+  "conflicts": {
+    "blocking_documentation_conflicts": [],
+    "future_enum_route_metric_scenario_bindings_not_silently_resolved": true
+  },
+  "coverage": {
+    "all_existing_and_approved_future_capabilities_retained": true,
+    "current_backend_limits_do_not_reduce_final_UX": true,
+    "deferred_and_postponed_work_not_promoted": true,
+    "exact_phase_specific_bindings": "PENDING_OWNING_PHASE_ACCEPTANCE",
+    "representative_register_not_backend_enum_contract": true
+  },
+  "lifecycle": {
+    "PE7": "IN_PROGRESS",
+    "PE73": "COMPLETE/PASS",
+    "PE74": "NOT_AUTHORIZED",
+    "PE74_started": false,
+    "automatic_retry": false,
+    "new_engineering_phase": false,
+    "next_development_checkpoint": "PE-7.4"
+  },
+  "package": {
+    "Git_line_ending_conversion_disabled_for_retained_package": true,
+    "approved_blueprint": "V4",
+    "approved_laboratory": "V2",
+    "archive_sha256": "f16088311145f112c12777afbdc4a27c367602cadb932a241e08d48754c68804",
+    "capability_groups": 24,
+    "exhaustive_coverage_claimed": false,
+    "files_preserved_byte_for_byte": 7,
+    "manifest_verified_entries": 6,
+    "scenario_count": 62,
+    "scenario_family_count": 15,
+    "scenario_register_status": "DRAFT_DEMO_NOT_EXHAUSTIVE"
+  },
+  "record_type": "HIOC_DESIGN_GOVERNANCE_HANDOFF_INTEGRATION",
+  "schema_version": 1,
+  "status": "PREPARED_FOR_REVIEW_NOT_PUBLISHED"
+}

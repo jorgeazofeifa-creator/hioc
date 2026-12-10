@@ -1,11 +1,11 @@
 {
   "artifacts": [
     {
-      "file_sha256": "8fe8a3539bc4cbc53efc6d2d034385ea1639fe5c7d2be1db104c018561608a26",
-      "git_blob": "732968b7b2956cadc7a1de81f9de1690b1a9b87d",
+      "file_sha256": "daa24dc56c36ae633911a0626d39e71626f431b7cc32d9fcfda2bbc8dede538c",
+      "git_blob": "c59183348602e58e82dcf7644ea51dda1dbf3f71",
       "mode": "100644",
       "path": "docs/HIOC_MASTER_PLAN.md",
-      "sha256": "8fe8a3539bc4cbc53efc6d2d034385ea1639fe5c7d2be1db104c018561608a26"
+      "sha256": "daa24dc56c36ae633911a0626d39e71626f431b7cc32d9fcfda2bbc8dede538c"
     },
     {
       "file_sha256": "be021d759f40d915db6aad2b1adbe1223a22f563d14e86c93e4485021376d6fa",
