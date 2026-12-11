@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "record_type": "HIOC_OPERATOR_SUPPLIED_ACCESSIBILITY_RECOVERY_FOLLOWUP",
+  "published_governance_baseline": "7477ce7541ad1d35ff27af78372af6bea8bedcdb",
+  "original_initiative_reopened": false,
+  "reported_on": "2026-12-11",
+  "actual_observation_time": "NOT_SEPARATELY_SUPPLIED",
+  "evidence_class": "OPERATOR_SUPPLIED",
+  "statement_verbatim": "app is accessible again, confirmed by me and both my parents",
+  "confirmed_scope": "Home Assistant Companion app accessibility restored for all three affected users",
+  "affected_users": [
+    "owner",
+    "parent_1",
+    "parent_2"
+  ],
+  "affected_user_count": 3,
+  "historical_causality": "UNVERIFIED",
+  "remediation_causality": "UNVERIFIED",
+  "actual_installed_Core_version": "2026.12.2",
+  "HIOC_post_update_compatibility": "PASS_READ_ONLY_POST_UPDATE_COMPATIBILITY_CHECKS",
+  "original_incident_record": {
+    "path": "governance/design/ha-accessibility-security-assurance.json",
+    "sha256": "8df6d2afeaa9029865ebaabc3884460c2e6f4482eb6cdf4177d6e8ca08eae5a5",
+    "original_observations_preserved": 18,
+    "earlier_recovery_established_false_retained_as_historical": true
+  },
+  "boundaries": {
+    "production_access": false,
+    "production_mutation": false,
+    "application_tests": 0,
+    "automatic_retry": false,
+    "installation_qualification_repeated": false,
+    "migration": false,
+    "activation": false,
+    "publication": "AUTHORIZED_DOCUMENTATION_ONLY_BY_OWNER; final Git result reported separately"
+  },
+  "lifecycle": {
+    "PE73": "COMPLETE/PASS",
+    "PE7": "IN_PROGRESS",
+    "PE74": "NOT_AUTHORIZED",
+    "PE74_started": false,
+    "PE10": "PLANNED/NOT_STARTED",
+    "sequence_unchanged": true
+  },
+  "artifacts": [
+    {
+      "path": "docs/HA_REMOTE_ACCESS_SECURITY_ASSURANCE.md",
+      "sha256": "a764e12abef3438e6e67e26260765cb0eff8baed5ec7a29b49bf47343c6c8a28",
+      "git_blob": "1797752f72faab15dba248c736715acd922833d6"
+    },
+    {
+      "path": "docs/HIOC_MASTER_PLAN.md",
+      "sha256": "691337a862cff9ec73add67b70791f4a3d2a0268662e210c64c80f489de08ec1",
+      "git_blob": "7a3763f404972a20fdac3cf358325c51280d818e"
+    },
+    {
+      "path": "governance/pe7/pe7-implementation-candidate.json",
+      "sha256": "bbe5b8fc23ccccdf424ea53e7eb396a5aad9cb6d45c09a4a1809bfee75041b0c",
+      "git_blob": "be38380f5443cc4da8371dacfc314ad1c0dfd92d"
+    }
+  ],
+  "post_update_compatibility": {
+    "evidence_class": "OPERATOR_SUPPLIED",
+    "receipt_verbatim": "HA_CORE_VERSION=2026.12.2\nINTEGRATION_VERSION=0.1.0\nPRELAUNCH_ENVIRONMENT=PASS_ORIGINAL_COMPLETE_FINGERPRINT\nIMMUTABLE_PACKAGE=PASS_REUSED_NO_INSTALLATION\nDURABLE_ENVIRONMENT=PASS_EXISTING_SEAL_NO_RESEAL\nCURRENT_CONFIG_FS=PASS_CORE_NAMESPACE_DEVICE_INODE_BINDING\nRETAINED_DELIVERY=DELIVERED_DISABLED_PENDING_NONE\nHIOC_FILES=PASS_4_OF_4_ACCEPTED_IDENTITIES\nLOCAL_TRUST=PASS_CERT_KEY_VALIDITY_SPKI_HMAC32_TLS_CONTEXT\nTRUST_CONFIGURATION=PASS_ACCEPTED_PACKET_AND_DISABLED_INDEPENDENT_ACL\nLIVE_PI3_PAIR=NOT_RETESTED_ACCEPTED_DELIVERY_EVIDENCE_REUSED\nHIOC_SERVICES=ABSENT_DISABLED_STATE_PRESERVED\nRESOURCE_MODE=STORAGE_UNCHANGED\nDASHBOARD=hioc-dashboard-v2\nVIEWS=PASS_6_ORDER_PATHS_AND_ACCEPTED_CONTENT_UNCHANGED\nREQUIRED_HA_API_SYMBOLS=OBSERVED_SOURCE_SUPPORT_NOT_ACTIVATION\nRESOURCE_READ_SAFETY=PASS_INSPECTED_SOURCE_AND_LEGACY_IMPORT_GUARD\nEDITOR_REGISTRATION=PASS_EXACT_SAVED_MODULE_RESOURCE\nSERVED_EDITOR=PASS_HTTP_200_ACCEPTED_BYTES_IDENTITY_ENCODING\nLOCAL_RECHECK=PASS_NO_RETRY_NO_STATE_WRITE\nFULL_HIOC_FUNCTIONAL_ACCEPTANCE=NOT_PERFORMED_DISABLED\nINSTALLATION_QUALIFICATION=NOT_REPEATED_PRIOR_EVIDENCE_REUSED\nRESULT=PASS_READ_ONLY_POST_UPDATE_COMPATIBILITY_CHECKS\nPE74_COMPATIBILITY_EXIT_STATUS=0",
+    "receipt_sha256": "932195cfaf159c099cb8656b4da7af8772984f1a700352fc25b87cd3658a8bef",
+    "full_functional_acceptance": false,
+    "historical_causality_established": false,
+    "production_access_by_Codex": false
+  }
+}

@@ -6301,6 +6301,34 @@ is a permanent Working Agreement completion requirement.
 
 ### Mandatory future HA accessibility and security assurance — governance addition
 
+**Subsequent recovery follow-up, reported December 11, 2026 (OPERATOR_SUPPLIED):**
+"app is accessible again, confirmed by me and both my parents"
+Companion app accessibility is confirmed restored for the owner and both parents
+(all three affected users); actual observation time was not separately supplied.
+Historical causality, installed post-update Core version and HIOC compatibility
+are not established by that statement. [Recovery evidence and scope](HA_REMOTE_ACCESS_SECURITY_ASSURANCE.md#subsequent-companion-app-accessibility-restoration).
+The completed governance initiative is not reopened. A consolidated read-only
+post-update HIOC compatibility snapshot is prepared separately; no installation
+qualification, activation or PE-7.4 execution is repeated/authorized. The following
+original publication summary remains historical; its unverified recovery wording
+is superseded only for the reported Companion app accessibility restoration.
+PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
+PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED; AUTOMATIC_RETRY=DISABLED.
+
+**Accepted post-update compatibility follow-up (OPERATOR_SUPPLIED):**
+PASS_READ_ONLY_POST_UPDATE_COMPATIBILITY_CHECKS, exit 0; HA Core 2026.12.2,
+integration 0.1.0; sealed environment/immutable package, Core filesystem identity,
+four installed files, local trust, disabled services, unchanged storage resource,
+Dashboard v2 six views and served editor bytes PASS. No installation/reseal,
+activation, retry, repeated installation qualification or full functional acceptance.
+Accepted live PI3 pairing reused, not retested. The earlier pending-compatibility
+preparation wording is superseded within this bounded scope. Three-user Companion
+accessibility restoration remains confirmed; historical causality stays unverified.
+[Complete receipt and limitations](../governance/design/ha-accessibility-recovery-2026-12-11.json).
+PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
+PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED; AUTOMATIC_RETRY=DISABLED;
+CODEX_PRODUCTION_ACCESS=FALSE. No production operation occurred through Codex.
+
 The owner's verbatim requirement and December 10, 2026 incident are preserved as
 OPERATOR_SUPPLIED in [HA Remote Access, Companion App Availability & Security Assurance](HA_REMOTE_ACCESS_SECURITY_ASSURANCE.md).
 This mandatory PE-10 capability leverages PE-8 impact and PE-9 dependencies; it

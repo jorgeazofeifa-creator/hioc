@@ -45,6 +45,59 @@ caused all earlier failures, that updating completed, or that accessibility reco
 The timeline and recovery remain bounded by these supplied facts; additional causes
 and current end-to-end accessibility are UNKNOWN.
 
+## Subsequent Companion app accessibility restoration
+
+Reported to this chat on December 11, 2026; actual observation time was not
+separately supplied. Evidence class: **OPERATOR_SUPPLIED**. Statement, verbatim:
+
+> app is accessible again, confirmed by me and both my parents
+
+This confirms restoration of Home Assistant Companion app accessibility for all
+three affected users: the owner and both parents. The original 18 observations
+and their pre-recovery uncertainty above remain unchanged historical evidence.
+This later statement supersedes only the earlier unverified Companion-accessibility
+conclusion; it does not establish historical causality, which remediation caused
+recovery, the installed Core version, security compliance, HIOC runtime compatibility,
+or universal/enduring availability of every household function. No cause is assigned
+to December 2 failures or PE-7.3 provisioning. Codex made no production observation.
+
+The completed Accessibility and Security Assurance governance publication at
+7477ce7541ad1d35ff27af78372af6bea8bedcdb is not reopened. This append-only follow-up
+is traced by [the recovery record](../governance/design/ha-accessibility-recovery-2026-12-11.json).
+Before any separately authorized PE-7.4 execution, a bounded read-only post-update
+compatibility snapshot must observe the actual installed HA Core version, existing
+HIOC integration, Dashboard v2, editor resource, inactive trust and relevant runtime
+capabilities. It reuses PE-7.3 evidence; it does not repeat installation qualification,
+activate anything or authorize PE-7.4. No full application testing is requested.
+
+### Accepted read-only post-update compatibility follow-up
+
+The subsequent **OPERATOR_SUPPLIED** receipt reports
+PASS_READ_ONLY_POST_UPDATE_COMPATIBILITY_CHECKS, exit 0: HA Core 2026.12.2,
+HIOC integration 0.1.0, original complete environment fingerprint and immutable
+package PASS without installation/reseal; current Core configuration filesystem
+device/inode binding PASS; retained DELIVERED_DISABLED/pending-none transaction;
+all four accepted files unchanged; local certificate/key/validity/SPKI/HMAC32/TLS
+context and accepted trust packet/disabled independent ACL PASS. The accepted live
+PI3 pairing evidence is reused, not retested. HIOC services remain absent/disabled.
+Storage resource mode, Dashboard hioc-dashboard-v2 and all six view order/paths/
+accepted content remain unchanged. Required HA API symbols were observed in source,
+not activated. Inspected-source/legacy-import resource read safeguard, exact saved
+editor module registration and HTTP 200 served accepted bytes/identity encoding PASS.
+Local recheck passed with no retry or state write. Full functional acceptance was
+not performed; installation qualification was not repeated. The complete supplied
+receipt is retained in the linked recovery record. These are operator observations,
+not Codex production verification or proof of universal/enduring functionality.
+
+This completes the bounded compatibility prerequisite. It is distinct from the
+three-user confirmed Companion accessibility restoration and does not establish
+historical incident/remediation causality or security-advisory compliance. Earlier
+pending-compatibility wording above is historical preparation, superseded by this
+receipt only within its stated scope. No PE-7.3 reopening or PE-7.4 execution is
+authorized. PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS;
+PE74_STATUS=NOT_AUTHORIZED; PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED;
+AUTOMATIC_RETRY=DISABLED; CODEX_PRODUCTION_ACCESS=FALSE.
+
 ## Mandatory capability and acceptance obligations
 
 1. **Remote access assurance.** Distinguish HA Cloud connection health, Nabu Casa
