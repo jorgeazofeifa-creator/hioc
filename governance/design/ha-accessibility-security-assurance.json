@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "record_type": "HIOC_HA_ACCESSIBILITY_SECURITY_ASSURANCE_SUPPLEMENT",
+  "status": "DOCUMENTATION_PREPARED_FOR_REVIEW_NO_IMPLEMENTATION",
+  "baseline_commit": "5d497886c51fb6e8702a86f8708b3f0ad6d43092",
+  "owner_instruction_verbatim": "This is imperative to be added to HIOC. When the app doesn't work, my parents at home are unable to use any of the hundreds of IOT devices around the house. This is a MAJOR problem",
+  "incident": {
+    "date": "2026-12-10",
+    "evidence_class": "OPERATOR_SUPPLIED",
+    "observations": [
+      "Home Assistant Core 2026.11.1.",
+      "Local Home Assistant access remained operational.",
+      "Multiple Home Assistant Companion apps could not connect.",
+      "Companion app error: ExternalAuthSsl.",
+      "DNS resolution and TCP port 443 reachability passed.",
+      "External TLS handshake and server connection failed.",
+      "Nabu Casa subscription remained active.",
+      "Remote access was enabled but reported \"Not connected. Trying to reconnect.\"",
+      "Certificate renewal was scheduled for January 26, 2027.",
+      "Historical SniTun peer timeout and connection failures were recorded beginning December 2, 2026.",
+      "SniTun endpoint: na-0.ui.nabu.casa:443.",
+      "Historical connection refusal: Errno 111.",
+      "Subsequent PI5 Terminal DNS and TCP connectivity checks passed.",
+      "Disabling and re-enabling Nabu Casa Remote Access immediately resulted in a security notification identifying Home Assistant Core 2026.11.1 as insecure.",
+      "Home Assistant displayed an official security alert concerning orjson vulnerabilities.",
+      "Home Assistant Core 2026.12.2 was available.",
+      "The owner initiated the Core update.",
+      "Successful recovery has not yet been established."
+    ],
+    "recovery_established": false,
+    "december_2_cause": "UNKNOWN_NOT_ATTRIBUTED_TO_LATER_SECURITY_RESTRICTION",
+    "PE73_TLS_causality": "NOT_ESTABLISHED"
+  },
+  "ownership": {
+    "primary": "PE-10 Application, Integration & Service Assurance",
+    "functional_impact": "PE-8",
+    "dependencies": "PE-9",
+    "reuse": "Existing shared incident, notification, dependency, corrective-action and recovery experiences"
+  },
+  "traceability": {
+    "owning_original_capability_group": "PE-10 application assurance",
+    "original_groups_preserved": 24,
+    "original_scenarios_preserved": 62,
+    "immutable_package_files_preserved": 7,
+    "original_manifest_entries_preserved": 6,
+    "original_handoff_record_preserved": true,
+    "scenario_ids_are_governance_only_not_runtime_enums": true
+  },
+  "supplemental_scenarios": [
+    {
+      "id": "HA-ACCESS-01",
+      "requirement": "Local HA operational / remote access unavailable",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "HA-ACCESS-02",
+      "requirement": "Remote access enabled / tunnel disconnected",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "HA-ACCESS-03",
+      "requirement": "DNS failure",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "HA-ACCESS-04",
+      "requirement": "TCP connection failure",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "HA-ACCESS-05",
+      "requirement": "TLS handshake failure",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "HA-ACCESS-06",
+      "requirement": "Certificate expiration or renewal failure",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "HA-ACCESS-07",
+      "requirement": "Authentication failure",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "HA-ACCESS-08",
+      "requirement": "Cloud service disruption",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "HA-ACCESS-09",
+      "requirement": "Security advisory affecting the installed version",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "HA-ACCESS-10",
+      "requirement": "Security-related remote access restriction",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "HA-ACCESS-11",
+      "requirement": "Critical security update required",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "HA-ACCESS-12",
+      "requirement": "Recovery pending verification",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "HA-ACCESS-13",
+      "requirement": "Confirmed recovery",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "HA-ACCESS-14",
+      "requirement": "Independent notification-channel failure",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "HA-ACCESS-15",
+      "requirement": "Partial or unknown accessibility coverage",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    }
+  ],
+  "design": {
+    "all_nine_permanent_rules_apply": true,
+    "non_regression_required": true,
+    "destinations": [
+      "Overview",
+      "Incidents",
+      "Services & Functions",
+      "Topology",
+      "Analytics",
+      "System Management"
+    ],
+    "existing_information_architecture_unchanged": true,
+    "exact_producer_enum_metric_route_permission_recovery_bindings": "NOT_SELECTED_PENDING_OWNING_PHASE"
+  },
+  "notification": {
+    "independent_channel_mandatory": true,
+    "technology": "PENDING_FUTURE_OWNER_APPROVAL",
+    "actual_delivery_dedup_escalation_recovery_and_channel_health_acceptance_required": true
+  },
+  "security": {
+    "official_advisory_and_affected_corrected_version_evidence_required": true,
+    "automatic_updates_authorized": false,
+    "security_bypass_authorized": false,
+    "certificate_validation_weakening_authorized": false
+  },
+  "recovery": {
+    "existing_remediation_governance_required": true,
+    "appropriate_end_to_end_accessibility_evidence_required": true,
+    "restart_update_or_tunnel_reconnect_alone_is_not_recovery": true
+  },
+  "lifecycle": {
+    "PE73": "COMPLETE/PASS",
+    "PE7": "IN_PROGRESS",
+    "PE74": "NOT_AUTHORIZED",
+    "PE74_started": false,
+    "PE10": "PLANNED/NOT_STARTED",
+    "sequence": [
+      "PE-7.4",
+      "PE-7.5",
+      "PE-7.6",
+      "PE-8",
+      "PE-9",
+      "PE-10"
+    ],
+    "all_other_future_and_deferred_obligations_preserved": true
+  },
+  "boundaries": {
+    "implementation_changed": false,
+    "production_access": false,
+    "production_mutation": false,
+    "application_tests_run": 0,
+    "automatic_retry": false,
+    "staged": false,
+    "commit_created": false,
+    "push_performed": false,
+    "stop_for_review": true
+  },
+  "current_binding_refresh": {
+    "record": "governance/pe7/pe7-implementation-candidate.json",
+    "only_refreshed_artifact": "docs/HIOC_MASTER_PLAN.md",
+    "other_successor_bindings_preserved": 38,
+    "protected_identities_preserved": 449,
+    "historical_design_handoff_hashes_not_rewritten": true
+  },
+  "artifacts": [
+    {
+      "path": "docs/HIOC_MASTER_PLAN.md",
+      "sha256": "24689c13632fba5ffdb43ea857ab947bf3eade3347ecac7caa24a50039f6ab86",
+      "git_blob": "3ba10eed7d023224d32523c7ab6a241e956e23f6"
+    },
+    {
+      "path": "docs/DESIGN_GOVERNANCE.md",
+      "sha256": "da867b4cf7cb3cd2214e5215ed119484b9eae6c2c3b46a68634fa812bcd67e9d",
+      "git_blob": "a81e5c47b49f873e5d8628752679cd8c29166ed1"
+    },
+    {
+      "path": "docs/HA_REMOTE_ACCESS_SECURITY_ASSURANCE.md",
+      "sha256": "c0b39613b6571705cbd80869ce7acc0e6e999e69cd2c2f742629631c2164da8e",
+      "git_blob": "c5c11e8ee217b69480c35e72891cd9f985af501a"
+    },
+    {
+      "path": "governance/pe7/pe7-implementation-candidate.json",
+      "sha256": "c6d639df24743e058755b0f97589312acbf126a39aa72040597f557cb86262fe",
+      "git_blob": "f627768ec8904fd113096a1cd949c2e78c9ccf9e"
+    }
+  ]
+}

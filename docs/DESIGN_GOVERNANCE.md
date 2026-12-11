@@ -93,6 +93,23 @@ browser/regression checks follow authorized changed scope, not blanket retesting
 
 ## Coverage stays in the existing development phases
 
+### Mandatory HA accessibility and security assurance supplement
+
+[HA Remote Access, Companion App Availability & Security Assurance](HA_REMOTE_ACCESS_SECURITY_ASSURANCE.md)
+adds mandatory PE-10 coverage within the existing application-assurance capability
+group, leveraging PE-8 impact and PE-9 dependencies. It preserves the owner's
+instruction and OPERATOR_SUPPLIED incident, and traces 15 supplemental scenarios
+HA-ACCESS-01 through HA-ACCESS-15. These are governance IDs, not backend enums or
+new UX decisions. All nine permanent rules, non-regression, shared destinations,
+corrective/recovery experiences and phase-specific exact bindings/browser acceptance
+apply. Independent notification delivery, security intelligence and end-to-end
+functional restoration remain future acceptance obligations. No incident recovery
+or new capability implementation is claimed. The seven supplied files, six supplied
+manifest entries, original 24 groups and 62 scenarios remain unchanged. See the
+[supplemental record](../governance/design/ha-accessibility-security-assurance.json).
+This addition neither reopens PE-7.3 nor changes PE-7.4's separate authorization gate.
+
+
 The unchanged CSV is the canonical full capability-group obligation list; its
 acceptance cells all remain pending phase-specific exact scenario/binding review.
 Every cited source document exists. All62 scenario source paths exist, but source

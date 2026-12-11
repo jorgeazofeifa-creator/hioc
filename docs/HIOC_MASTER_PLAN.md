@@ -2721,7 +2721,32 @@ should be online and is online. PE-10 asks whether the capabilities and services
 provided by the asset and its dependency chain are usable.
 Surveillance applies this capability-assurance principle to usable footage, not merely camera reachability. It consumes PE-7 availability, PE-8 impact and PE-9 dependency intelligence; the mandatory roadmap order remains unchanged.
 
+#### Home Assistant Remote Access, Companion App Availability & Security Assurance
+
+Mandatory future PE-10 requirement, using existing PE-8 functional impact and PE-9
+dependency intelligence. [Authoritative capability and incident supplement](HA_REMOTE_ACCESS_SECURITY_ASSURANCE.md)
+preserves the owner's instruction verbatim and all OPERATOR_SUPPLIED December 10
+observations. It requires Cloud/subscription/SniTun and local/remote/Companion
+accessibility, separate DNS/TCP/TLS/certificate/authentication/application evidence,
+official advisory/installed-version/corrected-version intelligence and security
+restriction/update awareness. No automatic update or security-validation bypass.
+Household-control loss is a major operational incident, not hundreds of inferred
+physical device failures. Shared incident/dependency/impact models must preserve
+partial/unverified coverage and independently evidenced downstream failures.
+
+Independent critical notification delivery is mandatory when HA/Nabu Casa/Companion
+delivery fails; technology requires future owner approval. Actual delivery,
+deduplication, escalation, recovery notifications and channel health are acceptance
+obligations. Corrective guidance must identify problem, affected function, established
+cause, exact action and supported destination. Safe bounded recovery stays within
+existing remediation governance and requires end-to-end functional restoration;
+restart, tunnel reconnection or update completion alone is not recovery proof.
+The supplement traces 15 additional mandatory scenarios under all nine permanent
+Design Governance rules. No implementation, new engine/UI, roadmap reordering or
+PE-7.4 execution is authorized. PE10_STATUS=PLANNED/NOT_STARTED.
+
 #### Home Assistant integration health and state freshness
+
 
 The motivating incident is an intermittent real Tuya / Smart Life failure: a
 presence sensor reported correctly in Smart Life while Home Assistant continued
@@ -6273,6 +6298,23 @@ Detailed answers may live in the registry/focused documentation, but this review
 is a permanent Working Agreement completion requirement.
 
 # Implementation Status
+
+### Mandatory future HA accessibility and security assurance — governance addition
+
+The owner's verbatim requirement and December 10, 2026 incident are preserved as
+OPERATOR_SUPPLIED in [HA Remote Access, Companion App Availability & Security Assurance](HA_REMOTE_ACCESS_SECURITY_ASSURANCE.md).
+This mandatory PE-10 capability leverages PE-8 impact and PE-9 dependencies; it
+includes independent notification, official security intelligence and end-to-end
+functional recovery acceptance. The owner initiated an update; recovery remains
+UNVERIFIED. Neither December 2 failures nor PE-7.3 TLS provisioning are assigned
+an unsupported cause. The supplement adds 15 mandatory presentation obligations
+without modifying the immutable Blueprint V4, Laboratory V2 or original handoff.
+This is documentation-only, prepared for review; no implementation or production
+action. PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS;
+PE74_STATUS=NOT_AUTHORIZED; PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED;
+AUTOMATIC_RETRY=DISABLED; CODEX_PRODUCTION_ACCESS=FALSE. PE-7.4 remains next;
+PE-7.5/7.6, PE-8, PE-9 and PE-10 retain their established order and obligations.
+
 
 ### Design governance closeout — documentation candidate for review
 
@@ -10180,6 +10222,12 @@ Durable Post-Run Reconciliation is PASS/CLOSED with explicit UNAVAILABLE origina
 revalidation and RECORDED evidence limitation. See [durable reconciliation closure](PE4_HOME_ASSISTANT_ASSOCIATION_DURABLE_POST_RUN_RECONCILIATION_CLOSURE.md).
 
 ## Next Planned Task
+
+The mandatory [HA accessibility/security assurance supplement](HA_REMOTE_ACCESS_SECURITY_ASSURANCE.md)
+is future PE-10 scope only. It does not promote PE-10 or resume PE-7.4 execution:
+PE-7.4 remains the next separately authorized development checkpoint, followed by
+PE-7.5, PE-7.6, PE-8, PE-9 and PE-10. No outstanding roadmap obligation is removed.
+
 
 Design-governance closeout is a documentation-only review candidate and leaves the
 following existing next checkpoint unchanged: PE-7.4 bounded migration/operator
