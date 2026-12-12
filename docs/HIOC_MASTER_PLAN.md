@@ -2745,6 +2745,33 @@ The supplement traces 15 additional mandatory scenarios under all nine permanent
 Design Governance rules. No implementation, new engine/UI, roadmap reordering or
 PE-7.4 execution is authorized. PE10_STATUS=PLANNED/NOT_STARTED.
 
+#### Infrastructure power health, boot reliability and independent host assurance
+
+Mandatory approved future coverage: [infrastructure assurance supplement](INFRASTRUCTURE_POWER_HOST_ASSURANCE.md).
+Owner instruction, verbatim: "I agree we need to include this in HIOC".
+Twenty OPERATOR_SUPPLIED December 11, 2026 observations establish historical
+undervoltage in sessions -1/-2, an unreachable PI5 while PI3 remained accessible,
+failed initial power cycling and later reported HA accessibility restoration.
+Outage/startup causality remains unverified; do not blame HIOC, the update, disk or
+power supply. The purchased replacement supply is not yet observed installed.
+Preserve the successful boot timestamp in supplied Costa Rica time and historical
+clock inconsistency; absent current warning/disk lifetime is not healthy evidence.
+Require supported power/undervoltage/normalization/throttling/USB/peripheral health,
+independent host versus OS/Supervisor/Core/service/function availability, monitoring
+loss, boot/storage/filesystem/clock reliability and verified functional restoration.
+Healthy UPS is not proof of adequate host voltage; unreachable host is not proof
+of physical power loss. PE-7 retains expected infrastructure availability, PE-8
+functional impact, PE-9 power/infrastructure dependencies and PE-10 host/application/
+service assurance. Reuse existing power/UPS and independent critical notifications,
+shared incidents and all 17 supplemental presentation obligations. Integrate both
+PI3/PI5 off-device/private-trust/deployment backups and restore/hardware replacement
+with the existing Infrastructure Backup, Disaster Recovery, and Hardware Migration
+checkpoint; integrate failed/incomplete boots, recovery and missing-journal limits
+with the existing PI3 + PI5 Abrupt Power-Loss / Cold-Boot Recovery Validation
+checkpoint above. No new phase, thresholds, sources, engine, disruptive testing,
+automatic recovery or roadmap reordering. Exact bindings/validation remain pending.
+PE10_STATUS=PLANNED/NOT_STARTED; PE74_STATUS=NOT_AUTHORIZED; PE74_STARTED=FALSE.
+
 #### Home Assistant integration health and state freshness
 
 
@@ -6298,6 +6325,29 @@ Detailed answers may live in the registry/focused documentation, but this review
 is a permanent Working Agreement completion requirement.
 
 # Implementation Status
+
+### Mandatory infrastructure assurance — documentation preparation
+
+The owner instruction "I agree we need to include this in HIOC" and all 20
+OPERATOR_SUPPLIED December 11 infrastructure observations are preserved in
+[the infrastructure supplement](INFRASTRUCTURE_POWER_HOST_ASSURANCE.md) and its
+[traceability record](../governance/design/infrastructure-power-host-assurance.json).
+Recurring historical undervoltage is established; power delivery is a leading
+suspected contributor, not a proven outage/startup cause. Reported HA accessibility
+restoration does not establish complete dependent-function recovery or causality.
+Earlier three-user Companion recovery and bounded post-update compatibility PASS
+remain intact separate observations. The completed accessibility/security initiative
+is not reopened. Mandatory future power/host/boot/storage/peripheral/independent-
+notification/backup coverage and 17 additional presentation scenarios follow existing
+PE-7/8/9/10 and operational-hardening ownership; no new development phase or engine.
+Seven immutable design files, six manifest hashes, 24 groups, 62 original scenarios
+and 15 accessibility/security supplemental scenarios remain preserved. Source/enum/
+timing/threshold/permission/browser and functional recovery acceptance is pending
+in the owning checkpoints. This is governance preparation only, STOP_FOR_REVIEW;
+no publication, application testing, production action or PE-7.4 execution.
+PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
+PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED; AUTOMATIC_RETRY=DISABLED;
+CODEX_PRODUCTION_ACCESS=FALSE; STOP_REQUIRED=TRUE.
 
 ### Mandatory future HA accessibility and security assurance — governance addition
 
@@ -10264,6 +10314,12 @@ PE74_STARTED=FALSE; PE74_AUTHORIZED=FALSE. It does not start a frontend project 
 promote any later/deferred phase. [Integrated design authority](DESIGN_GOVERNANCE.md).
 Stop for review before committing/pushing this governance candidate.
 
+
+The [infrastructure power/host/boot assurance supplement](INFRASTRUCTURE_POWER_HOST_ASSURANCE.md)
+adds mandatory future obligations only within existing phases and backup/DR/cold-boot
+checkpoints. It does not replace or reorder the next task, reopen PE-7.3, authorize
+PE-7.4, retry production or claim complete functional recovery from accessibility.
+This documentation candidate awaits review and separate publication authorization.
 
 ### CURRENT next checkpoint: PE-7.4 — bounded functional acceptance
 

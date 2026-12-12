@@ -110,6 +110,25 @@ manifest entries, original 24 groups and 62 scenarios remain unchanged. See the
 This addition neither reopens PE-7.3 nor changes PE-7.4's separate authorization gate.
 
 
+### Mandatory infrastructure power, host and boot assurance supplement
+
+[Infrastructure Power Health, Boot Reliability & Independent Host Assurance](INFRASTRUCTURE_POWER_HOST_ASSURANCE.md)
+preserves the owner's verbatim instruction and 20 OPERATOR_SUPPLIED December 11
+observations. It adds 17 mandatory governance scenarios INFRA-POWER-01..17 within
+existing PE-7 expected availability, PE-8 impact, PE-9 dependencies, PE-10 assurance,
+power/UPS, backup/DR/hardware migration and cold-boot responsibilities. No new phase,
+engine or frontend is created. Recurring historical undervoltage is established;
+the host-outage/startup cause remains unverified, with power delivery a suspected
+contributor. Supported independent host monitoring, missing telemetry, power versus
+UPS, boot/clock/storage/peripheral safety, functional restoration, independent
+notification and secure backup/restore remain owning-phase acceptance obligations.
+All nine rules and shared Overview/Incidents/Inventory/Services & Functions/Topology/
+Analytics/System Management experiences apply, with exact producer/permission/
+action/history bindings and browser acceptance still pending. Preserve every original
+capability/scenario, the 15 accessibility/security scenarios and immutable package.
+[Supplemental traceability](../governance/design/infrastructure-power-host-assurance.json).
+PE-7.3 stays closed; PE-7.4 remains next and NOT_AUTHORIZED / NOT_STARTED.
+
 The unchanged CSV is the canonical full capability-group obligation list; its
 acceptance cells all remain pending phase-specific exact scenario/binding review.
 Every cited source document exists. All62 scenario source paths exist, but source

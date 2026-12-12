@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "record_type": "HIOC_INFRASTRUCTURE_POWER_HOST_BOOT_ASSURANCE_SUPPLEMENT",
+  "status": "DOCUMENTATION_PREPARED_FOR_REVIEW_NO_IMPLEMENTATION",
+  "baseline_commit": "2ed7c75eae2975c0e72dadcca7929974752a9bed",
+  "owner_instruction_verbatim": "I agree we need to include this in HIOC",
+  "source_request": {
+    "attachment_id": "583c9609-2814-4eeb-a446-62359e3d1bcb",
+    "sha256": "c5de6d8b5440523b996fb51495430bbbed97589af5521a9012bd275db917a5fe"
+  },
+  "incident": {
+    "date": "2026-12-11",
+    "evidence_class": "OPERATOR_SUPPLIED",
+    "observations": [
+      "PI5 Home Assistant became completely unreachable after previously operating successfully.",
+      "PI3 remained accessible.",
+      "PI5 address 192.168.100.251 returned 100% packet loss.",
+      "PI3 neighbor resolution for PI5 returned FAILED.",
+      "Home Assistant port 8123 and Supervisor Observer port 4357 were unreachable.",
+      "PI5 power LED remained steady red.",
+      "Ethernet port LEDs were not illuminated.",
+      "Initial hard power cycling did not restore connectivity.",
+      "Subsequent power cycling restored Home Assistant accessibility.",
+      "Successful host boot timestamp: December 11, 2026, 15:17:22 Costa Rica time.",
+      "Home Assistant OS 18.5, kernel 6.18.59-haos-raspi.",
+      "Both OS boot slots reported good.",
+      "External data disk: TOSHIBA-MK5059GSXP.",
+      "Disk lifetime measurement was unavailable.",
+      "Historical kernel logs showed undervoltage warnings in boot sessions -1 and -2.",
+      "Boot session -2 also reported voltage normalization.",
+      "No matching undervoltage warning was returned for the current boot.",
+      "Historical boot timestamps included an apparent clock inconsistency.",
+      "The existing power supply had not yet been replaced.",
+      "The owner has purchased a replacement power supply and intends to install it soon."
+    ],
+    "historical_undervoltage": "ESTABLISHED_SESSIONS_MINUS_1_AND_MINUS_2",
+    "outage_and_failed_startup_cause": "UNVERIFIED",
+    "power_delivery": "LEADING_SUSPECTED_CONTRIBUTOR_NOT_PROVEN_CAUSE",
+    "replacement_supply_installed": false,
+    "replacement_supply_installation_evidence": "NOT_SUPPLIED_OWNER_INTENDS_INSTALLATION",
+    "reported_recovery": "HOME_ASSISTANT_ACCESSIBILITY_RESTORED_AFTER_SUBSEQUENT_POWER_CYCLING",
+    "complete_functional_recovery": "NOT_ESTABLISHED",
+    "historical_clock_consistency": "UNRELIABLE_APPARENT_INCONSISTENCY",
+    "successful_boot_timestamp_as_supplied": "December 11, 2026, 15:17:22 Costa Rica time"
+  },
+  "ownership": {
+    "PE-7": "Expected infrastructure availability under accepted Asset/source/profile gates",
+    "PE-8": "Functional impact",
+    "PE-9": "Infrastructure and power dependencies",
+    "PE-10": "Host, application and service assurance",
+    "existing_checkpoints": [
+      "Existing power and UPS monitoring requirements",
+      "Infrastructure Backup, Disaster Recovery, and Hardware Migration",
+      "PI3 + PI5 Abrupt Power-Loss / Cold-Boot Recovery Validation"
+    ],
+    "independent_notifications": "Reuse approved independent critical notification requirement; technology and delivery acceptance remain future"
+  },
+  "mandatory_capability_sections": [
+    "Infrastructure power health",
+    "Independent host availability",
+    "Boot reliability and recovery",
+    "Storage and peripheral health",
+    "Functional impact and incident intelligence",
+    "Corrective action and independent notification",
+    "Backup and disaster recovery",
+    "Design Governance"
+  ],
+  "supplemental_scenarios": [
+    {
+      "id": "INFRA-POWER-01",
+      "requirement": "Undervoltage detected while host remains operational.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-02",
+      "requirement": "Repeated undervoltage.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-03",
+      "requirement": "Voltage normalized with retained warning history.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-04",
+      "requirement": "UPS operational but host power delivery degraded.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-05",
+      "requirement": "Host unreachable while independent observer remains operational.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-06",
+      "requirement": "Host operational but individual service unavailable.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-07",
+      "requirement": "Unexpected restart.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-08",
+      "requirement": "Failed or incomplete startup.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-09",
+      "requirement": "Storage health degraded.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-10",
+      "requirement": "Storage health measurement unavailable.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-11",
+      "requirement": "USB or peripheral failure.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-12",
+      "requirement": "Historical boot evidence unavailable.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-13",
+      "requirement": "Unreliable timestamps.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-14",
+      "requirement": "Host restored but dependent functionality not restored.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-15",
+      "requirement": "Confirmed infrastructure and functional recovery.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-16",
+      "requirement": "Independent monitoring or notification path unavailable.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    },
+    {
+      "id": "INFRA-POWER-17",
+      "requirement": "Backup coverage or recovery readiness not established.",
+      "acceptance": "PENDING_OWNING_PHASE_BINDINGS_AND_ACCEPTANCE"
+    }
+  ],
+  "traceability": {
+    "scenario_ids_are_governance_only_not_runtime_enums": true,
+    "original_groups_preserved": 24,
+    "original_scenarios_preserved": 62,
+    "previous_accessibility_security_scenarios_preserved": 15,
+    "immutable_package_files_preserved": 7,
+    "original_manifest_entries_preserved": 6,
+    "all_nine_design_rules_apply": true
+  },
+  "outstanding_acceptance": [
+    "Supported PI3 and PI5 power/boot/storage/peripheral sources and authority/freshness/limits",
+    "Independent host observer and monitoring-loss coverage without self-reporting dependency",
+    "Boot clock, failed-startup evidence and absent-journal limits",
+    "PE-8 functional impact and PE-9 shared dependency/cause correlation",
+    "Independent notification delivery, failure, escalation, deduplication and recovery",
+    "Secure off-device backup coverage, private trust/deployment records and actual restore/hardware replacement",
+    "Existing cold-boot/power-loss checkpoint and complete functional restoration",
+    "All 17 exact producer/enum/trigger/severity/field/unit/wording/destination/permission/action/recovery/history/combination bindings and applicable browser acceptance"
+  ],
+  "lifecycle": {
+    "PE73": "COMPLETE/PASS",
+    "PE7": "IN_PROGRESS",
+    "PE74": "NOT_AUTHORIZED",
+    "PE74_started": false,
+    "PE10": "PLANNED/NOT_STARTED",
+    "sequence_unchanged": true,
+    "automatic_retry": false,
+    "Codex_production_access": false,
+    "stop_required": true
+  },
+  "boundaries": {
+    "implementation": false,
+    "application_tests": 0,
+    "production_access": false,
+    "production_mutation": false,
+    "staged": false,
+    "commit_created": false,
+    "push_performed": false,
+    "original_accessibility_security_initiative_reopened": false
+  },
+  "artifacts": [
+    {
+      "path": "docs/INFRASTRUCTURE_POWER_HOST_ASSURANCE.md",
+      "sha256": "90c735932c729e9684633874dc050e9d5c3d59cdf0f1cafc5db6d5d78f61e380",
+      "git_blob": "e565b36101645d26260b1d5ca1e3658725596c04"
+    },
+    {
+      "path": "docs/DESIGN_GOVERNANCE.md",
+      "sha256": "ce8d7fbc6a7ac97e881ccb7d8b6fa7a6fd006766b3aecd270d49c4a80c86f0d2",
+      "git_blob": "48f9c7335e0c26dd947c01efad59e9533b02c598"
+    },
+    {
+      "path": "docs/HIOC_MASTER_PLAN.md",
+      "sha256": "3ef9328636b743d1971174c94f13a8d701160c2f52c6084489c6483a69b801fa",
+      "git_blob": "b1fd83b39db58c751667ac03b1aeb0eef59b4f94"
+    },
+    {
+      "path": "governance/pe7/pe7-implementation-candidate.json",
+      "sha256": "3a5c7e5897c0a91bbde53b418b17f4921975bf64fae2f4f2ece9e3a1396f3692",
+      "git_blob": "4f370c78037a834f5950633dc9d3e981441fd4d3"
+    }
+  ]
+}
