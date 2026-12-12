@@ -5,6 +5,27 @@ Service Assurance**, leveraging PE-8 functional impact and PE-9 dependency intel
 PE10_STATUS=PLANNED/NOT_STARTED. This is documentation/governance preparation only.
 The [Master Plan](HIOC_MASTER_PLAN.md) remains authoritative for sequencing and authorization.
 
+## Approved current owning-phase sequencing successor
+
+The owner approved [the coordinated roadmap successor](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md).
+This document's requirements, observations, limitations and all original scenarios
+remain unchanged. Earlier next-PE-7.4/phase-order wording elsewhere is retained as
+the historical publication boundary and is superseded only in current sequencing:
+Phase7A is formally closed as the accepted passive foundation with explicit transfers
+through verified governance publication. Phase7B.1 is next and has not started;
+its targeted known-Asset source qualification precedes Phase7B.2's separate
+PE-7.4/5/6 -> PE-8/9/10 gates; retention-policy design/approval follows PE-7.6 before
+PE-8; Phase7B.3 preserves broader safe discovery after applicable retention decisions.
+PE-8 still owns functional impact, PE-9 dependencies and PE-10 assurance; existing
+backup/DR/hardware migration, cold-boot and notification checkpoints keep their
+ownership and separate authorization. No capability/scenario is dropped, no
+existing governance initiative is reopened and no phase is silently completed.
+All nine Design Governance rules and exact owning-phase bindings/browser acceptance
+remain. PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS; PHASE7B1_STATUS=NEXT_DEVELOPMENT_CHECKPOINT_NOT_STARTED;
+PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
+PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED; AUTOMATIC_RETRY=DISABLED;
+CODEX_PRODUCTION_ACCESS=FALSE; STOP_REQUIRED=TRUE. No engineering or production action here.
+
 ## Executive requirement (verbatim)
 
 > This is imperative to be added to HIOC. When the app doesn't work, my parents at home are unable to use any of the hundreds of IOT devices around the house. This is a MAJOR problem

@@ -1,18 +1,18 @@
 {
   "artifacts": [
     {
-      "file_sha256": "3ef9328636b743d1971174c94f13a8d701160c2f52c6084489c6483a69b801fa",
-      "git_blob": "b1fd83b39db58c751667ac03b1aeb0eef59b4f94",
+      "file_sha256": "71facc0facdc0bb3b42f3d797c1c2f6e2201ed53b3d83678e16b1a74d9f10dfa",
+      "git_blob": "70532e756cb18ed6620d759402794f899a96997e",
       "mode": "100644",
       "path": "docs/HIOC_MASTER_PLAN.md",
-      "sha256": "3ef9328636b743d1971174c94f13a8d701160c2f52c6084489c6483a69b801fa"
+      "sha256": "71facc0facdc0bb3b42f3d797c1c2f6e2201ed53b3d83678e16b1a74d9f10dfa"
     },
     {
-      "file_sha256": "be021d759f40d915db6aad2b1adbe1223a22f563d14e86c93e4485021376d6fa",
-      "git_blob": "2dd3216c2884aa80b4441ae49dd536fdb8c8dd58",
+      "file_sha256": "52df8b122a32b49dabdf074a04b0671428aa141b87455307dec101754c537b20",
+      "git_blob": "c17d217b096215898c44db3480625ce3a9104cde",
       "mode": "100644",
       "path": "docs/PE7_EXPECTED_AVAILABILITY_IMPLEMENTATION.md",
-      "sha256": "be021d759f40d915db6aad2b1adbe1223a22f563d14e86c93e4485021376d6fa"
+      "sha256": "52df8b122a32b49dabdf074a04b0671428aa141b87455307dec101754c537b20"
     },
     {
       "file_sha256": "db8e25ba10e7038ee56a66aa12481d11c18b731a22ee4dfdc4de761031a9e14d",

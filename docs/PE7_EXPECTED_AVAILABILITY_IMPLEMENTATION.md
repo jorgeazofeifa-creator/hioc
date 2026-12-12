@@ -1,5 +1,29 @@
 # PE-7.1 Expected Availability repository implementation
 
+## CURRENT roadmap successor — PE-7 remains in progress
+
+The owner approved the [targeted-observation/roadmap successor amendment](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md)
+and both retention/validation decisions. PE-7.0..3 and original implementation/
+production evidence below remain accepted and unchanged. Phase7A is formally closed
+as the accepted passive foundation with explicit mandatory transfers through verified
+governance publication. Phase7B.1 is next development and NOT_STARTED, with finite
+source-authority go/no-go before implementation. The current ledger independently
+retains every C01-C24 and T01-T14 and all P/A/final gates; PE-7.4/5/6 remain separate
+inside Phase7B.2 then PE-8/9/10, with existing retention policy design/approval
+after PE-7.6 before PE-8. No criterion is waived by transfer. Prospective C20
+validation follows approved affected-scope/risk policy while original R evidence
+and original contract bytes stay intact. Original historical next-PE-7.4 wording
+below is superseded only in sequencing by this explicit successor.
+The selected cohort/source/session summary, direct Wi-Fi/Pi-hole DHCP evidence,
+strong Wyze identity, resolved backing switch, powered/logically-OFF Tuya bulb,
+unresolved Office MAC and no approved negative source/profile are retained in
+the successor record. No diagnostics or observation session is repeated.
+PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS;
+PHASE7B1_STATUS=NEXT_DEVELOPMENT_CHECKPOINT_NOT_STARTED;
+PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
+PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED; AUTOMATIC_RETRY=DISABLED;
+CODEX_PRODUCTION_ACCESS=FALSE; STOP_REQUIRED=TRUE. Governance publication only; no implementation.
+
 ## PE-7.3 final production evidence acceptance and governance closure
 
 CURRENT: PE73_STATUS=COMPLETE/PASS; PE73_INDEPENDENT_EVIDENCE_ACCEPTANCE=ACCEPT;

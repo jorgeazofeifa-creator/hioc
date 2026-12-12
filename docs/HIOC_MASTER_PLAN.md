@@ -2087,6 +2087,50 @@ Inventory information should become richer over time while remaining trustworthy
 
 # Development Roadmap
 
+## Approved roadmap realignment — formal Phase 7A closure
+
+The owner approved the successor sequence and both retention/validation decisions:
+"perfect, i agree". [Coordinated successor amendment](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md)
+preserves the continuing direction verbatim and the complete individually traceable
+[carry-forward ledger](../governance/pe7/pe7-targeted-observation-roadmap-amendment.json).
+The Master Plan remains the authoritative guide. Original requirements and accepted
+historical evidence are retained; this does not reopen completed checkpoints.
+
+Successful authorized publication/independent remote/clean verification formally
+closes Phase7A only as the accepted passive foundation with explicit mandatory
+transfers; PE-7 remains IN_PROGRESS. Phase7B.1 has not started.
+The authoritative next development checkpoint is Phase7B.1 Targeted Known-Asset
+Observation: finite source-authority go/no-go before supported implementation,
+identity-bound vendor-independent evidence, existing observation/evaluator interfaces,
+bounded traffic and evidence-supported profiles. Prioritize existing PI3 network
+infrastructure; neither mechanism nor numerical profile is selected here.
+
+Phase7B.2 preserves PE-7.4 -> PE-7.5 -> PE-7.6 -> PE-8 -> PE-9 -> PE-10 as separate
+checkpoints. Insert the existing Asset Evolution/Retention policy-design/approval
+checkpoint immediately after PE-7.6 and before PE-8, under the explicit retention
+transfer. Applicable decisions precede broader discovery at scale; approved policy
+precedes destructive archival. Phase7B.3 retains original manual/low-frequency safe
+discovery, identity/ingestion safeguards, no aggressive/continuous scanning and its
+separate authorization. Targeted observation does not replace broader discovery.
+
+Affected-scope risk-based validation is the explicitly approved prospective successor
+to C20/any conflicting current blanket rerun language. Reuse accepted evidence for
+unchanged bytes; completely validate new/changed functionality, affected dependencies,
+integration/security/privacy/authorization; execute broader regression when justified.
+All mandatory P/A, T01-T14 and independent acceptance obligations remain; no weakened
+validator, hidden failure or manufactured acceptance. Original contract/R records
+remain immutable. Documentation preparation requires no application test suite.
+
+All future/deferred obligations, seven immutable handoff files, six manifest hashes,
+24 groups,62 original scenarios,15 HA-ACCESS and17 INFRA-POWER scenarios remain.
+Original phase/next-task labels elsewhere remain historical where superseded by
+this current successor; their accepted facts/limitations are not rewritten.
+PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS; PHASE7B1_STATUS=NEXT_DEVELOPMENT_CHECKPOINT_NOT_STARTED;
+PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
+PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED; AUTOMATIC_RETRY=DISABLED;
+CODEX_PRODUCTION_ACCESS=FALSE; STOP_REQUIRED=TRUE. This publication authorizes no
+implementation, production, migration, activation or automatic follow-on.
+
 ## Completed
 
 - Platform Foundation
@@ -2445,6 +2489,16 @@ Monitoring remain separate future work.
 
 The production address-allocation failure was caused by exhaustion of the former `192.168.100.50 - 192.168.100.150` dynamic pool. The operator expanded it to `192.168.100.50 - 192.168.100.250`; a previously failing client immediately obtained a lease; critical static networking and infrastructure services were validated; and HIOC deployment validation passed. The permanent evidence report is [INCIDENT_2026-07-29_DHCP_POOL_EXHAUSTION.md](INCIDENT_2026-07-29_DHCP_POOL_EXHAUSTION.md). This resolved incident motivates a future DHCP capacity-monitoring phase but does not alter the current Phase 7A corrective sequence.
 
+#### Current disposition of the original Phase 7A corrective sequence
+
+The following original sequence remains historical/normative evidence of the old
+closure boundary. The owner expressly transferred its retention-policy design/
+approval step to existing Asset Evolution/Retention after PE-7.6 and before PE-8.
+Other unfinished enrichment/identity/R5/DHCP/future obligations are individually
+assigned in the [approved successor ledger](../governance/pe7/pe7-targeted-observation-roadmap-amendment.json).
+They remain mandatory, not completed/waived. Formal Phase7A closure through this
+authorized governance publication completes only the accepted passive foundation.
+
 #### Remaining Phase 7A Corrective Sequence
 
 1. Repository and Deployment Hygiene - **COMPLETE**.
@@ -2520,6 +2574,15 @@ deployed. Local transformation is approved; commit and redistribution remain pro
 ---
 
 ## Planned Phase
+
+### Approved successor subdivisions — not started
+
+Following published formal Phase7A closeout: Phase7B.1 Targeted Known-Asset Observation;
+Phase7B.2 Availability and Intelligence retaining separate PE-7.4/5/6 -> PE-8/9/10
+and the explicit post-PE-7.6 retention-policy insertion; Phase7B.3 Broader Safe Active
+Discovery. [Entry/exit and preserved scope](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md#approved-structure-and-publication-gate).
+The original broader-discovery text below is preserved under Phase7B.3, not replaced
+by targeted monitoring. None of these subdivisions is started or operationally authorized.
 
 ### Phase 7B - Safe Active Discovery
 
@@ -6198,6 +6261,18 @@ outside ADR-0014 and are not marked complete.
 
 ---
 
+## Approved prospective validation successor
+
+[The owner-approved validation amendment](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md#prospective-validation-successor--c20-reconciliation)
+governs future development: accepted evidence is reused for unchanged bytes, all
+new/modified functionality and affected dependencies/integration/security/privacy/
+authorization receive complete validation, and broader regression runs when actual
+risk/impact warrants it. Do not routinely rerun thousands of unrelated tests for
+checkpoint advancement. Mandatory tests, production criteria, independent acceptance,
+immutable historical validators and failure reporting remain. The original rules
+below stay preserved; changed executable/YAML scope receives applicable compilation,
+unit/YAML/backward-compatibility checks, not meaningless application runs for docs.
+
 # Repository Rules
 
 Every completed phase must:
@@ -6325,6 +6400,28 @@ Detailed answers may live in the registry/focused documentation, but this review
 is a permanent Working Agreement completion requirement.
 
 # Implementation Status
+
+### CURRENT published realignment and formal Phase 7A closure
+
+Owner decisions and coordinated publication are approved. Successful publication
+and independent remote/clean verification formally close the accepted passive
+foundation with explicit transfers. The [successor amendment](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md)
+and [complete carry-forward ledger](../governance/pe7/pe7-targeted-observation-roadmap-amendment.json)
+preserve PE-0..6, PE-7.0..3, original C01-C24/T01-T14/P/A gates, future roadmap,
+retention transfer and risk-based validation decision. PE-7 remains IN_PROGRESS.
+Phase7B.1 is the next development checkpoint, not started; mechanism/profiles remain
+unselected, source-authority go/no-go precedes implementation and Office physical
+MAC remains unresolved. Both selected devices are OPERATOR_SUPPLIED direct local
+Wi-Fi/PI3 Pi-hole DHCP clients. Reuse completed source and65-minute observations;
+zero advancing HA timestamps/775 repeated reads per entity and three inventory
+generations with two1800-second intervals do not confer heartbeat/DEVICE-negative
+authority; no profile
+is approved. Earlier power disconnection of the powered/logically-OFF bulb is
+historical. [Evidence limitations](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md#phase-7b1-development-readiness-and-finite-source-gate).
+PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS; PHASE7B1_STATUS=NEXT_DEVELOPMENT_CHECKPOINT_NOT_STARTED;
+PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
+PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED; AUTOMATIC_RETRY=DISABLED;
+CODEX_PRODUCTION_ACCESS=FALSE; STOP_REQUIRED=TRUE. No engineering or runtime action.
 
 ### Mandatory infrastructure assurance — documentation preparation
 
@@ -8846,7 +8943,12 @@ Tracked by Git history. Do not update this document solely to record documentati
 
 ## Current Phase
 
-Phase 7A - Passive Living Inventory
+Phase 7A - Passive Living Inventory: COMPLETE — accepted passive foundation with
+explicit mandatory transfers, formally closed through verified governance publication.
+PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS.
+Phase7B.1 Targeted Known-Asset Observation is the next development checkpoint;
+PHASE7B1_STATUS=NEXT_DEVELOPMENT_CHECKPOINT_NOT_STARTED.
+PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No engineering is started here.
 
 ## Phase Progress
 
@@ -8861,11 +8963,26 @@ Phase 7A - Passive Living Inventory
 | Incident Review | ✅ Complete |
 | Dashboard Usability Improvements | ✅ Complete |
 | Initial Living Inventory | ✅ Complete |
-| Phase 7A - Passive Living Inventory | 🚧 In Progress |
-| Phase 7B - Safe Active Discovery | ⏳ Planned |
+| Phase 7A - Passive Living Inventory | COMPLETE — passive foundation with explicit mandatory transfers; verified formal publication closure |
+| Phase 7B.1 - Targeted Known-Asset Observation | NEXT DEVELOPMENT CHECKPOINT / NOT_STARTED; first objective finite source-authority go/no-go |
+| Phase 7B.2 - Availability and Intelligence | PLANNED; PE-7.4/5/6 then PE-8/9/10 with approved retention placement |
+| Phase 7B.3 - Broader Safe Active Discovery | PLANNED; original broad scope and safeguards preserved |
 | DHCP Service Health & Capacity Monitoring | ⏳ Planned |
 
 ## Current Objective
+
+### CURRENT — formal Phase 7A closure and Phase 7B.1 handoff
+
+Phase7A is formally closed through the authorized publication/independent remote/
+clean-tree gate, as the accepted passive foundation with explicit mandatory
+transfers. All188 ledger entries and original PE-7 P/A/future criteria remain.
+The next engineering objective is Phase7B.1's finite source-authority go/no-go,
+prioritizing existing PI3 network infrastructure and vendor-independent identity-
+bound network availability evidence. Phase7B.1 has not started and its implementation
+or production qualification is not authorized by this Git publication.
+[Authoritative successor](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md).
+
+### Historical objectives before the approved realignment (preserved)
 
 ### CURRENT PE-7.3 frontend compatibility and pending-process disposition
 
@@ -10300,6 +10417,29 @@ Durable Post-Run Reconciliation is PASS/CLOSED with explicit UNAVAILABLE origina
 revalidation and RECORDED evidence limitation. See [durable reconciliation closure](PE4_HOME_ASSISTANT_ASSOCIATION_DURABLE_POST_RUN_RECONCILIATION_CLOSURE.md).
 
 ## Next Planned Task
+
+### CURRENT — Phase 7B.1 Targeted Known-Asset Observation
+
+The authoritative next development checkpoint is Phase7B.1, NOT_STARTED. Its first
+engineering objective is the finite source-authority go/no-go decision, prioritizing
+existing PI3 network infrastructure and vendor-independent, identity-bound network
+availability evidence. Reuse completed source/compatibility/installation and natural
+observation evidence; preserve the selected cohort and unresolved Office physical
+MAC. No further holistic roadmap assessment is required. Source authority precedes
+implementation; no mechanism or numeric profile is selected by this publication.
+After separate implementation authority, continue the same checkpoint through
+supported existing-pipeline implementation and bounded qualification. Actual
+production actions remain operator-only with their required scope/authorization.
+Do not start PE-7.4/5/6, recurring monitoring or broader discovery here. The
+approved retention policy checkpoint remains immediately after PE-7.6 before PE-8;
+applicable decisions precede Phase7B.3 at scale and destructive archival.
+[Complete ledger and entry/exit criteria](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md).
+PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS;
+PHASE7B1_STATUS=NEXT_DEVELOPMENT_CHECKPOINT_NOT_STARTED;
+PE74_STATUS=NOT_AUTHORIZED; PE74_STARTED=FALSE; AUTOMATIC_RETRY=DISABLED;
+CODEX_PRODUCTION_ACCESS=FALSE; STOP_REQUIRED=TRUE.
+
+### Historical next-task snapshots before the approved realignment (preserved)
 
 The mandatory [HA accessibility/security assurance supplement](HA_REMOTE_ACCESS_SECURITY_ASSURANCE.md)
 is future PE-10 scope only. It does not promote PE-10 or resume PE-7.4 execution:
