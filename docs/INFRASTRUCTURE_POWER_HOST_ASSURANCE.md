@@ -304,3 +304,8 @@ PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED; AUTOMATIC_RETRY=DISABLED;
 CODEX_PRODUCTION_ACCESS=FALSE; STOP_REQUIRED=TRUE. Documentation/governance only;
 no application tests, production access, implementation, staging, commit or push.
 STOP for review; publication requires separate authorization.
+
+## December 17 incident-derived mandatory assurance additions
+
+See [December 17 recovery evidence](PI3_INFRASTRUCTURE_RECOVERY_2026-12-17.md). Preserve all earlier requirements and scenarios. Within existing ownership, require independent PI3/PI5 filesystem capacity, growth trends, exhaustion forecasting, storage integrity and actual memory/swap pressure; functional DNS resolution across resolver dependencies; DHCP transaction success, pool capacity, lease/configuration persistence and storage dependency; coordinated recovery ownership, bounded attempts, cooldown and maintenance inhibition; independent actionable notification and delivery evidence; backup freshness, integrity, off-device isolation, scheduler failure visibility and tested restoration/hardware migration. PE-8 owns impact, PE-9 dependency propagation, PE-10 service assurance; existing backup/DR, notification and operational-hardening checkpoints retain ownership. Include corresponding dashboard scenarios and functional acceptance in existing design governance. No new phase, threshold contract, runtime implementation or authorization is introduced.
+

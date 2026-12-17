@@ -1,3 +1,7 @@
+## December 17 infrastructure recovery operational successor
+
+[December 17 recovery evidence](PI3_INFRASTRUCTURE_RECOVERY_2026-12-17.md) records the current bounded remediation, essential backup policy, independent recovery storage and pending scheduled acceptance. Earlier checkpoint notices remain historical; Master Plan governs sequencing. External toolkit operations are not HIOC runtime implementation.
+
 ## Deployment Execution governance closure — 2026-10-06
 
 PE-4 PASS/CLOSED; Public Projection PASS/CLOSED; Phase 7A ACTIVE; PE-5 COMPLETE; PE-6 contract design COMPLETE; runtime NOT_IMPLEMENTED.

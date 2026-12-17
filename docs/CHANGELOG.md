@@ -1,3 +1,7 @@
+## 2026-12-17 infrastructure remediation documentation
+
+[December 17 recovery evidence](PI3_INFRASTRUCTURE_RECOVERY_2026-12-17.md): DNS/DHCP recovery, coordinated watchdog, Pi-hole upgrade, essential backup rotation and independent PI5 retrieval. Manual acceptance PASS; scheduled acceptance pending. Documentation only; no HIOC runtime change or roadmap reordering.
+
 ## PE-6.1 private classification repository implementation
 
 Classification: CURRENT. Phase 7A ACTIVE; PE-4 PASS/CLOSED; Public Projection PASS/CLOSED.

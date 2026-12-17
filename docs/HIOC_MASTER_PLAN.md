@@ -6401,6 +6401,16 @@ is a permanent Working Agreement completion requirement.
 
 # Implementation Status
 
+### CURRENT December 17 infrastructure remediation and acceptance boundary
+
+OPERATOR_SUPPLIED production evidence establishes bounded manual recovery and maintenance PASS; scheduled operational acceptance remains PENDING. See [December 17 recovery evidence](PI3_INFRASTRUCTURE_RECOVERY_2026-12-17.md). PI-hole retention is 15 days query history, 91 days network history and 24 hours DHCP lease duration. Essential configuration backups replace daily full historical database snapshots; two verified local recovery points and two independent PI5 copies are established. No full restore or restart-persistence acceptance is claimed. Preserve legacy archives pending explicit disposition. The infrastructure assurance supplement now includes the incident-derived mandatory future requirements without adding a phase.
+
+PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS;
+PHASE7B1_STATUS=NEXT_DEVELOPMENT_CHECKPOINT_NOT_STARTED;
+PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
+PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED; AUTOMATIC_RETRY=DISABLED.
+Resume Phase 7B.1 after remediation acceptance under its existing authorization and finite source-authority gate. No runtime changes or production access through GitHub.
+
 ### CURRENT published realignment and formal Phase 7A closure
 
 Owner decisions and coordinated publication are approved. Successful publication
