@@ -6409,7 +6409,7 @@ PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS;
 PHASE7B1_STATUS=NEXT_DEVELOPMENT_CHECKPOINT_NOT_STARTED;
 PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
 PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED; AUTOMATIC_RETRY=DISABLED.
-Resume Phase 7B.1 after remediation acceptance under its existing authorization and finite source-authority gate. No runtime changes or production access through GitHub.
+December 17 subsequent operator evidence confirms an unexpected PI3 reboot, with an FTL restart request as the last recorded prior-boot event; causality unresolved. Automatic DNS restart execution removed; syntax and existing self-tests passed, DNS services active and monitoring schedule retained. Scheduled runtime acceptance pending. Owner directs minimal defect remediation, preservation of working infrastructure and deferral of unrelated architectural changes to existing roadmap phases. Phase 7B.1 repository-level source-authority work may proceed independently; production qualification remains suspended pending infrastructure acceptance. Existing finite source-authority and authorization gates remain unchanged. No runtime changes or production access through GitHub.
 
 ### CURRENT published realignment and formal Phase 7A closure
 
