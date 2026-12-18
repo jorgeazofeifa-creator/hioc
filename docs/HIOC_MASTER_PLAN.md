@@ -6401,6 +6401,11 @@ is a permanent Working Agreement completion requirement.
 
 # Implementation Status
 
+### 2026-12-18: Phase 7B.1 finite source-gate evidence
+
+Operator-supplied bounded qualification establishes positive identity-bound ARP network presence for the selected Wyze and Tuya assets, with both canonical inventory bindings confirmed. Negative DEVICE authority, shared Wi-Fi failure discrimination and evidence-supported cadence/freshness profiles remain unqualified. Partial GO for positive evidence only; NO-GO for authoritative offline detection and implementation requiring the unresolved authority. Phase 7B.1 and PE-7 remain open; no recurring activation or successor gate authorized. See [source-gate evidence](PE7_PHASE7B1_SOURCE_GATE_EVIDENCE.md). Overnight infrastructure acceptance passed for continuity and scheduled local/off-host backup integrity and rotation; actual query purge and restore remain unverified. No new phase or roadmap expansion.
+
+
 ### CURRENT December 17 infrastructure remediation and acceptance boundary
 
 OPERATOR_SUPPLIED production evidence establishes bounded manual recovery and maintenance PASS; scheduled operational acceptance remains PENDING. See [December 17 recovery evidence](PI3_INFRASTRUCTURE_RECOVERY_2026-12-17.md). PI-hole retention is 15 days query history, 91 days network history and 24 hours DHCP lease duration. Essential configuration backups replace daily full historical database snapshots; two verified local recovery points and two independent PI5 copies are established. No full restore or restart-persistence acceptance is claimed. Preserve legacy archives pending explicit disposition. The infrastructure assurance supplement now includes the incident-derived mandatory future requirements without adding a phase.
