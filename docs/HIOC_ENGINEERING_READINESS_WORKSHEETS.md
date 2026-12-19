@@ -230,6 +230,60 @@ inferred from historical receipts. Then prepare the exact guarded delivery and
 one bounded production authorization scope using the existing worksheet and
 contract, not an additional checkpoint. No recurring schedule (PE-7.5).
 
+### Disabled runtime delta delivery preparation — 2026-12-18
+
+The operator-supplied read-only PI3 assessment at source main
+`eb53456f0a2b7f57436e9f820d04b767cffda032` reported all 13 installed PE-7.3
+payload hashes MATCH and expected 1000:1000 ownership/modes; all three proposed
+new paths ABSENT; Asset schema 1.0, zero records, no store revision; availability
+configuration ABSENT_OR_UNSAFE (not proof of safe absence); zero references in
+user scheduler and observed process arguments; backend port 18443 NOT LISTENING.
+No native credential inspection or installation and no recurring activation.
+These observations do not establish exhaustive exclusion of other launchers.
+
+Candidate `57b4819c0982f3e7508e0f48cc94e584120d73f5` pins precisely four
+replacements and three new files from the previous subsection. The existing
+PE-7.3 filesystem code at Git object identity
+`2e485c1cb1f40735a3645f84b45b272b683a97b2` is imported from the immutable
+base after SHA-256 verification, not rewritten. The new finite delivery entry
+`tools/pe74_source_delivery.py` checks exact current source root/main/origin,
+immutable payload hashes/blobs, 13 old file identities, absent new paths and
+staging names, exact required inventory/association module bytes, safe empty
+schema-1.0 Asset store, absent PE-7 engine/config, unchanged protected file
+identities, current user schedule/no PE-7 process/port, and existing common
+delivery mutex. It preserves other payloads, source dependency files, Asset
+store/status/transaction marker, disabled engine/config and scheduler. It does
+not stop legacy tasks, modify schedules or claim protection of all concurrent
+legacy producers. Operator must exclude concurrent manual PE-7 launches and
+other deliveries during the short bounded operation; no additional privileged
+access, new listener, credential generation or source collection is needed.
+
+Exact permitted writes, subject to separate explicit operator approval:
+`backups/pe74-source-delivery-v1` (private journal, four original backups,
+seven staged objects), seven specified runtime paths in prior subsection through
+the accepted atomic staging primitive (temporary names `.pe73-delivery-<basename>`
+in their existing parent directories, refused if already present). Reuse
+existing mutex only. Existing nine runtime payloads unchanged. No migration,
+profile/config creation, certificate issuance, HA writes, evaluation, notification
+or schedule activation. No automatic retries; a pending journal retains
+uncertainty and requires separate review. Read-only verify repeats exact checks;
+explicit rollback under separate authority only from a known published prefix
+with no pending write and unchanged protected identities, never after migration.
+This is a disabled artifact delivery inside PE-7.4, not re-opening PE-7.3 or
+replacing original P-matrix or production authorization requirements.
+
+Affected-scope test result: 66/66 PASS (prior 60 + six delivery fixtures covering
+authorization, baseline/dependency/collision refusal, backups and exact
+rollback, shared mutex, protected drift, interrupted publication, unsupported ACL
+refusal). Real temporary-file transaction primitives on the engineering host
+with absent ACL response simulated where host filesystem reports EOPNOTSUPP;
+the production primitive is unchanged and fails closed on EOPNOTSUPP. No native
+PI3 test or independent production acceptance claimed. The precise next operator
+action is the separately authorized disabled runtime delivery and independent
+read-only verification, with exact pinned source candidate and entrypoint.
+Existing C01-C24/T01-T14 obligations and separately bounded native execution
+remain unchanged; current engineering preparation is not P completion.
+
 ## 3. PE-8 functional-impact interface proposal
 
 PROPOSED ONLY; no runtime schema, source permission, relationship type, endpoint,
