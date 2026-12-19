@@ -46,7 +46,7 @@ unexpected recovery, new scope, automatic retry or automatic rollback/release.
 | Phase 7B.2 — Availability and Intelligence | Sequencing umbrella for PE-7.4 -> PE-7.5 -> PE-7.6 -> PE-8 -> PE-9 -> PE-10. | Each original predecessor and checkpoint's separate authorization. | Each separate checkpoint's original P/A/functional/security/UI/independent acceptance and publication gates. Not one implementation package. |
 | Phase 7B.3 — Broader Safe Active Discovery | Original manual and scheduled low-frequency discovery and safe probing; no aggressive/continuous scanning or implicit Asset creation. | Accepted preceding sequence, qualified identity/ingestion safeguards and applicable retention/archival/capacity decisions. | Complete original discovery requirements, bounded load/traffic/failure/security/privacy and production/independent acceptance under separate authority. Targeted monitoring cannot substitute. |
 
-Authoritative lifecycle following successful publication:
+Historical lifecycle at the Phase 7A closure publication (superseded for current Phase 7B.1 status by the closure below):
 
 ```ini
 PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS
@@ -140,7 +140,7 @@ runs no application tests. No production acceptance coverage is reduced.
 
 ## Phase 7B.1 development readiness and finite source gate
 
-Historical readiness snapshot at successor publication. Subsequent confirmed identities, owner-approved source-specific OFFLINE semantics, bounded implementation and successful native qualification (profile/mapping acceptance pending) are governed by [the current Phase 7B.1 source decision](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md); no transfer or production gate is waived.
+Historical readiness snapshot at successor publication. Subsequent confirmed identities, owner-approved source-specific OFFLINE semantics, bounded implementation, successful native qualification and explicitly accepted profile/mapping (Phase 7B.1 COMPLETE/PASS) are governed by [the current Phase 7B.1 source decision](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md); no transfer or production gate is waived.
 
 The accepted targeted source receipt and 65-minute session are OPERATOR_SUPPLIED.
 Selected Wyze hardware has its previously confirmed strong MAC/HIOC/IP identity
@@ -416,7 +416,7 @@ The [HA assurance](HA_REMOTE_ACCESS_SECURITY_ASSURANCE.md) and
 [infrastructure assurance](INFRASTRUCTURE_POWER_HOST_ASSURANCE.md) incident evidence
 and limitations remain unchanged; only current owning-phase sequencing is clarified.
 
-## Publication integrity, formal closure and next single development task
+## Historical Phase 7A publication integrity, formal closure and next-task handoff
 
 The preparation and focused publication checks cover exact baseline/main/upstream,
 eight-path scope, unchanged accepted source, contracts/amendments, immutable records
@@ -440,3 +440,8 @@ The first engineering objective is the finite source-authority go/no-go decision
 prioritizing existing PI3 infrastructure and vendor-independent, identity-bound
 network availability evidence. Do not start implementation or production qualification
 under this publication authorization. STOP for executive review.
+
+
+## Current Phase 7B.1 closure — 2026-12-18 (Costa Rica)
+
+Phase 7B.1 is COMPLETE/PASS upon verified closure publication, within the targeted known-Asset source qualification scope. The owner-approved source-specific semantics, bounded PI3 implementation, 54 passing affected-scope tests, operator-supplied six-round/36-request native PASS and explicitly approved exact tested numeric profile/mapping are documented in [the Phase 7B.1 closure](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md#formal-phase-7b1-closure-and-downstream-handoff). The original ledger's 188 rows, historical publication snapshots and all original C/P/A/T criteria remain unmodified. No recurring activation, production policy installation, broad discovery or PE-7.4 execution is authorized. The next single checkpoint is Phase 7B.2 / PE-7.4 bounded functional acceptance, separately authorized under the original contract.

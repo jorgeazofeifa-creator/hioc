@@ -6,20 +6,21 @@ The owner approved the [targeted-observation/roadmap successor amendment](PE7_TA
 and both retention/validation decisions. PE-7.0..3 and original implementation/
 production evidence below remain accepted and unchanged. Phase7A is formally closed
 as the accepted passive foundation with explicit mandatory transfers through verified
-governance publication. Phase7B.1 is next development and NOT_STARTED, with finite
-source-authority go/no-go before implementation. The current ledger independently
+governance publication. Phase7B.1 is COMPLETE/PASS on verified closure publication,
+with accepted finite source-authority, implemented producer, 54 passing tests, native
+qualification PASS and owner-approved numeric profile/exact mapping. The original ledger
 retains every C01-C24 and T01-T14 and all P/A/final gates; PE-7.4/5/6 remain separate
 inside Phase7B.2 then PE-8/9/10, with existing retention policy design/approval
 after PE-7.6 before PE-8. No criterion is waived by transfer. Prospective C20
 validation follows approved affected-scope/risk policy while original R evidence
 and original contract bytes stay intact. Original historical next-PE-7.4 wording
 below is superseded only in sequencing by this explicit successor.
-The selected cohort/source/session summary, direct Wi-Fi/Pi-hole DHCP evidence,
-strong Wyze identity, resolved backing switch, powered/logically-OFF Tuya bulb,
-unresolved Office MAC and no approved negative source/profile are retained in
-the successor record. No diagnostics or observation session is repeated.
+The historical cohort/session evidence remains preserved, including the earlier unresolved
+Office MAC. Subsequent identity confirmation, bounded source-specific negative authority,
+native PASS and owner-approved exact profile/mapping are documented in [Phase 7B.1 closure](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md).
+No diagnostics or observation session is repeated. Phase7B.2 / PE-7.4 is next but separately authorized.
 PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS;
-PHASE7B1_STATUS=NEXT_DEVELOPMENT_CHECKPOINT_NOT_STARTED;
+PHASE7B1_STATUS=COMPLETE/PASS;
 PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
 PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED; AUTOMATIC_RETRY=DISABLED;
 CODEX_PRODUCTION_ACCESS=FALSE; STOP_REQUIRED=TRUE. Governance publication only; no implementation.
