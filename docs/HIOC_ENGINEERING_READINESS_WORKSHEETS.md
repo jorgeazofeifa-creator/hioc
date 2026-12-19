@@ -166,6 +166,70 @@ change protected state; there is no automatic producer exemption or scheduler st
 
 No production case/authorization/profile/Asset selection is prefilled here.
 
+### Phase 7B.2 / PE-7.4 source integration candidate — 2026-12-18
+
+Repository engineering preparation under the approved roadmap, NOT authorization
+for installation, trust provisioning, migration, UI writes, evaluation, or any
+recurring activation. Based on `eb53456f0a2b7f57436e9f820d04b767cffda032`.
+PE-7.3 PI3 runtime package binding is `0de881438007b39660fd3e730c0aa66961e1aae7`;
+PI5 accepted package binding is `904de6b99c6ba03fc4e2a9fd3666cd927dcafb3d`.
+Source checkout synchronization is not runtime installation. GitHub comparison
+shows the qualified source/normalizer, protocol and snapshot changes following the
+accepted delivery; no subsequent HA application payload change is required by
+this candidate. Reuse the PE-7.3 delivery and its accepted trust artifacts.
+
+- Use the existing PI3 private adapter port 18443, existing CA/server identity and
+  existing signed observation envelope and atomic store. Local PI3 source route
+  is explicit opt-in, same exact bind address, observation-only. The PI5 operator
+  route stays unchanged; no extra listener/port, no operator/HA observation
+  credential reuse, no application or remote shell endpoint. A dedicated local
+  source identity requires separately authorized private client key/certificate
+  and 32-byte assertion key; no CA regeneration. Verify separation also on remote
+  trust resolution. Exact approved opaque mapping and two source references,
+  original numeric profile, exact coherent two-row batch; negative authority for
+  the tested Regleta only, with positive peer control. Any peer-negative batch
+  is denied (not converted to false absence). No extension to other Assets.
+- Source CLI is disabled by default. One explicitly requested assessment/submission
+  at a time, maximum six per process/36 requests, at least 60 seconds apart, one
+  process epoch, no automatic retry, no scheduler/evaluation/policy writes. Separate
+  25-second assessment and 15-second submission limits. Manual pauses are not
+  evidence of recurring cadence. TLS CA, hostname and server SPKI checks precede
+  signed submission. Uncertain ACK halts; reconcile observation snapshot rather
+  than retrying. Native controlled operations require scoped authorization and
+  restore the selected test device at stop.
+- Proposed runtime file delta (against PE-7.3 accepted manifest): replace
+  `pi4/bin/hioc-availability-adapter.py`, `pi4/lib/hioc/availability_server.py`,
+  `pi4/lib/hioc/availability_protocol.py`, `pi4/lib/hioc/availability_observation.py`;
+  add `pi4/lib/hioc/availability_network.py`, `pi4/lib/hioc/availability_local_source.py`,
+  `pi4/bin/hioc-submit-targeted-network.py`. Confirm actual runtime baseline,
+  ownership/modes, package identities and absence of proposed new paths before
+  constructing guarded delivery/rollback scope. No generic install overwrite,
+  no replacement of accepted HA files, no changes to scheduler. Delivery and
+  actual runtime execution are separately authorized. Controller/profile
+  configuration, source key/cert copies at their distinct owners, exact approved
+  migration backup and policy revisions, observation state, engine state, actual
+  UI/HA context and bounded evaluation/notification effects still need exact
+  scope and native evidence. Existing C15 HA mapping/observation evidence must
+  be addressed within the P matrix; this local network source is not its substitute.
+- Affected-scope isolated tests: `PYTHONPATH=pi4/lib:tests python -B -m unittest
+  test_pe74_local_source test_pe7_network test_pe7_evaluation test_pe7_security
+  test_pe7_ha -q`: 60 PASS (54 preserved affected tests plus six targeted tests,
+  including real loopback mTLS route separation, signed actual temporary snapshot,
+  key/grant/profile denial, peer control, client pin/ack failure with no retry).
+  Disabled defaults of both executables checked under system Python isolated mode;
+  exact unchanged dependency/test blobs compared to the base commit. This is
+  engineering evidence only; no native packet or production validation, nor
+  independent P acceptance, is claimed.
+
+Next concrete admission evidence: one read-only PI3 runtime delta observation,
+using the already synchronized source and existing successor manifest for the
+13 payload identities; inspect the actual Asset store schema/count/revision,
+disabled engine configuration and PE-7 port/scheduler/process status without
+publishing private credentials or device IDs. Current runtime state is not
+inferred from historical receipts. Then prepare the exact guarded delivery and
+one bounded production authorization scope using the existing worksheet and
+contract, not an additional checkpoint. No recurring schedule (PE-7.5).
+
 ## 3. PE-8 functional-impact interface proposal
 
 PROPOSED ONLY; no runtime schema, source permission, relationship type, endpoint,

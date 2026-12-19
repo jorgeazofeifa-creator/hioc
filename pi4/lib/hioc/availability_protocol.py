@@ -211,9 +211,10 @@ class ObservationTrust:
 
 class ObservationProtocol:
     """Separate service role; no actor impersonation or AssetService reference."""
-    def __init__(self, sink, trust_lookup, profiles, attachment, clock=lambda: datetime.now(timezone.utc)):
+    def __init__(self, sink, trust_lookup, profiles, attachment, clock=lambda: datetime.now(timezone.utc), *, batch_validator=None):
         self.sink, self.trust_lookup, self.profiles, self.attachment, self.clock = sink, trust_lookup, profiles, attachment, clock
         self.nonces, self.lock, self.last_clock = {}, threading.Lock(), None
+        self.batch_validator = batch_validator
 
     def handle(self, path, raw, peer, *, method='POST', content_type='application/json', content_encoding=None, origin=None):
         from .availability import validate_observation, validate_profile
@@ -258,6 +259,8 @@ class ObservationProtocol:
                 from .availability_network import SOURCE, validate_ingress
                 if source == SOURCE:
                     validate_ingress(row, definition, now)
+            if self.batch_validator is not None:
+                self.batch_validator(payload['observations'])
             with self.lock:
                 require(self.last_clock is None or now >= self.last_clock, 'ASSERTION_EXPIRED')
                 self.last_clock = now

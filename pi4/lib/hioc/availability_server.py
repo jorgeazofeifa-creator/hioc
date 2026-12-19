@@ -36,7 +36,7 @@ def server_context(certificate, key, client_ca):
     return context
 
 
-def handler(protocol, observation_protocol=None):
+def handler(protocol, observation_protocol=None, *, local_address=None, local_observation_protocol=None):
     class PolicyHandler(BaseHTTPRequestHandler):
         protocol_version = 'HTTP/1.1'
         # No request URLs, user identifiers or exception text in the HTTP log.
@@ -61,7 +61,11 @@ def handler(protocol, observation_protocol=None):
                 require(not self.headers.get('Expect'))
                 raw = self.rfile.read(length)
                 require(len(raw) == length)
-                selected = observation_protocol if self.path == '/pe7/v1/observations' else protocol
+                if local_address is not None and self.client_address[0] == local_address:
+                    require(self.path == '/pe7/v1/observations', 'FORBIDDEN')
+                    selected = local_observation_protocol
+                else:
+                    selected = observation_protocol if self.path == '/pe7/v1/observations' else protocol
                 require(selected is not None, 'FORBIDDEN')
                 result = selected.handle(self.path, raw, peer_public_key_sha256(certificate),
                     content_type=self.headers.get('Content-Type'),
@@ -94,7 +98,8 @@ def handler(protocol, observation_protocol=None):
     return PolicyHandler
 
 
-def create_server(address, port, context, protocol, *, enabled=False, allowed_ha_address=None, observation_protocol=None):
+def create_server(address, port, context, protocol, *, enabled=False, allowed_ha_address=None, observation_protocol=None,
+                  local_observation_protocol=None):
     require(enabled is True, 'FORBIDDEN')
     parsed = ipaddress.ip_address(address)
     require(parsed.version == 4 and parsed.is_private and not parsed.is_unspecified and
@@ -104,10 +109,13 @@ def create_server(address, port, context, protocol, *, enabled=False, allowed_ha
     require(peer.version == 4 and peer.is_private and not peer.is_unspecified, 'TRUST_INVALID')
     require(context.verify_mode == ssl.CERT_REQUIRED and
             context.minimum_version >= ssl.TLSVersion.TLSv1_2, 'TRUST_INVALID')
+    local_address = str(parsed) if local_observation_protocol is not None else None
+    require(local_address is None or local_address != str(peer), 'TRUST_INVALID')
     class PrivateServer(HTTPServer):
         def verify_request(self, request, client_address):
-            return client_address[0] == str(peer)
-    server = PrivateServer((address, port), handler(protocol, observation_protocol), bind_and_activate=False)
+            return client_address[0] == str(peer) or (local_address is not None and client_address[0] == local_address)
+    server = PrivateServer((address, port), handler(protocol, observation_protocol,
+                        local_address=local_address, local_observation_protocol=local_observation_protocol), bind_and_activate=False)
     try:
         server.socket = context.wrap_socket(server.socket, server_side=True)
         server.server_bind()
