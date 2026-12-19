@@ -6429,11 +6429,12 @@ canonical identities and direct local Wi-Fi/PI3 Pi-hole DHCP bindings. The owner
 accepted source-specific OFFLINE semantics (qualified sustained network
 unavailability, not proof of electrical failure). The finite PI3 candidate
 producer, existing-pipeline guards and evaluator validation are implemented;
-54 focused repository tests passed after the corrected interface reader. Native qualification, exact numeric profile
-acceptance and independent closure remain pending. Earlier HA natural-session
+54 focused repository tests passed after the corrected interface reader. Native PI3
+qualification passed all six assessments and 36 requests with verified receipt digest;
+explicit numeric profile/mapping acceptance and closure remain pending. Earlier HA natural-session
 evidence remains historical and does not confer heartbeat authority.
 [Current source decision and implementation](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md).
-PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS; PHASE7B1_STATUS=IMPLEMENTED_REPOSITORY_VALIDATED_NATIVE_QUALIFICATION_PENDING;
+PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS; PHASE7B1_STATUS=NATIVE_PASS_PROFILE_MAPPING_ACCEPTANCE_PENDING;
 PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
 PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED; AUTOMATIC_RETRY=DISABLED;
 CODEX_PRODUCTION_ACCESS=FALSE; STOP_REQUIRED=TRUE. No engineering or runtime action.
@@ -8962,7 +8963,7 @@ Phase 7A - Passive Living Inventory: COMPLETE — accepted passive foundation wi
 explicit mandatory transfers, formally closed through verified governance publication.
 PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS.
 Phase7B.1 Targeted Known-Asset Observation is the active development checkpoint;
-PHASE7B1_STATUS=IMPLEMENTED_REPOSITORY_VALIDATED_NATIVE_QUALIFICATION_PENDING.
+PHASE7B1_STATUS=NATIVE_PASS_PROFILE_MAPPING_ACCEPTANCE_PENDING.
 PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authorized.
 
 ## Phase Progress
@@ -8979,7 +8980,7 @@ PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authoriz
 | Dashboard Usability Improvements | ✅ Complete |
 | Initial Living Inventory | ✅ Complete |
 | Phase 7A - Passive Living Inventory | COMPLETE — passive foundation with explicit mandatory transfers; verified formal publication closure |
-| Phase 7B.1 - Targeted Known-Asset Observation | IN_PROGRESS — candidate implemented and repository validated; finite native qualification and profile acceptance pending |
+| Phase 7B.1 - Targeted Known-Asset Observation | IN_PROGRESS — native qualification PASS; explicit profile/mapping acceptance and closure pending |
 | Phase 7B.2 - Availability and Intelligence | PLANNED; PE-7.4/5/6 then PE-8/9/10 with approved retention placement |
 | Phase 7B.3 - Broader Safe Active Discovery | PLANNED; original broad scope and safeguards preserved |
 | DHCP Service Health & Capacity Monitoring | ⏳ Planned |
@@ -8992,8 +8993,8 @@ Phase7A is formally closed through the authorized publication/independent remote
 clean-tree gate, as the accepted passive foundation with explicit mandatory
 transfers. All188 ledger entries and original PE-7 P/A/future criteria remain.
 Phase7B.1's source-specific semantic decision is owner-approved and bounded
-implementation is repository-validated. The remaining objective is finite native
-PI3 qualification and profile acceptance. No recurring activation or downstream
+implementation is repository-validated. Finite native PI3 qualification passed;
+the remaining objective is explicit numeric profile and mapping acceptance and closure. No recurring activation or downstream
 production qualification is authorized by source publication.
 [Authoritative successor](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md).
 
@@ -10441,8 +10442,9 @@ are recorded in [the source authority decision](PE7_PHASE7B1_SOURCE_AUTHORITY_DE
 The PI3 finite ARP/ICMP producer, normalization, existing signed ingestion and
 atomic snapshot ordering guards are implemented and 54 focused repository tests
 passed. The first native attempt stopped before baseline with a setup KeyError;
-the interface-reader compatibility correction is repository-validated. Proceed to the operator-only finite native acceptance, then explicit
-profile/mapping acceptance and independent closure. No Orbi login or broad
+the interface-reader compatibility correction is repository-validated. The subsequent
+operator-only native exercise passed six of six rounds with 36 requests and independently
+matched receipt digest; explicit profile/mapping acceptance and closure remain. No Orbi login or broad
 network discovery is required. Actual production actions remain operator-only
 with their required scope/authorization.
 Do not start PE-7.4/5/6, recurring monitoring or broader discovery here. The
@@ -10450,7 +10452,7 @@ approved retention policy checkpoint remains immediately after PE-7.6 before PE-
 applicable decisions precede Phase7B.3 at scale and destructive archival.
 [Complete ledger and entry/exit criteria](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md).
 PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS;
-PHASE7B1_STATUS=IMPLEMENTED_REPOSITORY_VALIDATED_NATIVE_QUALIFICATION_PENDING;
+PHASE7B1_STATUS=NATIVE_PASS_PROFILE_MAPPING_ACCEPTANCE_PENDING;
 PE74_STATUS=NOT_AUTHORIZED; PE74_STARTED=FALSE; AUTOMATIC_RETRY=DISABLED;
 CODEX_PRODUCTION_ACCESS=FALSE; STOP_REQUIRED=TRUE.
 

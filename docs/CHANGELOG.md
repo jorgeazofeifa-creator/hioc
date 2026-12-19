@@ -1,3 +1,7 @@
+## 2026-12-18 Phase 7B.1 native qualification PASS (Costa Rica)
+
+- Corrected PI3 source passed six bounded rounds and 36 application requests, with controlled OFFLINE/recovery, stable responsive gateway/peer, 12 distinct samples and exact independently recomputed receipt digest. No production mutation, recurring activation or policy installation; numeric profile/mapping acceptance and formal closure pending.
+
 ## 2026-12-18 Phase 7B.1 native preflight compatibility correction
 
 - PI3 candidate stopped before baseline with a KeyError and no production mutation. Corrected IPv4-filtered interface metadata handling with direct kernel MAC read, safe stage diagnostics and full controlled-runner regression. 54 focused tests PASS; native qualification remains pending.
