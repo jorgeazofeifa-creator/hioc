@@ -19,6 +19,35 @@ f=module('accepted_nativefs',ROOT/'tools/hioc-pe73-pi3-delivery.py')
 f.TX=m.TX
 
 
+def historical_inventory_bytes():
+    raw=(ROOT/'pi4/lib/hioc/inventory.py').read_bytes()
+    assert m.sha(raw)=='4dad543d46c62a3335776d239f983082574361979200379990cf6c2ddfa3fb7e'
+    lines=(b'from .core.compatibility import lease_observation\n',
+           b'        inventory["_compatibility"] = {"pihole_leases": lease_observation([source.status for source in dhcp_snapshot])}\n')
+    for line in lines:
+        assert raw.count(line)==1
+        raw=raw.replace(line,b'',1)
+    assert m.sha(raw)=='df1dc4e2de7d8d77b54acdcb3f340281ead6cc03d74a73ad59b2864b03564503'
+    return raw
+
+
+class HistoricalIdentityTests(unittest.TestCase):
+    def test_exact_documented_variant_and_owner_api(self):
+        import ast
+        current=ast.parse((ROOT/'pi4/lib/hioc/inventory.py').read_bytes())
+        historic=ast.parse(historical_inventory_bytes())
+        def definitions(tree):
+            wanted={'normalize_mac','stable_device_id'}
+            rows={node.name:ast.dump(node,include_attributes=False) for node in tree.body
+                  if isinstance(node,ast.FunctionDef) and node.name in wanted}
+            rows.update({'MAC_RE':ast.dump(node,include_attributes=False) for node in tree.body
+                         if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='MAC_RE' for t in node.targets)})
+            return rows
+        self.assertEqual(set(definitions(current)),{'MAC_RE','normalize_mac','stable_device_id'})
+        self.assertEqual(definitions(current),definitions(historic))
+
+
+
 @unittest.skipUnless(os.name=='posix' and os.getuid()==1000,'Accepted native UID-1000 filesystem fixture')
 class DeliveryTests(unittest.TestCase):
     def setUp(self):
@@ -80,6 +109,27 @@ class DeliveryTests(unittest.TestCase):
         p=self.deps[0]['path'];self.write(p,b'dependency drift',0o600)
         with self.assertRaises(m.Stop):self.d.deliver('PE74_DISABLED_SOURCE_DELIVERY_APPROVED')
         self.assertFalse(self.fs.transaction_present())
+    def test_exact_historical_dependency_preserved_and_unknown_drift_reported(self):
+        path='pi4/lib/hioc/inventory.py'
+        raw=historical_inventory_bytes()
+        self.write(path,raw,0o600)
+        before=self.d.initial()['dependencies'][path]
+        self.assertEqual(before['sha256'],m.sha(raw))
+        report=m.dependency_bindings(self.d.initial()['dependencies'])
+        self.assertEqual(next(r for r in report if r['path']==path)['binding'],'PE63_PRESERVED_INVENTORY_EXACT')
+        self.write(path,raw+b'# unknown extra change\n',0o600)
+        with self.assertRaises(m.DependencyDrift) as err:
+            self.d.deliver('PE74_DISABLED_SOURCE_DELIVERY_APPROVED')
+        self.assertEqual(len(err.exception.bindings),4)
+        self.assertEqual(next(r for r in err.exception.bindings if r['path']==path)['binding'],'MISMATCH')
+        self.assertFalse(self.fs.transaction_present())
+        self.write(path,raw,0o600)
+        before=self.d.initial()['dependencies'][path]
+        result=self.d.deliver('PE74_DISABLED_SOURCE_DELIVERY_APPROVED')
+        self.assertEqual(result['installed'],7)
+        self.assertEqual(self.d.dependency_snapshot()[path],before)
+        self.assertEqual(self.d.verify(),result)
+
     def test_uncertain_publish_preserves_pending_and_no_retry(self):
         def failure(stage):
             if stage=='after_publish':raise OSError('simulated interruption')

@@ -155,7 +155,10 @@ DEPENDENCIES = [
   },
   {
     "path": "pi4/lib/hioc/inventory.py",
-    "sha256": "4dad543d46c62a3335776d239f983082574361979200379990cf6c2ddfa3fb7e"
+    "sha256": "4dad543d46c62a3335776d239f983082574361979200379990cf6c2ddfa3fb7e",
+    # PE-6.3 intentionally preserved this exact historical runtime (two-line
+    # compatibility-output difference); targeted ownership API is identical.
+    "compatible_sha256": "df1dc4e2de7d8d77b54acdcb3f340281ead6cc03d74a73ad59b2864b03564503"
   },
   {
     "path": "pi4/lib/hioc/__init__.py",
@@ -170,6 +173,32 @@ PROTECTED = ('state/inventory/assets.json','state/inventory/assets_status.json',
 
 class Stop(ValueError):
     pass
+
+
+class DependencyDrift(Stop):
+    def __init__(self, bindings):
+        super().__init__('SOURCE_DEPENDENCY_DRIFT')
+        self.bindings = bindings
+
+
+def dependency_bindings(snapshots):
+    """Exact source or one documented, tested historical inventory identity.
+
+    No general AST/substring/unchecked digest allowance. Both identities remain
+    read-only and the complete observed snapshots are frozen in the journal.
+    """
+    report=[]
+    for entry in DEPENDENCIES:
+        path=entry['path']; snapshot=snapshots[path]
+        actual=snapshot.get('sha256') if snapshot.get('exists') else None
+        if actual==entry['sha256']:
+            binding='SOURCE_EXACT'
+        elif actual is not None and actual==entry.get('compatible_sha256'):
+            binding='PE63_PRESERVED_INVENTORY_EXACT'
+        else:
+            binding='MISMATCH' if actual is not None else 'ABSENT_OR_UNSAFE'
+        report.append(dict(path=path,actual_sha256=actual,binding=binding))
+    return report
 
 
 def require(condition, code):
@@ -258,8 +287,18 @@ class Delivery:
         return {p:self.fs.snapshot(p) for p in PROTECTED}
 
     def dependency_snapshot(self):
-        out={e['path']:self.fs.snapshot(e['path']) for e in DEPENDENCIES}
-        require(all(out[e['path']]['exists'] and out[e['path']]['sha256']==e['sha256'] for e in DEPENDENCIES),'SOURCE_DEPENDENCY_DRIFT')
+        out={}
+        for entry in DEPENDENCIES:
+            path=entry['path']
+            try:
+                out[path]=self.fs.snapshot(path)
+            except Exception:
+                # Site-specific filesystem/ACL failures still deny admission.
+                # Report only fixed path names and safe hashes for all rows.
+                out[path]={'exists':False}
+        bindings=dependency_bindings(out)
+        if any(row['binding'] in ('MISMATCH','ABSENT_OR_UNSAFE') for row in bindings):
+            raise DependencyDrift(bindings)
         return out
 
     def initial(self):
@@ -337,7 +376,8 @@ class Delivery:
     def receipt(self,record):
         return dict(result=record['state'],payload=PAYLOAD,transaction=TX,
                    installed=len(record['installed']),restored=len(record['restored']),pending=record['pending'] is not None,
-                   journal_sha256=sha(self.fs.read(TX+'/journal.json')),production_activation=False,
+                   journal_sha256=sha(self.fs.read(TX+'/journal.json')),
+                   dependency_bindings=dependency_bindings(record['before']['dependencies']),production_activation=False,
                    recurring_activation=False,asset_migration=False,automatic_retry=False)
 
     def verify(self):
@@ -384,15 +424,18 @@ def main():
         require(os.getuid()==os.geteuid()==os.getgid()==os.getegid()==1000 and socket.gethostname()=='nutandpihole','TARGET_IDENTITY')
         primitive,payload=source_gate();controller=Delivery(primitive.NativeFS(HOME),payload)
         if args.action=='assess':
-            controller.initial();result=dict(result='READY_DISABLED_SOURCE_DELIVERY',production_mutated=False)
+            before=controller.initial();result=dict(result='READY_DISABLED_SOURCE_DELIVERY',production_mutated=False,
+                dependency_bindings=dependency_bindings(before['dependencies']))
         elif args.action=='deliver':result=controller.deliver(args.authorization)
         elif args.action=='verify':result=controller.verify()
         else:result=controller.rollback(args.authorization)
         print(json.dumps(result,sort_keys=True),flush=True);return 0
     except (Exception,KeyboardInterrupt) as error:
         code=getattr(error,'code',str(error) if isinstance(error,Stop) else type(error).__name__)
-        print(json.dumps(dict(result='STOP_NO_AUTOMATIC_RETRY',error=code,transaction=TX,
-                              production_activation=False,mutation='REVIEW_TRANSACTION_IF_PRESENT'),sort_keys=True),flush=True)
+        result=dict(result='STOP_NO_AUTOMATIC_RETRY',error=code,transaction=TX,
+                    production_activation=False,mutation='REVIEW_TRANSACTION_IF_PRESENT')
+        if isinstance(error,DependencyDrift):result['dependency_bindings']=error.bindings
+        print(json.dumps(result,sort_keys=True),flush=True)
         return 1
 
 

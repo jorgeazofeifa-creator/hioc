@@ -284,6 +284,53 @@ read-only verification, with exact pinned source candidate and entrypoint.
 Existing C01-C24/T01-T14 obligations and separately bounded native execution
 remain unchanged; current engineering preparation is not P completion.
 
+### Disabled-delivery dependency admission correction — 2026-12-18
+
+The operator supplied the preflight refusal at delivery tooling commit
+`32396ff8bff98acc9cb66f224bede9255b252e59`:
+`SOURCE_DEPENDENCY_DRIFT`, `STOP_NO_AUTOMATIC_RETRY`, no approval prompt,
+no delivery execution or production activation. The preflight is read-only;
+the transaction-absence check was reached and passed before the dependency
+gate. Preserve this evidence; do not retry the superseded tooling.
+
+[PE-6.3's accepted dependency evidence](PE6_CLASSIFICATION_IMPLEMENTATION.md#explicit-inventorypy-discrepancy-and-compatibility-limit)
+and the Master Plan explicitly record that the installed inventory module was
+intentionally preserved at SHA-256
+`df1dc4e2de7d8d77b54acdcb3f340281ead6cc03d74a73ad59b2864b03564503`,
+while current repository source is
+`4dad543d46c62a3335776d239f983082574361979200379990cf6c2ddfa3fb7e`.
+The delivery admission incorrectly omitted the known historical binding. The
+prior refusal did not identify which module differed, so the historical inventory
+variant is the evidence-supported likely cause, not a new native observation.
+
+Independently reconstructed the historical bytes by removing exactly the
+documented compatibility import and compatibility-output assignment from the
+exact source; calculated SHA-256 matches the recorded historical identity.
+AST comparison established identical MAC_RE, normalize_mac and stable_device_id
+definitions used by PE-5 owner resolution; the latter is additionally necessary
+for the new targeted source. Ran all 60 targeted-source/evaluator/security/HA
+tests with this exact reconstructed historical inventory module actually imported
+from an isolated package overlay: 60 PASS. Ran the corrected full affected
+engineering suite against current source: 68 PASS (66 prior + two identity/
+historical-variant preservation and unknown-drift refusal tests). As before,
+temporary filesystem transaction fixtures simulate only absent ACL responses
+where the engineering host reports unsupported ACL; the accepted native
+filesystem guard is unchanged. Neither test run establishes broad inventory
+runtime compatibility or new production acceptance.
+
+Corrected tooling admits only the exact repository identity or the one exact
+documented compatible inventory identity; every other dependency must still
+match its originally pinned source hash, and every observed dependency
+snapshot is preserved unchanged through delivery/verification/rollback. A
+mismatch now reports the fixed dependency paths, safe observed hashes (or
+absent/unsafe), and admission dispositions for all four rather than a generic
+refusal. No change to payload commit `57b4819c0982f3e7508e0f48cc94e584120d73f5`,
+seven-file write scope, approvals, or disabled-production boundaries. No
+inventory replacement, historical evidence rewrite, scope expansion or
+automatic retry. The corrected guarded preflight and single explicit operator
+approval can be executed in the same bounded command; any new mismatch stops
+before mutation for exact review.
+
 ## 3. PE-8 functional-impact interface proposal
 
 PROPOSED ONLY; no runtime schema, source permission, relationship type, endpoint,
