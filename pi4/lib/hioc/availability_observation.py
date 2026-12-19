@@ -108,6 +108,7 @@ class ObservationStore:
                 parent = self.path.parent.lstat()
                 require(parent.st_uid == os.getuid() and stat.S_IMODE(parent.st_mode) == 0o700, 'STORE_UNAVAILABLE')
             current = {}
+            from .availability_network import SOURCE, advance_snapshot
             if self.path.exists():
                 info = self.path.lstat()
                 require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, 'STORE_UNAVAILABLE')
@@ -117,10 +118,19 @@ class ObservationStore:
                 keys(old, ('schema_version', 'observations')); require(old['schema_version'] == '1.0')
                 for row in old['observations']:
                     validate_observation(row)
-                    current[(row['asset_id'], row['source_id'])] = row
+                    identity = (row['asset_id'], row['source_id'])
+                    if row['source_id'] == SOURCE:
+                        require(identity not in current, 'STORE_UNAVAILABLE')
+                    current[identity] = row
+            seen = set()
             for row in observations:
                 validate_observation(row)
-                current[(row['asset_id'], row['source_id'])] = row
+                identity = (row['asset_id'], row['source_id'])
+                if row['source_id'] == SOURCE:
+                    require(identity not in seen, 'REPLAY_CONFLICT')
+                    advance_snapshot(current.get(identity), row)
+                seen.add(identity)
+                current[identity] = row
             require(len(current) <= 256, 'BUSY')
             value = dict(schema_version='1.0', observations=[current[key] for key in sorted(current)])
             raw = (json.dumps(value, sort_keys=True, indent=2, allow_nan=False)+'\n').encode('utf-8')

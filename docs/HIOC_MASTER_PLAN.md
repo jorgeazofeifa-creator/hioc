@@ -2087,7 +2087,7 @@ Inventory information should become richer over time while remaining trustworthy
 
 # Development Roadmap
 
-## Approved roadmap realignment — formal Phase 7A closure
+## Approved roadmap realignment — formal Phase 7A closure (historical publication snapshot)
 
 The owner approved the successor sequence and both retention/validation decisions:
 "perfect, i agree". [Coordinated successor amendment](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md)
@@ -6401,12 +6401,12 @@ is a permanent Working Agreement completion requirement.
 
 # Implementation Status
 
-### 2026-12-18: Phase 7B.1 finite source-gate evidence
+### 2026-12-18: Phase 7B.1 finite source-gate evidence (historical capture before owner decision)
 
-Operator-supplied bounded qualification establishes positive identity-bound ARP network presence for the selected Wyze and Tuya assets, with both canonical inventory bindings confirmed. Negative DEVICE authority, shared Wi-Fi failure discrimination and evidence-supported cadence/freshness profiles remain unqualified. Partial GO for positive evidence only; NO-GO for authoritative offline detection and implementation requiring the unresolved authority. Phase 7B.1 and PE-7 remain open; no recurring activation or successor gate authorized. See [source-gate evidence](PE7_PHASE7B1_SOURCE_GATE_EVIDENCE.md). Overnight infrastructure acceptance passed for continuity and scheduled local/off-host backup integrity and rotation; actual query purge and restore remain unverified. No new phase or roadmap expansion.
+Operator-supplied bounded qualification establishes positive identity-bound ARP network presence for the selected Wyze and Tuya assets, with both canonical inventory bindings confirmed. Negative DEVICE authority, shared Wi-Fi failure discrimination and evidence-supported cadence/freshness profiles remain unqualified. Partial GO for positive evidence only; NO-GO for authoritative offline detection and implementation requiring the unresolved authority. Phase 7B.1 and PE-7 remain open; no recurring activation or successor gate authorized. See [source-gate evidence](PE7_PHASE7B1_SOURCE_GATE_EVIDENCE.md); the subsequent approved semantic decision and candidate implementation are recorded in [the current source decision](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md). Overnight infrastructure acceptance passed for continuity and scheduled local/off-host backup integrity and rotation; actual query purge and restore remain unverified. No new phase or roadmap expansion.
 
 
-### CURRENT December 17 infrastructure remediation and acceptance boundary
+### Historical December 17 infrastructure remediation and acceptance boundary (at initial recovery)
 
 OPERATOR_SUPPLIED production evidence establishes bounded manual recovery and maintenance PASS; scheduled operational acceptance remains PENDING. See [December 17 recovery evidence](PI3_INFRASTRUCTURE_RECOVERY_2026-12-17.md). PI-hole retention is 15 days query history, 91 days network history and 24 hours DHCP lease duration. Essential configuration backups replace daily full historical database snapshots; two verified local recovery points and two independent PI5 copies are established. No full restore or restart-persistence acceptance is claimed. Preserve legacy archives pending explicit disposition. The infrastructure assurance supplement now includes the incident-derived mandatory future requirements without adding a phase.
 
@@ -6424,16 +6424,16 @@ foundation with explicit transfers. The [successor amendment](PE7_TARGETED_OBSER
 and [complete carry-forward ledger](../governance/pe7/pe7-targeted-observation-roadmap-amendment.json)
 preserve PE-0..6, PE-7.0..3, original C01-C24/T01-T14/P/A gates, future roadmap,
 retention transfer and risk-based validation decision. PE-7 remains IN_PROGRESS.
-Phase7B.1 is the next development checkpoint, not started; mechanism/profiles remain
-unselected, source-authority go/no-go precedes implementation and Office physical
-MAC remains unresolved. Both selected devices are OPERATOR_SUPPLIED direct local
-Wi-Fi/PI3 Pi-hole DHCP clients. Reuse completed source and65-minute observations;
-zero advancing HA timestamps/775 repeated reads per entity and three inventory
-generations with two1800-second intervals do not confer heartbeat/DEVICE-negative
-authority; no profile
-is approved. Earlier power disconnection of the powered/logically-OFF bulb is
-historical. [Evidence limitations](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md#phase-7b1-development-readiness-and-finite-source-gate).
-PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS; PHASE7B1_STATUS=NEXT_DEVELOPMENT_CHECKPOINT_NOT_STARTED;
+Phase7B.1 is IN_PROGRESS. Both selected assets have operator-supplied confirmed
+canonical identities and direct local Wi-Fi/PI3 Pi-hole DHCP bindings. The owner
+accepted source-specific OFFLINE semantics (qualified sustained network
+unavailability, not proof of electrical failure). The finite PI3 candidate
+producer, existing-pipeline guards and evaluator validation are implemented;
+52 focused repository tests passed. Native qualification, exact numeric profile
+acceptance and independent closure remain pending. Earlier HA natural-session
+evidence remains historical and does not confer heartbeat authority.
+[Current source decision and implementation](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md).
+PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS; PHASE7B1_STATUS=IMPLEMENTED_REPOSITORY_VALIDATED_NATIVE_QUALIFICATION_PENDING;
 PE73_STATUS=COMPLETE/PASS; PE7_STATUS=IN_PROGRESS; PE74_STATUS=NOT_AUTHORIZED;
 PE74_STARTED=FALSE; PE10_STATUS=PLANNED/NOT_STARTED; AUTOMATIC_RETRY=DISABLED;
 CODEX_PRODUCTION_ACCESS=FALSE; STOP_REQUIRED=TRUE. No engineering or runtime action.
@@ -8961,9 +8961,9 @@ Tracked by Git history. Do not update this document solely to record documentati
 Phase 7A - Passive Living Inventory: COMPLETE — accepted passive foundation with
 explicit mandatory transfers, formally closed through verified governance publication.
 PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS.
-Phase7B.1 Targeted Known-Asset Observation is the next development checkpoint;
-PHASE7B1_STATUS=NEXT_DEVELOPMENT_CHECKPOINT_NOT_STARTED.
-PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No engineering is started here.
+Phase7B.1 Targeted Known-Asset Observation is the active development checkpoint;
+PHASE7B1_STATUS=IMPLEMENTED_REPOSITORY_VALIDATED_NATIVE_QUALIFICATION_PENDING.
+PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authorized.
 
 ## Phase Progress
 
@@ -8979,7 +8979,7 @@ PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No engineering is started here.
 | Dashboard Usability Improvements | ✅ Complete |
 | Initial Living Inventory | ✅ Complete |
 | Phase 7A - Passive Living Inventory | COMPLETE — passive foundation with explicit mandatory transfers; verified formal publication closure |
-| Phase 7B.1 - Targeted Known-Asset Observation | NEXT DEVELOPMENT CHECKPOINT / NOT_STARTED; first objective finite source-authority go/no-go |
+| Phase 7B.1 - Targeted Known-Asset Observation | IN_PROGRESS — candidate implemented and repository validated; finite native qualification and profile acceptance pending |
 | Phase 7B.2 - Availability and Intelligence | PLANNED; PE-7.4/5/6 then PE-8/9/10 with approved retention placement |
 | Phase 7B.3 - Broader Safe Active Discovery | PLANNED; original broad scope and safeguards preserved |
 | DHCP Service Health & Capacity Monitoring | ⏳ Planned |
@@ -8991,10 +8991,10 @@ PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No engineering is started here.
 Phase7A is formally closed through the authorized publication/independent remote/
 clean-tree gate, as the accepted passive foundation with explicit mandatory
 transfers. All188 ledger entries and original PE-7 P/A/future criteria remain.
-The next engineering objective is Phase7B.1's finite source-authority go/no-go,
-prioritizing existing PI3 network infrastructure and vendor-independent identity-
-bound network availability evidence. Phase7B.1 has not started and its implementation
-or production qualification is not authorized by this Git publication.
+Phase7B.1's source-specific semantic decision is owner-approved and bounded
+implementation is repository-validated. The remaining objective is finite native
+PI3 qualification and profile acceptance. No recurring activation or downstream
+production qualification is authorized by source publication.
 [Authoritative successor](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md).
 
 ### Historical objectives before the approved realignment (preserved)
@@ -10435,22 +10435,21 @@ revalidation and RECORDED evidence limitation. See [durable reconciliation closu
 
 ### CURRENT — Phase 7B.1 Targeted Known-Asset Observation
 
-The authoritative next development checkpoint is Phase7B.1, NOT_STARTED. Its first
-engineering objective is the finite source-authority go/no-go decision, prioritizing
-existing PI3 network infrastructure and vendor-independent, identity-bound network
-availability evidence. Reuse completed source/compatibility/installation and natural
-observation evidence; preserve the selected cohort and unresolved Office physical
-MAC. No further holistic roadmap assessment is required. Source authority precedes
-implementation; no mechanism or numeric profile is selected by this publication.
-After separate implementation authority, continue the same checkpoint through
-supported existing-pipeline implementation and bounded qualification. Actual
-production actions remain operator-only with their required scope/authorization.
+The active development checkpoint is Phase7B.1, IN_PROGRESS. The owner-approved
+source definition, selected confirmed identities and bounded candidate profile
+are recorded in [the source authority decision](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md).
+The PI3 finite ARP/ICMP producer, normalization, existing signed ingestion and
+atomic snapshot ordering guards are implemented and 52 focused repository tests
+passed. Proceed to the operator-only finite native acceptance, then explicit
+profile/mapping acceptance and independent closure. No Orbi login or broad
+network discovery is required. Actual production actions remain operator-only
+with their required scope/authorization.
 Do not start PE-7.4/5/6, recurring monitoring or broader discovery here. The
 approved retention policy checkpoint remains immediately after PE-7.6 before PE-8;
 applicable decisions precede Phase7B.3 at scale and destructive archival.
 [Complete ledger and entry/exit criteria](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md).
 PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS;
-PHASE7B1_STATUS=NEXT_DEVELOPMENT_CHECKPOINT_NOT_STARTED;
+PHASE7B1_STATUS=IMPLEMENTED_REPOSITORY_VALIDATED_NATIVE_QUALIFICATION_PENDING;
 PE74_STATUS=NOT_AUTHORIZED; PE74_STARTED=FALSE; AUTOMATIC_RETRY=DISABLED;
 CODEX_PRODUCTION_ACCESS=FALSE; STOP_REQUIRED=TRUE.
 

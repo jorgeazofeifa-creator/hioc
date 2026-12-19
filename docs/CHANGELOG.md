@@ -1,3 +1,7 @@
+## 2026-12-18 Phase 7B.1 bounded targeted observation candidate
+
+- Owner-approved source-specific OFFLINE definition; finite PI3 ARP/ICMP source, existing signed ingestion/atomic snapshot guards, candidate profile and operator-only finite qualification runner. 52 focused engineering tests PASS; native qualification, numeric profile acceptance, independent closure and production authorization remain pending. No recurring activation or PE-7.4. See [the decision and validation record](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md).
+
 ## 2026-12-17 infrastructure remediation documentation
 
 [December 17 recovery evidence](PI3_INFRASTRUCTURE_RECOVERY_2026-12-17.md): DNS/DHCP recovery, coordinated watchdog, Pi-hole upgrade, essential backup rotation and independent PI5 retrieval. Manual acceptance PASS; scheduled acceptance pending. Documentation only; no HIOC runtime change or roadmap reordering.

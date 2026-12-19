@@ -254,6 +254,10 @@ class ObservationProtocol:
                 require(timestamp(row['observed_at']) <= timestamp(row['collected_at']) <= now)
                 if row['evidence_kind'] == 'NEGATIVE':
                     require(definition['physical_device_authority'] is True and row['scope'] == 'DEVICE')
+                # The new source is exact-ID scoped; existing HA meanings are unchanged.
+                from .availability_network import SOURCE, validate_ingress
+                if source == SOURCE:
+                    validate_ingress(row, definition, now)
             with self.lock:
                 require(self.last_clock is None or now >= self.last_clock, 'ASSERTION_EXPIRED')
                 self.last_clock = now

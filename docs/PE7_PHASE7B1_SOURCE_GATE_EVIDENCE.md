@@ -1,6 +1,6 @@
 # Phase 7B.1 finite source-gate evidence — 2026-12-18
 
-Status: PARTIAL GO (positive network evidence); NO-GO (full DEVICE availability authority). OPERATOR_SUPPLIED terminal output and device information, not independently collected raw traces.
+Historical status at evidence capture: PARTIAL GO (positive network evidence); NO-GO (full DEVICE availability authority). Subsequent owner-approved source-specific semantic decision and candidate implementation are recorded in [the current source decision](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md). This original evidence remains unchanged. OPERATOR_SUPPLIED terminal output and device information, not independently collected raw traces.
 
 ## Evidence
 - Selected Wyze asset: existing strong MAC/DHCP/HIOC binding; initial gateway and target responses 1.28 and 302.85 ms. Controlled powered/disconnected/restored sequence: gateway positive throughout (1.20, 1.47, 1.33 ms); target positive 180.82 ms, UNKNOWN on nonresponse, positive 150.96 ms. Six requests maximum, no retries. Original observation timestamps not captured; do not reconstruct them.

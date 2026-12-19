@@ -140,6 +140,8 @@ runs no application tests. No production acceptance coverage is reduced.
 
 ## Phase 7B.1 development readiness and finite source gate
 
+Historical readiness snapshot at successor publication. Subsequent confirmed identities, owner-approved source-specific OFFLINE semantics, bounded implementation and pending native qualification are governed by [the current Phase 7B.1 source decision](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md); no transfer or production gate is waived.
+
 The accepted targeted source receipt and 65-minute session are OPERATOR_SUPPLIED.
 Selected Wyze hardware has its previously confirmed strong MAC/HIOC/IP identity
 and resolved backing switch. The selected Tuya bulb was electrically powered and
