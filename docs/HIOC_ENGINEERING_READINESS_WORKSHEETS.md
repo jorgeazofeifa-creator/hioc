@@ -456,6 +456,76 @@ observations. Native migration, capability check, actual installed UI/HA
 observation, functional P evaluation and approved notification effects remain
 unexecuted at this engineering checkpoint.
 
+### Bounded preparation interrupted at incident lock; narrow continuation — 2026-12-19
+
+Operator-supplied PI3 receipt at `ca381d08b6b8147daed0611a965e76933c88bb7b`
+first returned READY_BOUNDED_MIGRATION_AND_PREPARATION and
+PASS_BOUNDED_RAW_SOCKET_CAPABILITY (UID1000, zero packets sent, no persistent
+privilege change). The owner approved the exact bounded operation. It then
+returned STOP_NO_AUTOMATIC_RETRY, stage ENGINE_INITIALIZATION, error
+AssetLockTimeout, listener_started=false, recurring_activation=false, retained
+private evidence. The immutable predecessor's stage is set only after the
+existing migration method returns, its empty schema-2.0 revision-1 durability
+pair is verified, and exactly one new backup is checked byte-for-byte. Thus the
+receipt/source control flow supports completion of that primary migration step;
+actual retained bytes/marker must be independently reconciled before any
+conclusion or further mutation. The stage does not itself prove the exact lock
+holder or an engine write; the expected lock failure precedes the engine
+transaction body. Do not repeat migration, rotate the epoch, retry trust or the
+capability probe, remove a lock, terminate an existing process, stop/modify cron,
+or infer successful complete preparation from this partial result.
+
+The original runner retained the private canonical before-capture bytes and
+prior store/status/marker, but did not persist the capture's original time
+bounds before the timeout. Preserve this real limitation: original migration
+P-capture status INSUFFICIENT_EVIDENCE_REVIEW_REQUIRED, not PASS. A later
+snapshot cannot reconstruct that historical interval or authorize changes by
+independent producers. The previously captured immutable raw bytes can be
+compared to the current endpoint, with noncritical elapsed producer/lock
+differences explicitly unadjudicated, never assumed or waived; critical
+configuration, code, schedule, historical journal/root or security differences
+stop for actual review. The new separate continuation's capture interval and
+outcomes are independent of the earlier partial attempt.
+
+Next one native operator command uses `tools/pe74_bounded_continue.py`:
+read-only verify the accepted delivery runtime/dependencies/scheduler, exact
+disabled trust hashes, current profile and strong attachments; reconcile original
+schema-1.0 bytes against the accepted prior delivery journal and complete private
+capture, exact migration transformation preserving metadata, durable schema-2.0
+revision-1 with zero Assets/requests, status/marker, one original-byte backup,
+and absence of any engine, observation directory, finite configuration and
+operative config. Observe current kernel lock identity/holder classification
+read-only where available (no printed private command lines, no stale-lock
+inference). Only after separate explicit continuation approval, acquire the
+same existing incident lock once using the same AssetLock API with bounded
+120-second acquisition wait in the isolated runner. Do not change product
+runtime timeout or execute initialization multiple times. Hold the lock across
+fresh before/after captures and short engine initialization/config preparation
+to avoid concurrent legacy incident writes; the existing scheduler is not
+disabled, but a normal nonblocking invocation could skip while the shared
+lock is held. No new Asset write/migration; reverify the migrated hashes and
+backup before/after. An existing lock's normal mode tightening is the only
+potential lock metadata change under the prior exact scope. Other independent
+producer changes during the fresh interval halt for review.
+
+Exact remaining permitted writes: initialize the still-absent
+`state/incidents/pe7.json`, create empty private `state/incidents/pe7/` and
+its attributable parent metadata, three already-planned private bounded
+configuration files, and new `continuation-*` evidence alongside but never
+overwriting the retained original evidence. No operative config, listener,
+collection, evaluation, notifications, HA change, scheduling, recurring
+activation or automatic retry/rollback. Separate read-only verification
+recomputes original/continuation captures, exact difference dispositions and
+actual migrated and prepared bytes. A successful continuation does not itself
+resolve C21's earlier incomplete P-capture or the remaining P acceptance rows.
+
+Engineering: 94/94 affected tests PASS under POSIX fixture umask 077 (88 prior +
+six new), including actual isolated exact migration/backup reconciliation
+without epoch rotation, elapsed unadjudicated versus critical drift, fresh
+continuation rejection of any Asset write, real same-lock delayed acquisition
+then one engine initialization, and timeout without file unlink or engine
+mutation. Real PI3 reconciliation and continuation remain unexecuted.
+
 ## 3. PE-8 functional-impact interface proposal
 
 PROPOSED ONLY; no runtime schema, source permission, relationship type, endpoint,
