@@ -8988,7 +8988,7 @@ PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authoriz
 | Initial Living Inventory | ✅ Complete |
 | Phase 7A - Passive Living Inventory | COMPLETE — passive foundation with explicit mandatory transfers; verified formal publication closure |
 | Phase 7B.1 - Targeted Known-Asset Observation | COMPLETE/PASS — qualified bounded source, native evidence and owner-approved profile/mapping; no recurring activation |
-| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 disabled delivery/trust verified; bounded preparation interrupted at incident lock, reconciliation/continuation and P acceptance remain; PE-7.5/6 then PE-8/9/10 with approved retention placement |
+| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 disabled delivery/trust verified; migrated store and finite preparation written, receipt-bound protection review and P acceptance remain; PE-7.5/6 then PE-8/9/10 with approved retention placement |
 | Phase 7B.3 - Broader Safe Active Discovery | PLANNED; original broad scope and safeguards preserved |
 | DHCP Service Health & Capacity Monitoring | ⏳ Planned |
 
@@ -10443,33 +10443,39 @@ revalidation and RECORDED evidence limitation. See [durable reconciliation closu
 
 ## Next Planned Task
 
-### CURRENT — Phase 7B.2 / PE-7.4 bounded preparation interrupted, narrow continuation — 2026-12-19
+### CURRENT — Phase 7B.2 / PE-7.4 bounded preparation written; protected-evidence review pending — 2026-12-19
 
-The accepted disabled source delivery and dedicated trust/profile provisioning
-remain COMPLETE within their verified scope. The operator-supplied native
-capability probe passed UID1000/CAP_NET_RAW, zero packets and no persistent
-privilege change. The authorized migration/preparation runner at
-`ca381d08b6b8147daed0611a965e76933c88bb7b` stopped at ENGINE_INITIALIZATION
-with AssetLockTimeout. Its verified source stage is reached only after successful
-empty schema-2.0 migration, durability verification and exact original-byte
-backup check. Reconcile actual retained bytes before claiming final migration
-acceptance; never remigrate, reissue, re-probe, kill/unlink a lock or change the
-legacy scheduler. Original protected capture interval metadata is incomplete;
-this is not retroactive C21 PASS. See
-[the retained receipt and continuation scope](HIOC_ENGINEERING_READINESS_WORKSHEETS.md#bounded-preparation-interrupted-at-incident-lock-narrow-continuation--2026-12-19).
+Phase 7B.1 remains COMPLETE/PASS in its authorized finite qualification scope.
+Disabled PI3 source delivery and dedicated source trust/profile provisioning
+remain verified. UID1000/CAP_NET_RAW capability passed with zero packets.
 
-Next exact operator action: read-only reconcile actual migration/backup/trust
-and original capture, then separately approve one bounded acquisition of the
-existing incident lock (max 120 seconds) and initialize only the still-absent
-engine and private finite configurations, with fresh protected capture and
-independent read-only verification. 94/94 affected engineering tests passed.
-Unadjudicated historical producer differences or the original incomplete
-capture remain explicit acceptance obligations; any critical drift or fresh
-unauthorized difference stops. No operative config, UI writes, collection,
-evaluation, notification, recurring activation or scheduler change. Actual HA
-operator UI, separate HA observation scope, bounded evaluation/notification and
-complete applicable P matrix/independent acceptance remain. PE-7.5/6, retention
-policy and PE-8/9/10 keep their approved order. AUTOMATIC_RETRY=DISABLED.
+The original authorized attempt at `ca381d08b6b8147daed0611a965e76933c88bb7b`
+stopped at ENGINE_INITIALIZATION (AssetLockTimeout). The approved continuation
+at `cdc4eacbde2a0f0094fcff762b16ed758888d035` verified the migrated empty
+schema-2.0 revision-1 Asset store, exact original-byte backup and durability
+pair, then initialized the empty engine and wrote all three private finite
+configurations once. It retained the new receipt and fresh before/after captures,
+and stopped before independent verification because three fresh producer-state
+objects changed. No listener, evaluation, notification or recurring activation.
+Do not remigrate, reinitialize, regenerate trust or rerun the continuation.
+
+All three fresh object IDs match the existing History Engine's forecast,
+statistics and status outputs exactly. Their native metadata, pinned runtime
+writer and cron launch must be corroborated against the saved captures. All
+25 elapsed differences remain unadjudicated; original migration capture interval
+was not retained and cannot acquire retroactive C21 PASS. See
+[retained evidence and read-only review](HIOC_ENGINEERING_READINESS_WORKSHEETS.md#bounded-preparation-written-protected-evidence-review--2026-12-19).
+98/98 affected engineering tests passed.
+
+Next exact native action: execute the read-only receipt-bound review of actual
+migrated and prepared bytes, captured difference dispositions and History
+Engine evidence. No repeat approvals for this read-only operation. Continue
+with explicit disposition of the remaining P evidence requirements, then the
+actual HA operator UI, separate HA observation scope, bounded evaluation/
+notification and applicable P matrix/independent acceptance under the existing
+production authorization boundary. No operative listener, recurring activation,
+scheduler changes or automatic retry. PE-7.5/6, retention and PE-8/9/10 retain
+their previously approved order.
 
 ### Historical — Phase 7B.1 Targeted Known-Asset Observation closure and Phase 7B.2 / PE-7.4 handoff
 

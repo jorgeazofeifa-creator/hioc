@@ -526,6 +526,49 @@ continuation rejection of any Asset write, real same-lock delayed acquisition
 then one engine initialization, and timeout without file unlink or engine
 mutation. Real PI3 reconciliation and continuation remain unexecuted.
 
+### Bounded preparation written; protected-evidence review — 2026-12-19
+
+PI3 native approved continuation at `cdc4eacbde2a0f0094fcff762b16ed758888d035`:
+assessment READY_CONTINUE_WITHOUT_REMIGRATION, no critical historical drift,
+empty lock-holder report; exact v2 revision-1 zero-Asset migration and
+durability confirmation; original-byte backup
+`assets-20261219T142504729670Z-446e79120411.json` (SHA-256
+`446e791204110894aad20a6af089b0a6ab090c913f1a11c83e3884e4d4291ad9`).
+Migrated store `a8605d0cd7d4ccb92174ec99aa40bde5f6f69a1439d55ae9f0f173bb231ba6b3`.
+
+The operator approved only the continuation. Native result
+STOP_CONTINUATION_PROTECTED_DIFFERENCES; nine fresh differences (six admitted,
+three unadjudicated); original receipt SHA-256
+`a35b571c74d5bafcdff860fecefa8fa74c991407927f0fc6cd88d9372857942c`.
+Fresh before/after digests:
+`a4d678b54d74783230a385a217bd9d29da4fe95351c12f215980599d2ce441cd` and
+`f632843c4df53db62fa7c580ed2825abdd6f4f1ade72c583d2b6965e68bccdb3`,
+14:35:11.641614–14:35:19.165991 UTC; 18,380/18,385 objects. Engine SHA-256
+`a29f256804990d61c6cda72b5604bbfe89ada96a137d2530139e70a83520eb9e`.
+Three private configurations written:
+- backend.bounded.json: `529162a5443341444c67ca5df42f84fe78cba998da22fbb67b0c5e754d2f1c85`
+- engine.bounded.json: `e51a632f9b9e01283d0a8431b6b2e13d1dfeea6fb53c139e198127098571365e`
+- source.bounded.json: `40d3e55f26586b6fda7f2fd2d76f200440e894102b00f38c0b61d969e1aba679`
+
+Source investigation identifies the exact three fresh JSON object bindings:
+forecast.json `d9dcca69a432ce6d607e3b2615d439a6f66397d4e72ed120954b8db1292e6005`;
+statistics.json `ea16d4d7828c09a27b332044f21f76293cb59ea2f54cf51a5a53e45118c7d0de`;
+history_status.json `3c818a1eb2792df1df54cc873f88fcb54ebd3750aefbefce84e45007270b3924`.
+All are direct sequential outputs in `pi4/bin/hioc-history-engine.py`,
+source SHA-256 `fccc6dda133d4d1bd545906bb25e3aac83b6c4232768d5f21afcb62802f80b23`,
+documented five-minute cron. Exact pathname/schedule agreement alone does not
+prove the writer. The new read-only review checks actual private receipt,
+saved captures, migration, empty engine, finite configs and history output
+fingerprints; verifies current writer bytes and crontab against retained
+capture, and seeks an exact native cron journal invocation. It does not infer
+exclusive writer coverage, alter the original STOP, or grant P acceptance.
+The remaining four previously opaque historical IDs match legacy incident
+status/active/history/summary outputs; the other 18 elapsed differences are
+known PE5, events, inventory and platform artifacts. All 25 remain unadjudicated.
+Original migration protected capture has no retained interval; no retroactive
+C21 PASS. No remigration, evaluation, notifications, listener or recurring
+activation. 98/98 affected tests passed; native review remains pending.
+
 ## 3. PE-8 functional-impact interface proposal
 
 PROPOSED ONLY; no runtime schema, source permission, relationship type, endpoint,
