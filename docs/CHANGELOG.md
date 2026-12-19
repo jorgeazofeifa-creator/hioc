@@ -1,3 +1,7 @@
+## 2026-12-18 Phase 7B.1 native preflight compatibility correction
+
+- PI3 candidate stopped before baseline with a KeyError and no production mutation. Corrected IPv4-filtered interface metadata handling with direct kernel MAC read, safe stage diagnostics and full controlled-runner regression. 54 focused tests PASS; native qualification remains pending.
+
 ## 2026-12-18 Phase 7B.1 bounded targeted observation candidate
 
 - Owner-approved source-specific OFFLINE definition; finite PI3 ARP/ICMP source, existing signed ingestion/atomic snapshot guards, candidate profile and operator-only finite qualification runner. 52 focused engineering tests PASS; native qualification, numeric profile acceptance, independent closure and production authorization remain pending. No recurring activation or PE-7.4. See [the decision and validation record](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md).

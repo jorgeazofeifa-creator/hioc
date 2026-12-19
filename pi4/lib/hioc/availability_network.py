@@ -1,6 +1,7 @@
 """Finite Phase 7B.1 candidate; no production writer, scheduler or policy mutation."""
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import hashlib
@@ -16,7 +17,7 @@ import time
 import uuid
 
 from .availability import validate_observation, validate_profile
-from .availability_contract import asset_id, digest, require, strict_json, time_text, timestamp, uuid4
+from .availability_contract import PolicyError, asset_id, digest, require, strict_json, time_text, timestamp, uuid4
 
 SOURCE = 'pi3_targeted_network_v1'
 PER_REQUEST = 3
@@ -154,49 +155,75 @@ def bounded_read(path, limit):
     return data
 
 
-def read_snapshot(inventory_path, lease_path, addresses, interface, gateway_ip):
-    require(re.fullmatch(r'[A-Za-z0-9_-]{1,15}', interface) is not None)
-    ip_bytes(gateway_ip)
-    # Read local kernel interfaces/routes, not discovery or a neighbor refresh.
-    result = subprocess.run(['/usr/sbin/ip', '-j', '-4', 'address', 'show', 'dev', interface],
-                            capture_output=True, timeout=1, check=True)
-    iface = json.loads(result.stdout)
-    require(len(iface) == 1 and 'UP' in iface[0]['flags'] and 'LOWER_UP' in iface[0]['flags'])
-    local = [a for a in iface[0]['addr_info'] if a.get('family') == 'inet' and a.get('scope') == 'global']
-    require(len(local) == 1)
-    local_ip = local[0]['local']
-    subnet = ipaddress.IPv4Interface(f"{local_ip}/{local[0]['prefixlen']}").network
-    for ip in (*addresses, gateway_ip):
-        require(ipaddress.IPv4Address(ip) in subnet and ipaddress.IPv4Address(ip) not in
-                (subnet.network_address, subnet.broadcast_address))
-    routes = bounded_read('/proc/net/route', 65536).decode('ascii').splitlines()[1:]
-    defaults = [r.split() for r in routes if r.split()[1] == '00000000' and int(r.split()[3], 16) & 1]
-    require(len(defaults) == 1 and defaults[0][0] == interface and int(defaults[0][3],16) & 2)
-    require(socket.inet_ntoa(bytes.fromhex(defaults[0][2])[::-1]) == gateway_ip)
-    # Cache only pins the gateway identity; it never counts as a live control.
-    arps = bounded_read('/proc/net/arp', 65536).decode('ascii').splitlines()[1:]
-    gateway = [r.split() for r in arps if r.split()[0] == gateway_ip and r.split()[-1] == interface]
-    require(len(gateway) == 1 and int(gateway[0][2],16) & 2)
-    control = Binding(gateway_ip, gateway[0][3].lower(), None)
-    # Use the accepted PE-4 age/schema and PE-5 strong-attachment validation
-    # for the actual runtime inventory, in addition to unique fresh DHCP ownership.
-    from .home_assistant_association import validate_inventory, Failure
-    from .service_association import _owners, _owner_reason
-    raw = bounded_read(inventory_path, 16777216)
-    instant = datetime.now(timezone.utc)
+@contextmanager
+def snapshot_stage(code):
+    """Expose fixed diagnostic stages without private paths, values or exception text."""
     try:
-        validate_inventory(raw, instant)
-    except Failure:
-        require(False, 'INVENTORY_UNQUALIFIED')
-    inventory = strict_json(raw, limit=16777216, depth=32)
-    updated = datetime.fromisoformat(inventory['updated'].replace('Z','+00:00'))
-    require(updated.tzinfo is not None and updated <= instant)
-    owners, macs = _owners(inventory['devices'])
-    leases = bounded_read(lease_path, 1048576).decode('utf-8', 'strict')
-    targets = resolve_targets(inventory, leases, addresses, time.time())
-    require(all(_owner_reason(b.key, owners, macs) is None for b in targets))
-    boot = uuid.UUID(bounded_read('/proc/sys/kernel/random/boot_id', 128).decode('ascii').strip()).hex
-    return Snapshot(boot, interface, local_ip, iface[0]['address'].lower(), control, targets)
+        yield
+    except PolicyError as error:
+        if error.code != 'VALIDATION_FAILED':
+            raise
+        raise PolicyError(code) from None
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, subprocess.SubprocessError):
+        raise PolicyError(code) from None
+
+
+def read_snapshot(inventory_path, lease_path, addresses, interface, gateway_ip):
+    with snapshot_stage('INTERFACE_UNQUALIFIED'):
+        require(re.fullmatch(r'[A-Za-z0-9_-]{1,15}', interface) is not None)
+        ip_bytes(gateway_ip)
+        # IPv4-filtered iproute2 JSON can omit link-layer fields. Obtain the
+        # actual MAC independently from sysfs; never infer it from an IP.
+        result = subprocess.run(['/usr/sbin/ip', '-j', '-4', 'address', 'show', 'dev', interface],
+                                capture_output=True, timeout=1, check=True)
+        iface = json.loads(result.stdout)
+        require(type(iface) is list and len(iface) == 1 and 'UP' in iface[0]['flags'] and 'LOWER_UP' in iface[0]['flags'])
+        require(iface[0].get('ifname', interface) == interface)
+        local = [a for a in iface[0]['addr_info'] if a.get('family') == 'inet' and a.get('scope') == 'global']
+        require(len(local) == 1)
+        local_ip = local[0]['local']
+        local_mac = bounded_read('/sys/class/net/'+interface+'/address', 128).decode('ascii').strip().lower()
+        mac_bytes(local_mac)
+        if 'address' in iface[0]:
+            require(type(iface[0]['address']) is str and iface[0]['address'].lower() == local_mac,
+                    'INTERFACE_MAC_CONFLICT')
+        subnet = ipaddress.IPv4Interface(f"{local_ip}/{local[0]['prefixlen']}").network
+        for ip in (*addresses, gateway_ip):
+            require(ipaddress.IPv4Address(ip) in subnet and ipaddress.IPv4Address(ip) not in
+                    (subnet.network_address, subnet.broadcast_address))
+    with snapshot_stage('ROUTE_UNQUALIFIED'):
+        routes = bounded_read('/proc/net/route', 65536).decode('ascii').splitlines()[1:]
+        defaults = [r.split() for r in routes if r.split()[1] == '00000000' and int(r.split()[3], 16) & 1]
+        require(len(defaults) == 1 and defaults[0][0] == interface and int(defaults[0][3],16) & 2)
+        require(socket.inet_ntoa(bytes.fromhex(defaults[0][2])[::-1]) == gateway_ip)
+    with snapshot_stage('GATEWAY_IDENTITY_UNQUALIFIED'):
+        # Cache only pins the gateway identity; it never counts as a live control.
+        arps = bounded_read('/proc/net/arp', 65536).decode('ascii').splitlines()[1:]
+        gateway = [r.split() for r in arps if r.split()[0] == gateway_ip and r.split()[-1] == interface]
+        require(len(gateway) == 1 and int(gateway[0][2],16) & 2)
+        control = Binding(gateway_ip, gateway[0][3].lower(), None)
+    with snapshot_stage('INVENTORY_UNQUALIFIED'):
+        # Reuse accepted PE-4 age/schema and PE-5 strong-attachment validation.
+        from .home_assistant_association import validate_inventory, Failure
+        from .service_association import _owners, _owner_reason
+        raw = bounded_read(inventory_path, 16777216)
+        instant = datetime.now(timezone.utc)
+        try:
+            validate_inventory(raw, instant)
+        except Failure:
+            require(False, 'INVENTORY_UNQUALIFIED')
+        inventory = strict_json(raw, limit=16777216, depth=32)
+        updated = datetime.fromisoformat(inventory['updated'].replace('Z','+00:00'))
+        require(updated.tzinfo is not None and updated <= instant)
+        owners, macs = _owners(inventory['devices'])
+    with snapshot_stage('DHCP_BINDING_UNQUALIFIED'):
+        leases = bounded_read(lease_path, 1048576).decode('utf-8', 'strict')
+        targets = resolve_targets(inventory, leases, addresses, time.time())
+        require(all(_owner_reason(b.key, owners, macs) is None for b in targets))
+    with snapshot_stage('BOOT_UNQUALIFIED'):
+        boot = uuid.UUID(bounded_read('/proc/sys/kernel/random/boot_id', 128).decode('ascii').strip()).hex
+    with snapshot_stage('SNAPSHOT_IDENTITY_UNQUALIFIED'):
+        return Snapshot(boot, interface, local_ip, local_mac, control, targets)
 
 
 def checksum(data):
@@ -294,8 +321,9 @@ def assessment(initial, snapshot, epoch, *, probe_fn=probe, clock=lambda: dateti
     records = {}
     previous_finish = start
     failure = None
+    diagnostic = None
     try:
-        require(snapshot() == initial)
+        require(snapshot() == initial, 'BINDING_CHANGED')
         for binding in (initial.gateway, *initial.targets):
             for method in ('ARP', 'ICMP'):
                 require(monotonic() + PER_REQUEST <= deadline)
@@ -306,13 +334,15 @@ def assessment(initial, snapshot, epoch, *, probe_fn=probe, clock=lambda: dateti
                 require((closed-opened).total_seconds() <= PER_REQUEST+1)
                 previous_finish = closed
                 records[(binding.ip, method)] = row
-        require(snapshot() == initial)
-    except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError):
+        require(snapshot() == initial, 'BINDING_CHANGED')
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as error:
         failure = 'COLLECTION_FAILED_OR_BINDING_CHANGED'
+        diagnostic = error.code if isinstance(error, PolicyError) else type(error).__name__
     collected = clock()
     elapsed = monotonic()-tick
     if elapsed > ROUND_LIMIT or elapsed < 0 or abs((collected-start).total_seconds()-elapsed) > 1:
         failure = 'CLOCK_OR_DEADLINE'
+        diagnostic = 'CLOCK_OR_DEADLINE'
     if collected < start or collected < previous_finish:
         # Do not manufacture a valid timestamp after clock reversal.
         raise ValueError('CLOCK_REVERSED')
@@ -352,4 +382,5 @@ def assessment(initial, snapshot, epoch, *, probe_fn=probe, clock=lambda: dateti
             scope='DEVICE', authority_ref=authority, valid_until=time_text(start+timedelta(seconds=90)),
             reason_code=reason, source_sha256=source_sha)))
     return profile, output, dict(completed_requests=len(records), duration_seconds=round(elapsed,3),
+                                diagnostic=diagnostic,
                                 gateway=statuses(initial.gateway), target_methods=[statuses(b) for b in initial.targets])

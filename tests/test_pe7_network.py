@@ -1,5 +1,9 @@
 """Phase 7B.1 source fixtures: no live network, privileges or production state."""
 import copy
+import contextlib
+import importlib.util
+import io
+from types import SimpleNamespace
 from datetime import datetime, timedelta, timezone
 import hashlib
 import struct
@@ -172,17 +176,77 @@ class NetworkQualification(unittest.TestCase):
             '/proc/net/route':b'Iface Destination Gateway Flags\n test0 00000000 010200C0 0003\n',
             '/proc/net/arp':f'IP address HW type Flags HW address Mask Device\n{G.ip} 0x1 0x2 {G.mac} * test0\n'.encode(),
             '/proc/sys/kernel/random/boot_id':str(uuid.UUID(S.boot)).encode(),
+            '/sys/class/net/test0/address':(S.local_mac+'\n').encode(),
             'inventory':canonical(inventory),
             'leases':'\n'.join(f'0 {x.mac} {x.ip} * *' for x in (A,B)).encode()}
-        iface=[dict(flags=['UP','LOWER_UP'],address=S.local_mac,
+        iface=[dict(ifname='test0',flags=['UP','LOWER_UP'],
                     addr_info=[dict(family='inet',scope='global',local=S.local_ip,prefixlen=24)])]
         with patch.object(n,'bounded_read',side_effect=lambda path,limit:inputs[path]), \
-             patch.object(n.subprocess,'run',return_value=Mock(stdout=json.dumps(iface))):
+             patch.object(n.subprocess,'run',side_effect=lambda *a, **kw:Mock(stdout=json.dumps(iface))):
+            # Regression: ip -j -4 address does not necessarily include address.
             self.assertEqual(n.read_snapshot('inventory','leases',(A.ip,B.ip),'test0',G.ip),S)
+            iface[0]['address']=S.local_mac
+            self.assertEqual(n.read_snapshot('inventory','leases',(A.ip,B.ip),'test0',G.ip),S)
+            iface[0]['address']=B.mac
+            with self.assertRaisesRegex(ValueError,'INTERFACE_MAC_CONFLICT'):
+                n.read_snapshot('inventory','leases',(A.ip,B.ip),'test0',G.ip)
+            del iface[0]['address']
+            mac_raw=inputs.pop('/sys/class/net/test0/address')
+            with self.assertRaisesRegex(ValueError,'INTERFACE_UNQUALIFIED'):
+                n.read_snapshot('inventory','leases',(A.ip,B.ip),'test0',G.ip)
+            inputs['/sys/class/net/test0/address']=mac_raw
             inventory['updated']=time_text(now-timedelta(seconds=5401))
             inputs['inventory']=canonical(inventory)
             with self.assertRaises(ValueError):
                 n.read_snapshot('inventory','leases',(A.ip,B.ip),'test0',G.ip)
+
+    def test_snapshot_failure_receipt_is_diagnostic_and_fail_closed(self):
+        probe=Mock()
+        profile, rows, metrics=n.assessment(
+            S, Mock(side_effect=n.PolicyError('GATEWAY_IDENTITY_UNQUALIFIED')), EPOCH,
+            probe_fn=probe,clock=lambda:START,monotonic=lambda:0)
+        probe.assert_not_called()
+        self.assertEqual(metrics['completed_requests'],0)
+        self.assertEqual(metrics['diagnostic'],'GATEWAY_IDENTITY_UNQUALIFIED')
+        self.assertTrue(all(r['evidence_kind']=='UNKNOWN' for r in rows))
+
+    def test_operator_runner_full_controlled_sequence(self):
+        script=Path(__file__).resolve().parents[1]/'pi4/bin/hioc-qualify-targeted-network.py'
+        spec=importlib.util.spec_from_file_location('hioc_finite_runner_test',script)
+        runner=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runner)
+        tick=[0]
+        methods=iter([('REPLY','REPLY'),('NO_REPLY','NO_REPLY'),
+                      ('NO_REPLY','NO_REPLY'),('NO_REPLY','NO_REPLY'),
+                      ('REPLY','REPLY'),('REPLY','REPLY')])
+        def sleep(seconds):
+            tick[0]+=seconds
+        def collect(*args):
+            result=run(int(tick[0]),a=next(methods))
+            tick[0]+=18
+            return result
+        def operator(_prompt):
+            sleep(20)
+            return ''
+        fake_time=SimpleNamespace(monotonic=lambda:tick[0],sleep=sleep)
+        fake_datetime=Mock()
+        fake_datetime.now.side_effect=lambda *_:START+timedelta(seconds=tick[0])
+        args=SimpleNamespace(target=A.ip,peer=B.ip,inventory='unused',leases='unused',
+                             interface=S.interface,gateway=G.ip,target_mac=A.mac,controlled=True)
+        out=io.StringIO()
+        with patch.object(runner,'read_snapshot',return_value=S), \
+             patch.object(runner,'assessment',side_effect=collect) as assessed, \
+             patch.object(runner,'time',fake_time), patch.object(runner,'datetime',fake_datetime), \
+             patch.object(runner.signal,'alarm'), patch('builtins.input',side_effect=operator) as prompts, \
+             contextlib.redirect_stdout(out):
+            runner.run(args)
+        self.assertEqual(assessed.call_count,6)
+        self.assertEqual(prompts.call_count,2)
+        receipts=[json.loads(line) for line in out.getvalue().splitlines() if line.startswith('{')]
+        self.assertEqual([r['states'][0] for r in receipts[1:-1]],
+                         ['AVAILABLE','DEGRADED','DEGRADED','OFFLINE','RECOVERING','AVAILABLE'])
+        self.assertEqual(receipts[-1]['result'],'NATIVE_CANDIDATE_PASS')
+        self.assertFalse(receipts[-1]['production_mutated'])
 
     def test_actual_observation_store_rejects_stale_overwrite(self):
         from hioc.availability_observation import ObservationStore

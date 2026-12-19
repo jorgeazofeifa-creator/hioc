@@ -6429,7 +6429,7 @@ canonical identities and direct local Wi-Fi/PI3 Pi-hole DHCP bindings. The owner
 accepted source-specific OFFLINE semantics (qualified sustained network
 unavailability, not proof of electrical failure). The finite PI3 candidate
 producer, existing-pipeline guards and evaluator validation are implemented;
-52 focused repository tests passed. Native qualification, exact numeric profile
+54 focused repository tests passed after the corrected interface reader. Native qualification, exact numeric profile
 acceptance and independent closure remain pending. Earlier HA natural-session
 evidence remains historical and does not confer heartbeat authority.
 [Current source decision and implementation](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md).
@@ -10439,8 +10439,9 @@ The active development checkpoint is Phase7B.1, IN_PROGRESS. The owner-approved
 source definition, selected confirmed identities and bounded candidate profile
 are recorded in [the source authority decision](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md).
 The PI3 finite ARP/ICMP producer, normalization, existing signed ingestion and
-atomic snapshot ordering guards are implemented and 52 focused repository tests
-passed. Proceed to the operator-only finite native acceptance, then explicit
+atomic snapshot ordering guards are implemented and 54 focused repository tests
+passed. The first native attempt stopped before baseline with a setup KeyError;
+the interface-reader compatibility correction is repository-validated. Proceed to the operator-only finite native acceptance, then explicit
 profile/mapping acceptance and independent closure. No Orbi login or broad
 network discovery is required. Actual production actions remain operator-only
 with their required scope/authorization.
