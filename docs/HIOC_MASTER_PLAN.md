@@ -2582,7 +2582,7 @@ Phase7B.2 Availability and Intelligence retaining separate PE-7.4/5/6 -> PE-8/9/
 and the explicit post-PE-7.6 retention-policy insertion; Phase7B.3 Broader Safe Active
 Discovery. [Entry/exit and preserved scope](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md#approved-structure-and-publication-gate).
 The original broader-discovery text below is preserved under Phase7B.3, not replaced
-by targeted monitoring. Phase7B.1 is COMPLETE/PASS within its finite source-qualification boundary. Phase7B.2 / PE-7.4 is the next separately authorized checkpoint; Phase7B.2 and Phase7B.3 implementation/operation are not started or authorized by this closure.
+by targeted monitoring. Phase7B.1 is COMPLETE/PASS within its finite source-qualification boundary. Phase7B.2 / PE-7.4 is IN_PROGRESS: exact disabled source delivery verified, bounded trust/profile preparation is next. Phase7B.3 stays planned; no recurring activation or broader discovery is authorized.
 
 ### Phase 7B - Safe Active Discovery
 
@@ -6401,6 +6401,13 @@ is a permanent Working Agreement completion requirement.
 
 # Implementation Status
 
+### CURRENT — Phase 7B.2 / PE-7.4, 2026-12-19
+
+IN_PROGRESS; the authorized seven-file disabled runtime delivery and independent
+PI3 read-only verification passed. See [Next Planned Task](#next-planned-task)
+for the exact receipt, next gated scope and remaining acceptance obligations.
+No migration, live/recurring monitoring or functional acceptance claimed.
+
 ### 2026-12-18: Phase 7B.1 finite source-gate evidence (historical capture before owner decision)
 
 Operator-supplied bounded qualification establishes positive identity-bound ARP network presence for the selected Wyze and Tuya assets, with both canonical inventory bindings confirmed. Negative DEVICE authority, shared Wi-Fi failure discrimination and evidence-supported cadence/freshness profiles remain unqualified. Partial GO for positive evidence only; NO-GO for authoritative offline detection and implementation requiring the unresolved authority. Phase 7B.1 and PE-7 remain open; no recurring activation or successor gate authorized. See [source-gate evidence](PE7_PHASE7B1_SOURCE_GATE_EVIDENCE.md); the subsequent approved semantic decision and candidate implementation are recorded in [the current source decision](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md). Overnight infrastructure acceptance passed for continuity and scheduled local/off-host backup integrity and rotation; actual query purge and restore remain unverified. No new phase or roadmap expansion.
@@ -8962,7 +8969,7 @@ Tracked by Git history. Do not update this document solely to record documentati
 Phase 7A - Passive Living Inventory: COMPLETE — accepted passive foundation with
 explicit mandatory transfers, formally closed through verified governance publication.
 PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS.
-Phase7B.1 Targeted Known-Asset Observation is COMPLETE/PASS — bounded source qualification and owner-accepted profile/mapping. Next checkpoint: Phase7B.2 / PE-7.4, pending separate authorization.
+Phase7B.1 Targeted Known-Asset Observation is COMPLETE/PASS — bounded source qualification and owner-accepted profile/mapping. Current checkpoint: Phase7B.2 / PE-7.4 IN_PROGRESS; disabled source delivery verified, next bounded trust/profile preparation requires separate specific authorization.
 PHASE7B1_STATUS=COMPLETE/PASS.
 PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authorized.
 
@@ -8981,7 +8988,7 @@ PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authoriz
 | Initial Living Inventory | ✅ Complete |
 | Phase 7A - Passive Living Inventory | COMPLETE — passive foundation with explicit mandatory transfers; verified formal publication closure |
 | Phase 7B.1 - Targeted Known-Asset Observation | COMPLETE/PASS — qualified bounded source, native evidence and owner-approved profile/mapping; no recurring activation |
-| Phase 7B.2 - Availability and Intelligence | NEXT CHECKPOINT: PE-7.4 bounded functional acceptance, NOT_AUTHORIZED; PE-7.5/6 then PE-8/9/10 with approved retention placement |
+| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 disabled source delivery verified; bounded trust/profile and P acceptance remain; PE-7.5/6 then PE-8/9/10 with approved retention placement |
 | Phase 7B.3 - Broader Safe Active Discovery | PLANNED; original broad scope and safeguards preserved |
 | DHCP Service Health & Capacity Monitoring | ⏳ Planned |
 
@@ -10436,7 +10443,25 @@ revalidation and RECORDED evidence limitation. See [durable reconciliation closu
 
 ## Next Planned Task
 
-### CURRENT — Phase 7B.1 Targeted Known-Asset Observation closure and Phase 7B.2 / PE-7.4 handoff
+### CURRENT — Phase 7B.2 / PE-7.4 disabled source delivery, 2026-12-19
+
+PE-7.4 is IN_PROGRESS for the owner-authorized bounded engineering and seven-file
+disabled delivery only. PI3 operator-supplied delivery and independent read-only
+verification both report DELIVERED_DISABLED, 7 installed, 0 restored, no pending
+journal, payload `57b4819c0982f3e7508e0f48cc94e584120d73f5`, journal SHA-256
+`b0547f4f537f7119247fd531c9c108d8cf1ff4bc22b84e202ac7e248aae1f3b4`.
+The next concrete gated action is disabled trust/profile preparation for the exact
+Phase7B.1 cohort, reusing the accepted PE-7.3 offline CA and a separate PI3 source
+identity. No more Orbi or repeated controlled source qualification. The
+[existing engineering readiness worksheet](HIOC_ENGINEERING_READINESS_WORKSHEETS.md#native-disabled-delivery-receipt-and-next-bounded-trust-preparation--2026-12-19)
+holds the actual receipt and scope. This does not authorize migration, UI writes,
+evaluation, live adapter/source runs, HA observation trust or recurring activation.
+After disabled trust verification, the remaining original P-matrix and independent
+bounded acceptance require separately scoped execution. PE-7.5 and PE-7.6 retain
+their order, then retention-policy checkpoint and PE-8/9/10. No earlier closure
+is reopened. AUTOMATIC_RETRY=DISABLED.
+
+### Historical — Phase 7B.1 Targeted Known-Asset Observation closure and Phase 7B.2 / PE-7.4 handoff
 
 Phase7B.1 is COMPLETE/PASS within the finite target-source qualification boundary,
 effective on verified closure publication. The owner separately accepted the source-specific
@@ -10484,7 +10509,7 @@ checkpoints. It does not replace or reorder the next task, reopen PE-7.3, author
 PE-7.4, retry production or claim complete functional recovery from accessibility.
 This documentation candidate awaits review and separate publication authorization.
 
-### CURRENT next checkpoint: PE-7.4 — bounded functional acceptance
+### Historical next checkpoint description: PE-7.4 — bounded functional acceptance
 
 PE-7.3 is COMPLETE/PASS. The existing contract's next checkpoint is PE-7.4:
 separate bounded migration/operator edits/evaluation on approved Assets and numeric
