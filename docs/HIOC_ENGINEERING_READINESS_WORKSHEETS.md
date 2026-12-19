@@ -378,6 +378,84 @@ capability check and separate execution authorization. Existing operator ACL
 is preserved and disabled here; future finite activation must create an exact
 cohort ACL, not enable the old full-population grant.
 
+### Native trust receipt and bounded migration/functional preparation — 2026-12-19
+
+At tooling commit `e28fb26befbd43c232135a1c3b2713c4f429bc35`, operator-supplied
+PI3 readiness returned READY_DISABLED_TARGETED_TRUST (two profiles, exact approved
+mapping, UID1000 leases readable, setpriv available) and READY_EXISTING_CA_CUSTODY.
+After explicit approval, SOURCE_REQUEST_PREPARED_DISABLED with request digest
+`228edaf03b98582ae465374ec42ee9158eb7cc529e1d8d03b69a22b2a124328a`.
+Both provisioning and independent read-only verification returned
+TARGETED_TRUST_PREPARED_DISABLED with identical hashes:
+
+- Backend disabled configuration: `2ef34c3ba82f4434362b08e9e46aa8d5ceac627b159ff6373ac9ed0ea5908347`.
+- Source disabled configuration: `93c0cd95f37bb9f7bb812941d03253ddeba9c14a8ea786ef8334e41c530da5ce`.
+- Public certificate chain: `7e71179c82dd400bdceb36fa09b30aa0ee622324cb7f33aed83946ed7aa1c1e0`.
+- Mapping: `2cb41980d20af5ba33daf9104d8b31bf4f418e34ec9b525a7886844ad99a411e`.
+
+CA reuse and operator trust preservation true; HA observation trust, asset migration,
+production and recurring activation false. Source checkout clean at the accepted
+main. No further issuance is needed. This supersedes the previous trust-preparation
+pending description without reopening the accepted delivery/source gates.
+
+The next actual PE-7.4 operation is one separately approved empty Asset store
+migration and finite-session preparation (`tools/pe74_bounded_prepare.py`). Reuse
+the native PolicyService.migrate and EngineState initialization methods (actual
+schema, backup, durability witness, owner/lock/mode, engine verification), exact
+two approved profile bindings, original disabled trust hashes and delivery receipt.
+No Asset is created implicitly: actual Create Asset and operator saves are later
+P-matrix UI actions. Retain original schema-1.0 Asset bytes, optional original
+status/transaction marker, and all old disabled trust. Prepare three private
+finite-session configurations with the original accepted operator identity but
+only the exact two cohort IDs for its existing operations, explicit local source
+grant, no HA observation grant yet, and notifications disabled. Do not install the
+operative engine configuration or start any process. A separate finite session
+requires exact authorization. The optional read-only capability check opens and
+closes an unbound AF_PACKET socket as UID1000 with only CAP_NET_RAW and no new
+privileges; no packets are sent/received and no persistent permission changes.
+
+Exact permitted writes after approval: the legacy Asset writer's
+`state/inventory/assets.json`, `assets_status.json`,
+`assets_transaction_status.json`, one original-byte backup under
+`backups/assets` (create its existing-design parent only if absent), existing
+two Asset/incident lock files (same UID1000 inode; existing mode 0600 or 0644 may
+be tightened to 0600 by the accepted lock owner, or created as 0600), initialized
+`state/incidents/pe7.json` and private empty `state/incidents/pe7/`, existing parent
+directory metadata only as attributable to those exact writes, private
+`backend.bounded.json`, `source.bounded.json`, `engine.bounded.json` in the already
+prepared targeted-source directory, and private `bounded-preparation/` evidence
+there. Existing transaction temp files from the accepted atomic writers are not
+additional persistent output. No legacy Incident/MQTT/public inventory/HA/scheduler
+write, no evaluation, probing, notification, listener, recurring activation.
+Operator must exclude concurrent manual PE7/Asset writers and other deliveries;
+no stoppage of independent legacy scheduled work. No automatic retry or rollback.
+
+C21 evidence uses the exact accepted PE-6 protected metadata/capture primitives,
+SHA-256 `a71842ce745590e3dac11ca0b0e60367f6c40d1d89b89b0b30518bb0a12d8c61` and
+`7155d0f490ebffdc4c94cf2974bda7b9ae4a3e01cb94c3571ae01921a6bb9c4d`.
+The eight-category capture includes all verified PE7 runtime/dependency bytes,
+private configuration metadata, existing producer state and historical journal
+metadata, root, locks, system schedule and user crontab. A PE6-specific classifier
+prohibition is not inherited; schedule bytes are captured with bounded, no-follow
+same-observation fingerprints. Before/after private captures are retained in
+bounded complete parts; exact own outputs and permitted security metadata changes
+are adjudicated; all other differences halt for review (including independent
+producer changes, with no blanket exemption). The evidence directory is explicitly
+excluded from self-observation. Separate read-only verification recomputes capture
+hashes/differences and actual output integrity. This operation's endpoint evidence
+cannot replace the later full P matrix or independent acceptance.
+
+Engineering qualification: 88/88 affected tests PASS under POSIX private fixture
+umask 077 (the existing Windows-oriented Asset fixture initially used default
+0644 on this Linux host; no product or historical test modification was needed).
+Includes the prior 72 tests, existing 11 Asset tests and five new tests: exact
+operator scope/non-expansion, protected difference and existing-object refusal,
+complete multipart capture retention, and a real isolated empty-store migration,
+backup, durability witness and engine initialization with no operative config/
+observations. Native migration, capability check, actual installed UI/HA
+observation, functional P evaluation and approved notification effects remain
+unexecuted at this engineering checkpoint.
+
 ## 3. PE-8 functional-impact interface proposal
 
 PROPOSED ONLY; no runtime schema, source permission, relationship type, endpoint,
