@@ -1,3 +1,7 @@
+## 2026-12-24 Phase 7B.2 stopped v2 operator session evidence (Costa Rica reporting date)
+
+- Owner-supplied PI3/PI5 outputs: native actual activation confirmed; UI selector defect prevented creation. PI3 stopped listener, zero Assets, unchanged revision/hash; PI5 exact original configuration restored, HIOC services absent and all 86 baseline-available Tuya entities recovered. Nine fresh protected-state differences and prior P gap remain open. Proceed only with separately authorized disabled editor replacement, bound to actual retained HA receipt and exact payload. No activation, closure or further phase movement.
+
 ## 2026-12-23 Phase 7B.2 Asset editor interaction correction candidate (Costa Rica)
 
 - Operator reported dropdown immediately closes and overflows the HIOC Asset policy card. Preserve selector DOM during unrelated HA updates, defer actual option changes during focus, add themed width-contained search and explicit safe device switching. Five DOM fixture tests and three delivery guard unit tests pass; actual HA/browser proof and v2 closure receipts pending. Prepared exact single-file disabled JavaScript delivery with backup and HTTP byte verification, no HA restart or activation. No production mutation or acceptance inferred; PE-7.4 remains in progress.
