@@ -1,3 +1,7 @@
+## 2026-12-24 Phase 7B.2 long operator windows separate from evidence freshness
+
+- Native explicit HA restoration verified; PI3 v2 completed fresh baseline but timed out before first save, zero policy changes, updated engine/observation hashes, both test events pending; exact receipt/captures retained. V4 verifies retained baseline and both HA restoration proofs, allows 30 minutes per human action, fresh positive samples after steps 1 and 10 before application, three rounds/18 requests max; separate freshness-at-commit and evaluation evidence. Five focused fixtures PASS. Native transition acceptance pending.
+
 ## 2026-12-24 Phase 7B.2 interrupted HA restoration recovery-aware continuation
 
 - Owner-supplied native HA receipt identifies KeyboardInterrupt during planned restoration; no configured baseline restoration or disabled operator state confirmed. PI5 v2 stopped pre-mutation. Original pinned v1 explicit recovery path instructed, result pending. V3 independently accepts only successful native recovery receipt and original intent; optionally admits a second zero-step idle timeout only with exact baseline, captured differences and absence of prior gates. Four focused isolated tests PASS. No native recovery or transition acceptance inferred.
