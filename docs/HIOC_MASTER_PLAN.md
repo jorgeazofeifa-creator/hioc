@@ -8988,7 +8988,7 @@ PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authoriz
 | Initial Living Inventory | ✅ Complete |
 | Phase 7A - Passive Living Inventory | COMPLETE — passive foundation with explicit mandatory transfers; verified formal publication closure |
 | Phase 7B.1 - Targeted Known-Asset Observation | COMPLETE/PASS — qualified bounded source, native evidence and owner-approved profile/mapping; no recurring activation |
-| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 primary preparation independently verified; protection disposition, bounded actual UI and P acceptance remain; PE-7.5/6 then PE-8/9/10 with approved retention placement |
+| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 preparation/readiness verified; first finite actual HA operator UI/explicit Asset creates prepared, P acceptance remains; PE-7.5/6 then PE-8/9/10 with approved retention placement |
 | Phase 7B.3 - Broader Safe Active Discovery | PLANNED; original broad scope and safeguards preserved |
 | DHCP Service Health & Capacity Monitoring | ⏳ Planned |
 
@@ -10443,44 +10443,46 @@ revalidation and RECORDED evidence limitation. See [durable reconciliation closu
 
 ## Next Planned Task
 
-### CURRENT — Phase 7B.2 / PE-7.4 primary preparation independently verified; bounded UI readiness — 2026-12-23
+### CURRENT — Phase 7B.2 / PE-7.4 finite actual operator UI session — 2026-12-23
 
-Phase 7B.1 remains COMPLETE/PASS within the qualified finite source scope.
-Verified PI3 disabled delivery, dedicated source trust and CAP_NET_RAW capability
-are retained. The empty Asset schema-2.0 revision-1 migration, exact original
-backup/durability pair, empty incident engine and three bounded configurations
-were independently verified by the operator-supplied PI3 result
-PRIMARY_PREPARATION_READ_ONLY_PASS at `ce07505f0b9af3b0aa2a83dd27a647d806c13134`.
-No additional migration, engine initialization, certificate issuance, or
-preparation verification rerun is needed.
+Phase 7B.1 remains COMPLETE/PASS in its authorized qualification scope.
+The independent primary preparation PASS is retained: disabled delivery and
+trust, migrated empty schema-2.0 revision-1 store/durability/backup, initialized
+engine and three finite configuration files. Do not rerun any of those steps.
 
-Fresh protection evidence: the three files are the exact History Engine output
-paths, correct writer source SHA, captured crontab match, unchanged safe file
-identities and ordered timestamps in the interval. Forecast and statistics
-were written at 14:35:12.470390056 UTC, status at 14:35:12.474390060 UTC;
-prior writes at 14:30:11.638094054 UTC. The journal did not corroborate an exact
-native launch; this is supportive evidence, not proof of exclusive writer or an
-independent protected PASS. Three fresh differences and 25 historical elapsed
-differences remain unadjudicated. Original migration interval still
-NOT_RETAINED_NO_RETROACTIVE_PASS. Keep the original STOP and C21/C23/C24
-evidence limitation; no remigration, historical capture fabrication or
-publication of final PE-7.4 acceptance. See
-[readiness and remaining disposition](HIOC_ENGINEERING_READINESS_WORKSHEETS.md#independent-primary-preparation-pass-bounded-ui-readiness--2026-12-23).
+Native read-only readiness at `7927616b17d811d48148a88cfe037ced21a4d2d7`:
+PI3 TWO_CONSECUTIVE_RETAINED_HISTORY_SAMPLES_CORROBORATED, paired network/host
+timestamps 14:30:01 and 14:35:02 UTC on 2026-12-19. This supports the exact
+History Engine write timing, not a native launch journal or exclusive writer
+proof; three fresh and 25 historical differences remain unadjudicated and
+the original migration interval remains unavailable. Stop further historical
+log chasing; explicit C21/C23/C24 disposition is still required before final
+acceptance. PI5 HA_BOUNDED_UI_ACTIVATION_BASELINE_OBSERVED: four pinned
+payloads, one card and resource, matching dashboard, local trust verified,
+operator services and integration absent, configuration.yaml exact SHA
+`8354458bbd56ee9e1edea43f926d9825c36423a0b66b9934bc85037fe51501f1`.
+No mutation or recurring activation on either host.
 
-Next: perform the non-mutating current PI5 bounded UI activation baseline
-against the accepted durable package, while obtaining the last targeted PI3
-retained History Engine CSV corroboration if present. No re-run of the original
-review or historical migration. The CSV read is supplementary; its absence
-cannot be repaired by re-executing the original operation and does not stop
-read-only PI5 engineering/readiness. A finite operator session requires separate
-exact authorization covering PI3 listener lifetime, actual HA configuration and
-restart/restore boundary, allowed Asset operations for the two approved
-identities, prospective C21 captures and independent review. No HA observation
-grant, notifications or recurring collection implied by operator UI authority.
-Explicit disposition of outstanding historical P evidence remains mandatory
-before PE-7.4 closure. No production activation or scheduler changes in this
-checkpoint. 101/101 affected engineering tests passed.
-PE-7.5/6, retention and PE-8/9/10 keep their approved order.
+Next exact authorized operation: one foreground PI3 adapter session capped at
+40 minutes, existing operator issuer only, exact two qualified IDs, get/create/
+result/availability_status grants, no update, observation ingress, collector,
+evaluation or notifications. PI5 temporarily appends one operator-only include,
+with original exact-byte backup and durable intent, HA Core check, authorized
+restart, live operator service readback, maximum 15-minute human UI window,
+then restores original bytes and checks/restarts Core and confirms services
+absent. The first native creates are target Expected ON, peer Expected OFF,
+both Infrastructure explicitly OFF/type null. Real HA operator action only;
+no CLI creation or unrelated Asset write. Existing adapter scopes by ID and
+operation; exact field values and each native backup/receipt are independently
+checked after the session. No automated retries or destructive rollback of
+Asset records. The approved user can STOP; a hard interruption may require
+explicit PI5 restoration from retained intent, with no overwrite if external
+configuration drift. No schedule edits, broad discovery, Orbi dependency, HA
+observations or notifications. Prior C21 capture gap preserved; new eight-category
+PI3 captures and exact changed objects retained for independent disposition.
+See [finite operator UI session](HIOC_ENGINEERING_READINESS_WORKSHEETS.md#finite-actual-operator-ui-session--2026-12-23).
+106/106 affected engineering tests passed; actual session remains unexecuted.
+PE-7.5/6, retention and PE-8/9/10 retain their approved order.
 
 ### Historical — Phase 7B.1 Targeted Known-Asset Observation closure and Phase 7B.2 / PE-7.4 handoff
 

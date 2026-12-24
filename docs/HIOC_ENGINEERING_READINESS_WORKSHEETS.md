@@ -627,6 +627,75 @@ exception. Preserve the historical evidence gap for explicit independent
 disposition prior to closure. No recurring activation. Engineering: 101/101
 affected tests passed.
 
+### Finite actual operator UI session — 2026-12-23
+
+Operator-supplied native readiness at `7927616b17d811d48148a88cfe037ced21a4d2d7`:
+PI3 TWO_CONSECUTIVE_RETAINED_HISTORY_SAMPLES_CORROBORATED; paired network/host
+samples 2026-12-19T14:30:01+00:00 and 14:35:02+00:00, no errors, native launch
+journal still not corroborated, exclusive_writer_proven=false and original
+migration capture insufficient. Supporting evidence complete within the bounded
+read scope; not retrospective C21 PASS. No further historical replay or log
+chasing. PI5 HA_BOUNDED_UI_ACTIVATION_BASELINE_OBSERVED: four installed payloads,
+one card and resource, Dashboard SHA
+`a9504b3ef9e5c71f97ca1dd29558967a7649e67f0db2e3a629a0b617c68a5568`
+matches delivery, verified local trust, no operator component/services loaded;
+configuration.yaml 1098 bytes, root:root 0644 SHA
+`8354458bbd56ee9e1edea43f926d9825c36423a0b66b9934bc85037fe51501f1`,
+five lexical include lines, zero literal operator mentions. No mutation, no
+restart, no recurring activation, no HA observation grant.
+
+Prepared separately authorized first real operator session:
+`tools/pe74_operator_session.py`, approval string
+PE74_OPERATOR_ONLY_TWO_CREATIONS_APPROVED on each native host. Stock PI3
+adapter, existing prepared operator trust/key, exact two approved fixture asset
+IDs; scope get, create, result, availability_status only. No update or any
+observation trust/endpoint. Independent durable intent, fresh eight-category
+PI3 capture before starting and after closing; foreground stock listener at
+192.168.100.252:18443 under hard 2400-second GNU timeout, no daemon/service
+installation, no cron/fence/legacy process stop. Existing delivery mutex only;
+owner excludes other manual Asset/PE7 work. Existing prepared and migration
+receipt/engine bytes independently checked. No remigration or initialization.
+The only application writes admitted are two explicit human HA Asset creations
+through the real installed UI: Wyze Regleta (target) Expected ON and Office Main
+Light 1 (peer) Expected OFF, both Infrastructure explicitly OFF, type null.
+The UI unchecked/unconfigured distinction matters: set false by toggling ON
+then OFF before saving, not by leaving an unset draft. No update/metadata edits,
+no arbitrary asset, no CLI creation. Persisted record provenance, exact request
+digest, exact native backup chain and durable store revision checked after
+listener closes, including prior receipt retained in the next commit's backup
+if its request TTL elapsed. Create ACL restricts device IDs and route, not
+individual draft field values; wrong fields fail independent primary review
+rather than being silently rewritten. Primary session result is not the full
+P matrix; no inferred source/evaluation/incident/notification evidence.
+
+PI5 exact durable accepted package/trust, four installed files, dashboard and
+disabled service baseline rechecked; mTLS handshake to finite PI3 endpoint
+using existing HA credential only, not a forged user operation. Approval covers
+two HA Core restarts (brief interruptions to automations/UI), exact original
+configuration backup and immutable intent in root-only /data/.hioc-pe74-operator-session-v1,
+one private operator-only include in the accepted HA private namespace,
+atomic replacement only if exact expected bytes/identity, native HA config
+check and restart, service presence readback. No other YAML, Dashboard, trigger,
+integration or trust changes. Up to 900 seconds for the genuine human UI;
+DONE/STOP/timeout initiates planned exact original-byte restoration, validation
+and restart when activation restart was attempted; verify operator absent.
+No overwrite of intervening configuration changes. If hard interruption prevents
+restoration, retained backup/intent plus distinct explicit pi5-restore entry;
+no activation retry; PI3 hard deadline still prevents ongoing backend service.
+Backup evidence and unused private include are retained, not recursively deleted.
+HA service schema may expose update, but PI3 ACL denies it. No HA observation
+or notification grants. Native HA config check is the actual YAML authority.
+
+Prospective C21 captures retain exact changed-object identities and nominate
+own application differences only when independently reviewed; unrelated
+legacy producer differences are never blanket exempted. The existing original
+migration gap and outstanding P rows remain open. 106/106 affected engineering
+tests passed, including real isolated two-create backup/receipt chain with
+negative scope checks, exact config derivation and descriptor/atomic replace
+fixture (fixture owner and ACL seam only; native root/ACL checks are mandatory;
+ACL-unknown refusal tested independently). Actual finite native session is
+unexecuted, separately approved. No PE-7.4 closure inferred.
+
 ## 3. PE-8 functional-impact interface proposal
 
 PROPOSED ONLY; no runtime schema, source permission, relationship type, endpoint,
