@@ -10497,9 +10497,21 @@ but not type or actual isolated setup. Upstream HA source preserves mapping
 subclasses during annotation handling; the installed Core must independently
 reproduce the defect. The branch candidate normalizes only local YAML input
 at the setup boundary, not signed requests, actor checks, service schemas,
-authorization or backend protocol. 114/114 affected engineering tests pass,
+authorization or backend protocol. 114/114 affected engineering tests passed before the first native attempt,
 including differential fixture proving original zero registrations vs corrected
 five; disabled candidate remains zero.
+
+First native differential at `7d1e7150f5afb93691542344800e4a7e67c04db2`
+confirmed loader_mapping_subclass=true in all three cases, but each stopped at
+HA_CONFIG_PROCESSOR (AttributeError) before isolated setup. STOP_NO_FIX_DELIVERY_NATIVE_CAUSE_NOT_PROVEN;
+blocked_side_effect_attempted=false, network_attempted=false, no file change,
+live registration or restart. This establishes the native loader representation,
+not the post-processor or setup outcome. Review of the processor interface
+identified a missing platforms_exists method in the isolated integration fixture;
+the fix candidate itself is unchanged. Correct the fixture to bind config-platform
+absence to the actual installed directory and emit only safe missing-attribute
+metadata on future fixture/API errors. 115/115 affected tests passed; native
+comparison with corrected fixture still required, no automatic retry.
 
 **Next action:** run the exact native differential against the retained include
 and actual Core config-processing pipeline, without creating a real HA

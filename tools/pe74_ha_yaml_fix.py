@@ -157,12 +157,24 @@ class IsolatedHass:
         return fn(*args)
 class Integration:
     domain='hioc_operator'
+    pkg_path='custom_components.hioc_operator'
     documentation='https://github.com/jorgeazofeifa-creator/hioc'
-    def __init__(self,mod):self.mod=mod
+    def __init__(self,mod):
+        self.mod=mod
+        # Verify the native directory really has no custom config validator.
+        # The fixture must never claim absence for an uninspected platform.
+        need(not any(p.name=='config' or p.name.startswith('config.') for p in source.parent.iterdir()))
     async def async_get_component(self):return self.mod
     def get_component(self):return self.mod
-    async def async_get_platform(self,platform):raise ImportError('NO_CONFIG_PLATFORM')
-    def get_platform(self,platform):raise ImportError('NO_CONFIG_PLATFORM')
+    def platforms_exists(self,platforms):
+        need(tuple(platforms)==('config',))
+        return False
+    async def async_get_platform(self,platform):
+        need(platform=='config')
+        raise ModuleNotFoundError('NO_CONFIG_PLATFORM',name=self.pkg_path+'.config')
+    def get_platform(self,platform):
+        need(platform=='config')
+        raise ModuleNotFoundError('NO_CONFIG_PLATFORM',name=self.pkg_path+'.config')
 async def one(raw,name,enabled=True):
     outcome={}
     phase='MODULE_LOAD'
@@ -190,6 +202,13 @@ async def one(raw,name,enabled=True):
         outcome['result']='COMPLETED'
     except Exception as e:
         outcome['result']='FAILED';outcome['exception']=type(e).__name__;outcome['failure_stage']=phase
+        # Attribute names are emitted only for known local fixture/API objects;
+        # never print the exception text or arbitrary attribute values.
+        if isinstance(e,AttributeError):
+            name=getattr(e,'name',None);obj=getattr(e,'obj',None)
+            if type(obj) in (Integration,IsolatedHass,Registrar,types.ModuleType) and isinstance(name,str) and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]{0,63}',name):
+                outcome['missing_fixture_or_api_attribute']=name
+                outcome['attribute_owner_type']=type(obj).__name__
     return outcome
 async def run():
     return {'original':await one(old,'pe74_original'),'candidate':await one(replacement,'pe74_candidate'),

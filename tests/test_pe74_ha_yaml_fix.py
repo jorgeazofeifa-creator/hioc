@@ -1,4 +1,6 @@
 import asyncio
+import ast
+import tempfile
 import copy
 import sys
 import types
@@ -67,6 +69,27 @@ class TestYamlFix(unittest.IsolatedAsyncioTestCase):
         for invalid in ({1:'invalid'}, {'value':object()}, {'value':(1,2)}):
             with self.assertRaises(bridge.BridgeError):bridge.normalize_ha_yaml(invalid)
         with self.assertRaises(bridge.BridgeError):bridge.validate_payload('get',AnnotatedDict(asset_id='dev_1234567890abcdef'))
+    async def test_native_config_platform_fixture_matches_closed_loader_contract(self):
+        # Compile the actual fixture from the embedded native runner, not a duplicate.
+        tree=ast.parse(r.CORE_HELPER)
+        node=next(x for x in tree.body if isinstance(x,ast.ClassDef) and x.name=='Integration')
+        fixture=ast.Module(body=[node],type_ignores=[])
+        with tempfile.TemporaryDirectory() as folder:
+            source=Path(folder)/'__init__.py'
+            source.write_text('fixture')
+            ns={'source':source,'need':lambda ok:None if ok else (_ for _ in ()).throw(ValueError('constraint'))}
+            exec(compile(fixture,'native_fixture','exec'),ns)
+            mod=types.ModuleType('fixture')
+            integration=ns['Integration'](mod)
+            self.assertIs(await integration.async_get_component(),mod)
+            self.assertFalse(integration.platforms_exists(('config',)))
+            with self.assertRaises(ModuleNotFoundError) as caught:
+                await integration.async_get_platform('config')
+            self.assertEqual(caught.exception.name,'custom_components.hioc_operator.config')
+            with self.assertRaises(ValueError):integration.platforms_exists(('unverified',))
+            (source.parent/'config.py').write_text('present')
+            with self.assertRaises(ValueError):ns['Integration'](mod)
+
     def test_delivery_requires_specific_native_defect_and_no_leaked_activation(self):
         def case(enabled,services,count,sub=True):
             return dict(result='COMPLETED',returned_true=True,configured_enabled=enabled,registered_services=services,client_constructions=count,processed_mapping_subclass=sub)

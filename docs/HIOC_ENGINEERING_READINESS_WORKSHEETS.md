@@ -820,6 +820,32 @@ not any future activation. Native comparison and any actual delivery pending.
 Tuya recovery and live UI remain required at the next separately authorized
 finite activation; P matrix and protection reviews still outstanding.
 
+### Native differential harness correction — 2026-12-23
+
+First native comparison at `7d1e7150f5afb93691542344800e4a7e67c04db2`
+returned ISOLATED_NATIVE_SETUP_COMPARISON. Original, corrected enabled and
+corrected disabled each reported loader_mapping_subclass=true, result=FAILED,
+exception=AttributeError, failure_stage=HA_CONFIG_PROCESSOR. All three stopped
+before isolated setup. blocked_side_effect_attempted=false, network_attempted=false,
+production_mutated=false, live_services_registered=false; final STOP_NO_FIX_DELIVERY_NATIVE_CAUSE_NOT_PROVEN,
+automatic_retry=false, restart_attempted=false. No file delivery/authorization
+or transaction occurred. Preserve the first outcome, do not count it as proof
+that corrected HIOC passed or failed. Actual HA loader representation is now
+confirmed.
+
+Review found actual HA config processor expects Integration.platforms_exists
+before probing the optional config platform. The isolated fixture omitted this
+method; add a closed config-only method, verify native integration directory
+has no config module/directory, supply correct pkg_path and ModuleNotFoundError
+name if the processor probes it, and return only safe fixture/API attribute
+names on AttributeError. The product patch and all conditional delivery checks
+are unchanged. 115/115 affected tests passed (additional native fixture
+contract test). Distinct manually executed corrected runner, no automatic
+retry of old run: same native proof threshold and same one-file disabled
+delivery authorization only after native success. No restart, prior
+receipt/evidence preserved; full P acceptance and Tuya recovery verification
+remain required. No scope change or roadmap movement.
+
 ## 3. PE-8 functional-impact interface proposal
 
 PROPOSED ONLY; no runtime schema, source permission, relationship type, endpoint,
