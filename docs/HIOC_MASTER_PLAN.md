@@ -6401,7 +6401,7 @@ is a permanent Working Agreement completion requirement.
 
 # Implementation Status
 
-### CURRENT — Phase 7B.2 / PE-7.4, 2026-12-19
+### Historical — Phase 7B.2 / PE-7.4 disabled delivery and trust, 2026-12-19
 
 IN_PROGRESS; authorized seven-file disabled runtime delivery and dedicated
 source trust/profile preparation both passed independent PI3 read-only verification. See [Next Planned Task](#next-planned-task)
@@ -8988,7 +8988,7 @@ PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authoriz
 | Initial Living Inventory | ✅ Complete |
 | Phase 7A - Passive Living Inventory | COMPLETE — passive foundation with explicit mandatory transfers; verified formal publication closure |
 | Phase 7B.1 - Targeted Known-Asset Observation | COMPLETE/PASS — qualified bounded source, native evidence and owner-approved profile/mapping; no recurring activation |
-| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 preparation/readiness verified; first finite actual HA operator UI/explicit Asset creates prepared, P acceptance remains; PE-7.5/6 then PE-8/9/10 with approved retention placement |
+| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 preparation/readiness verified; first finite HA activation stopped safely, zero creates, native diagnosis next; P acceptance remains; PE-7.5/6 then PE-8/9/10 with approved retention placement |
 | Phase 7B.3 - Broader Safe Active Discovery | PLANNED; original broad scope and safeguards preserved |
 | DHCP Service Health & Capacity Monitoring | ⏳ Planned |
 
@@ -10443,7 +10443,46 @@ revalidation and RECORDED evidence limitation. See [durable reconciliation closu
 
 ## Next Planned Task
 
-### CURRENT — Phase 7B.2 / PE-7.4 finite actual operator UI session — 2026-12-23
+### CURRENT — Phase 7B.2 / PE-7.4 finite operator activation stopped safely — 2026-12-23
+
+Phase 7B.1 remains COMPLETE/PASS within its approved scope. The PE-7.4 disabled
+runtime delivery, dedicated trust, empty schema-2.0 migration, initialized engine,
+three finite configurations and native readiness remain established; do not
+repeat their delivery, migration, preparation or qualification.
+
+The separately approved first finite actual HA operator session at
+`2f1fe0b84818af828670619b2922812478e95666` did not reach the Asset editor.
+PI3 reported FINITE_PI3_OPERATOR_LISTENER_READY, then BOUNDED_CREATION_INCOMPLETE
+after the operator ended the listener: zero Assets, revision 1, zero creation
+receipts, unchanged store SHA
+`a8605d0cd7d4ccb92174ec99aa40bde5f6f69a1439d55ae9f0f173bb231ba6b3`.
+PI5 reported HA_SERVICE_STATE_NOT_CONFIRMED (activation_confirmed=false,
+reason=NOT_STARTED), then HA_SESSION_RESTORED_DISABLED, configuration restored
+to the exact original SHA
+`8354458bbd56ee9e1edea43f926d9825c36423a0b66b9934bc85037fe51501f1`,
+restoration_error=null. The PI3 listener is no longer active. No recurring
+activation, HA observation, notification or update authorization. No UI create
+or evaluation acceptance inferred. Independent PI3 protection review required
+for the 21 reported differences (one session candidate, not adjudicated); the
+original migration C21 gap and all earlier unadjudicated differences remain
+binding.
+
+**Next action:** one PI5 read-only diagnosis against the exact retained
+activation intent/receipt and original configuration, bounded existing startup
+logs, and the actual Core container's installed YAML loader, API imports and
+local TLS client construction. The old runner swallowed individual polling
+exceptions; its timeout alone cannot establish the cause. Report only
+sanitized categories and stage outcomes; no config, key or raw log export.
+No HA restart, no retry of the stopped transaction, no creation or other
+production mutation. Correct the evidenced issue, independently test and
+prepare a distinct finite authorization only when justified. Preserve both
+the failed attempt and earlier receipts; do not waive C21/C23/C24 or the full
+applicable P matrix. See [worksheet outcome and next action](HIOC_ENGINEERING_READINESS_WORKSHEETS.md#finite-operator-session-outcome--2026-12-23).
+110/110 affected engineering tests passed (including diagnostic classification
+and helper compilation); actual Core diagnosis has not yet run. PE-7.4 stays
+IN_PROGRESS / NOT_ACCEPTED. PE-7.5/6, retention and PE-8/9/10 retain approved order.
+
+### Historical — Phase 7B.2 / PE-7.4 first finite actual operator UI session preparation — 2026-12-23
 
 Phase 7B.1 remains COMPLETE/PASS in its authorized qualification scope.
 The independent primary preparation PASS is retained: disabled delivery and
@@ -10481,7 +10520,7 @@ configuration drift. No schedule edits, broad discovery, Orbi dependency, HA
 observations or notifications. Prior C21 capture gap preserved; new eight-category
 PI3 captures and exact changed objects retained for independent disposition.
 See [finite operator UI session](HIOC_ENGINEERING_READINESS_WORKSHEETS.md#finite-actual-operator-ui-session--2026-12-23).
-106/106 affected engineering tests passed; actual session remains unexecuted.
+106/106 affected engineering tests passed at preparation; the later execution outcome is recorded above.
 PE-7.5/6, retention and PE-8/9/10 retain their approved order.
 
 ### Historical — Phase 7B.1 Targeted Known-Asset Observation closure and Phase 7B.2 / PE-7.4 handoff

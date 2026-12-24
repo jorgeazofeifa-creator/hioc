@@ -693,8 +693,54 @@ migration gap and outstanding P rows remain open. 106/106 affected engineering
 tests passed, including real isolated two-create backup/receipt chain with
 negative scope checks, exact config derivation and descriptor/atomic replace
 fixture (fixture owner and ACL seam only; native root/ACL checks are mandatory;
-ACL-unknown refusal tested independently). Actual finite native session is
-unexecuted, separately approved. No PE-7.4 closure inferred.
+ACL-unknown refusal tested independently). At preparation the finite native session was
+unexecuted; actual later outcome follows. No PE-7.4 closure inferred.
+
+### Finite operator session outcome — 2026-12-23
+
+Operator-supplied PI3 and PI5 results for session release
+`2f1fe0b84818af828670619b2922812478e95666` (UTC date 2026-12-24).
+Both native approvals recorded. PI3 listener ready, no observation or update;
+PI5 operator service state not confirmed after activation restart. PI5 original
+configuration restored and disabled state verified by its runner; no automatic
+retry, no recurring activation, no notification or observation grant.
+
+- PI5 result HA_SESSION_RESTORED_DISABLED; activation_confirmed=false,
+  reason=NOT_STARTED, error=HA_SERVICE_STATE_NOT_CONFIRMED,
+  configuration_restored=true, restoration_error=null; configuration SHA
+  `8354458bbd56ee9e1edea43f926d9825c36423a0b66b9934bc85037fe51501f1`.
+- PI3 result BOUNDED_CREATION_INCOMPLETE; stop_reason=DONE, listener_ready=true,
+  listener_active=false, error=null, verification_error=null, creation_receipts=[],
+  asset_count=0, store_revision=1, store SHA
+  `a8605d0cd7d4ccb92174ec99aa40bde5f6f69a1439d55ae9f0f173bb231ba6b3`.
+- PI3 before capture 04:53:21.899077Z–04:53:29.506382Z SHA
+  `0bb50b569319dfdb43932acdf021c0b5da4f0d1094cc99623cae90d29339a82d`;
+  after capture 05:00:30.762494Z–05:00:36.996653Z SHA
+  `d04552a02b64080414a780be999a90383e5d1571cd98218671653cc758dc74ed`;
+  receipt SHA
+  `7c9fd4411a88d23934f2c83a59703aa8d9cc44a6e2d7cf77d6fd00cda27637f7`.
+  Protection disposition INDEPENDENT_REVIEW_REQUIRED, 21 differences and
+  one session candidate; no blanket exemptions, no C21 acceptance. Earlier
+  25 historical and three fresh unadjudicated differences and original
+  migration capture gap remain preserved.
+
+Root cause not established by timeout. The original wait_ha collapsed all
+polling exceptions into one error; ha_cli did not retain individual check/restart
+messages. Next bounded read-only runner `tools/pe74_operator_diagnosis.py`
+validates retained receipt/intent, exact original config and absent operator
+services; classifies only HIOC startup log categories in the bounded original
+interval (04:53:20Z–05:00:40Z; optional local log tails may include adjacent
+boots), and tests the exact installed integration imports, retained include
+with actual HA YAML loader, credential path checks and local TLS client
+constructor in the qualified Core namespace. It checks whether the installed
+integration and actual Core config processor expose YAML schema mechanisms;
+the absence of a schema alone is not an established failure. No live service
+registration, network requests to the backend, credentials exported, restart,
+retry or production data mutation. The existing restored disabled state remains
+required; failure of the diagnostic itself is not proof of activation cause.
+110/110 affected engineering tests passed, including four diagnostic unit tests;
+real Core results pending. Retain prior attempt immutably; no repeated migration,
+trust provisioning, original session or changes to later roadmap phases.
 
 ## 3. PE-8 functional-impact interface proposal
 
