@@ -569,6 +569,64 @@ Original migration protected capture has no retained interval; no retroactive
 C21 PASS. No remigration, evaluation, notifications, listener or recurring
 activation. 98/98 affected tests passed; native review remains pending.
 
+### Independent primary preparation PASS; bounded UI readiness — 2026-12-23
+
+Operator-supplied PI3 independent review at
+`ce07505f0b9af3b0aa2a83dd27a647d806c13134` returned
+PRIMARY_PREPARATION_READ_ONLY_PASS. Migration proof matches the retained
+schema-2.0 store/status/marker and exact backup; engine and all three bounded
+config hashes match the approved continuation receipt
+`a35b571c74d5bafcdff860fecefa8fa74c991407927f0fc6cd88d9372857942c`.
+Source checkout clean on original accepted main
+`eb53456f0a2b7f57436e9f820d04b767cffda032`. Listener started false,
+recurring activation false, production mutated false, original STOP preserved.
+
+Fresh capture review corroborates exact installed History Engine bytes
+`fccc6dda133d4d1bd545906bb25e3aac83b6c4232768d5f21afcb62802f80b23`,
+captured user crontab identity and command SHA
+`59cc15f0404d6d832f36558fe41920de60a8360cff5b033d4fb46b405c86ec2c`,
+same safe regular file owner/group/inode/mode (0644) and ordered write
+timestamps: prior 1797690611638094054 ns for all three, new forecast/statistics
+1797690912470390056 ns and status 1797690912474390060 ns. Difference between
+successive forecast timestamps about 300.832 seconds, final write 4 ms later
+and within the saved capture interval. Native launch matching returned none:
+HISTORY_NATIVE_LAUNCH_NOT_CORROBORATED; attribution INCOMPLETE,
+exclusive_writer_proven=false. This is strong corroboration of expected natural
+producer activity, not an authorized difference, direct exclusive writer proof,
+or protected PASS. Original interval remains unrecoverable from available
+evidence; 25 historical plus 3 fresh differences remain unadjudicated. C21/C23/C24
+and final independent acceptance remain OPEN. Do not repeat or undo the valid
+migration merely to manufacture a historical interval.
+
+Next engineering action is an actual PI5 activation-readiness baseline (not
+a repetition of the historical PE73 delivery). Verify existing durable PI5
+toolkit manifest `42e517344ddee62bd82900400bd2bbb3bcc5610c7263eb1d2cc5293fbaf47f97`,
+runner `6eb0d3db5c93d9b4694d00c87d97a6195929ec813fdd383517be57052af560a4`,
+current local trust, four payloads, current live card/resource and absence of
+operator services/components; inspect anchored configuration.yaml hash, mode,
+owner and lexical include/operator count without exposing file contents.
+Lexical observations are not an HA YAML semantic check. No root home fallback,
+install, reseal, credential issue, configuration edit, restart or listener.
+Also perform one final non-mutating supplementary PI3 read of the original
+History Engine's retained network/host CSV timestamps near the two exact
+recorded writes (bounded tail if necessary, no metric disclosure). It may
+corroborate both scheduled samples, not exclusive writer or a native journal
+launch. No further historical log chasing or repetition implied by missing
+data. All prior receipts remain immutable.
+
+Prospective bounded session scope to prepare after these readbacks: use the
+already prepared two-Asset operator ACL, foreground finite PI3 backend,
+explicit HA operator-only configuration with existing local trust, controlled
+Core configuration check/restart and exact restoration boundary. UI operator
+identity and native ACL checks precede any explicit Asset creation/save.
+Separate HA observation authority, actual source batches, evaluation and
+notification delivery retain their original scoped authorization and P rows.
+The eight categories must be observed prospectively, and exact authorized
+independent producer activity adjudicated from evidence, never a blanket
+exception. Preserve the historical evidence gap for explicit independent
+disposition prior to closure. No recurring activation. Engineering: 101/101
+affected tests passed.
+
 ## 3. PE-8 functional-impact interface proposal
 
 PROPOSED ONLY; no runtime schema, source permission, relationship type, endpoint,
