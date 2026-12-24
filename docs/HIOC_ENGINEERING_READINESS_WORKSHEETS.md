@@ -846,6 +846,73 @@ delivery authorization only after native success. No restart, prior
 receipt/evidence preserved; full P acceptance and Tuya recovery verification
 remain required. No scope change or roadmap movement.
 
+### Native fix delivered and second finite operator session — 2026-12-23
+
+Native comparison at `1adacee427f304fb2d95f8e1d13792f2cf913d8c`:
+all three actual Core comparison cases COMPLETED/returned_true=true;
+loader_mapping_subclass=true, processed_mapping_subclass=true,
+processed_operator_mapping_subclass=true. Original configured_enabled=true,
+zero client constructions and zero service registrations. Corrected enabled,
+one real local TLS Client and exactly the five expected isolated registrar
+entries: create_asset_policy, get_availability_status, get_operation_result,
+get_policy, update_asset_policy. Corrected disabled, zero client construction
+and zero registrations. No blocked side effect, network, live service
+registration or mutation during proof. Defect reproduction and correction
+confirmed in actual installed HA YAML/processor runtime, not yet live setup.
+
+Operator then authorized PE74_DISABLED_HA_YAML_FIX_APPROVED. Successful
+NATIVE_YAML_DEFECT_REPRODUCED_FIX_DELIVERED_DISABLED. Exact old source and
+backup SHA `ebf4d61bdc2bdd1d5757d420c0fd520c08101ff665976d8128c105eb8ad2547d`;
+new source SHA `34aa993c496e17bf313d36ebd44cbc6b2721f4293227f0b20018a0866bc3f9a7`;
+configuration SHA `8354458bbd56ee9e1edea43f926d9825c36423a0b66b9934bc85037fe51501f1`;
+native proof SHA `c550989a799c8641a82cc7671bb078b541195af25ef7344ff9dae35034f43526`;
+receipt SHA `13e6592a8e4f9ee688f0518982c3e8e0e7069d1bb24c0b6c48b412143ff3e35b`.
+Production mutation strictly the approved disabled one-file successor plus
+backup and durable transaction evidence; no HA restart, active services,
+recurring activation or retry. Preserve original accepted PE73 manifest and
+all prior receipts. This does not close PE-7.4.
+
+Prepared distinct v2 finite session `tools/pe74_operator_session_v2.py`, both
+hosts separately authorize PE74_V2_OPERATOR_ONLY_TWO_CREATIONS_APPROVED.
+PI3 verifies v1 stopped/empty receipt and existing exact migrated store,
+prepared runtime and trust; new v2 evidence prefix, no repeat of v1, no
+remigration. Same two-device ACL without update/observation, same 2400s hard
+foreground listener, exact human creates and backup/request verification,
+new independent protected intervals, no P or C21 acceptance inferred. PI5
+verifies exact fix receipt, previous HA receipt, original source backup,
+fix intent/native proof, source SHA and all other accepted HA files and trust.
+Reuse the exact private v1 include without rewriting it; exact config backup and
+distinct /data/.hioc-pe74-operator-session-v2 durable intent; two explicitly
+authorized Core restarts, no other writes except the temporary configuration
+and evidence; no automatic retry. Strictly no observer, scheduler, notification
+or policy-update grant.
+
+Tuya operational protection: before authorization and immediately before
+activation, verify disabled HIOC, Core readiness (reported RUNNING when
+available), Tuya component and nonempty available Tuya cohort using actual
+read-only config/entity_registry/list_for_display and get_states. These fixed
+reads use existing Supervisor-authenticated local transport; registry and
+state data transient in memory, only hashed Tuya entity IDs and availability
+classes retained in private intent, only counts/digests exported, no raw
+entity data/other integrations retained or HIOC evidence ingestion. Require all
+baseline enabled registered, present and available Tuya entity identities
+respectively remain registered, present and available after each restart;
+ignore normal on/off changes and do not require initially unavailable entities
+to become available. Maximum 300-second/20-observation startup polling on
+each restart, stage-specific sanitized error codes and counts; exact HIOC
+service state separately checked. UI starts only when activation and Tuya
+recovery ready; maximum 900s, explicit DONE or STOP. Always restore exact
+original config if safe; report config restoration separately from operator
+absence and Tuya recovery. No automatic Tuya reload; if Tuya recovery fails
+after restoration, preserve distinct warning and operator can review/reload
+manually, never automatically restart a disabled healthy HA again. Explicit
+interruption recovery entry only if actual disabled state not established.
+No claims about universal HA integration health or Tuya physical-device
+availability. Native read-only health API shape and actual v2 session remain
+to be observed; tests 122/122 (seven new focused receipt, projection,
+read scope, readiness and v2 namespace tests). This is the next existing
+checkpoint, not a new phase. All historic and fresh protection/P gaps remain.
+
 ## 3. PE-8 functional-impact interface proposal
 
 PROPOSED ONLY; no runtime schema, source permission, relationship type, endpoint,

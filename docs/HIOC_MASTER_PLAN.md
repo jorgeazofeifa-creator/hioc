@@ -8988,7 +8988,7 @@ PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authoriz
 | Initial Living Inventory | ✅ Complete |
 | Phase 7A - Passive Living Inventory | COMPLETE — passive foundation with explicit mandatory transfers; verified formal publication closure |
 | Phase 7B.1 - Targeted Known-Asset Observation | COMPLETE/PASS — qualified bounded source, native evidence and owner-approved profile/mapping; no recurring activation |
-| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 preparation/readiness verified; first finite HA activation stopped safely, zero creates, native YAML differential and conditional disabled correction next; P acceptance remains; PE-7.5/6 then PE-8/9/10 with approved retention placement |
+| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 preparation/readiness verified; native HA YAML correction delivered disabled, second finite UI creation session next; P acceptance remains; PE-7.5/6 then PE-8/9/10 with approved retention placement |
 | Phase 7B.3 - Broader Safe Active Discovery | PLANNED; original broad scope and safeguards preserved |
 | DHCP Service Health & Capacity Monitoring | ⏳ Planned |
 
@@ -10443,7 +10443,57 @@ revalidation and RECORDED evidence limitation. See [durable reconciliation closu
 
 ## Next Planned Task
 
-### CURRENT — Phase 7B.2 / PE-7.4 HA YAML setup defect candidate — 2026-12-23
+### CURRENT — Phase 7B.2 / PE-7.4 native YAML correction delivered; second finite operator session — 2026-12-23
+
+Native result at `1adacee427f304fb2d95f8e1d13792f2cf913d8c`:
+ISOLATED_NATIVE_SETUP_COMPARISON passed in PI5's actual Core process.
+Original enabled configuration remained an annotated mapping through actual
+HA processing; returned true, constructed zero clients, registered zero
+services in the isolated recorder. Corrected enabled case constructed one
+real TLS Client and recorded exactly five intended operator services;
+corrected disabled case constructed zero and registered zero. No live
+registrations, network or blocked side-effect attempt. The concrete silent
+skip is now natively reproduced. Actual authorized one-file replacement
+passed: NATIVE_YAML_DEFECT_REPRODUCED_FIX_DELIVERED_DISABLED; original
+and backup SHA `ebf4d61bdc2bdd1d5757d420c0fd520c08101ff665976d8128c105eb8ad2547d`,
+new SHA `34aa993c496e17bf313d36ebd44cbc6b2721f4293227f0b20018a0866bc3f9a7`,
+native proof SHA `c550989a799c8641a82cc7671bb078b541195af25ef7344ff9dae35034f43526`,
+delivery receipt SHA `13e6592a8e4f9ee688f0518982c3e8e0e7069d1bb24c0b6c48b412143ff3e35b`.
+Original HA configuration SHA unchanged; no restart or live/recurring
+activation. The original failed attempt and Tuya recovery report remain
+retained. Live actual HA activation and UI creation are still unverified.
+
+**Next exact operation:** distinct separately approved finite session v2
+(`tools/pe74_operator_session_v2.py`), reusing verified PI3 disabled runtime,
+migrated empty store, existing trust, exact approved two-device profile and
+retained v1 operator-only HA include. Bind prior stopped PI3 receipt and HA
+fix receipt and preserve v1 evidence immutably. No migration, provisioning,
+installation or policy change except the two real human UI creates: Wyze
+Regleta Expected ON, Office Main Light 1 Expected OFF; both Infrastructure
+explicitly OFF/type null. PI3 retains hard 2400-second foreground window and
+exact get/create/result/status ACL (no update or observation); independently
+capture and verify receipts/backups/protection evidence. PI5 verifies the
+new installed file and old untouched payloads/backup, checks current Tuya
+health before starting, then on explicit authorization temporarily appends
+the retained operator-only include and performs the two bounded planned
+Core restarts (activation and restoration). Native readiness now reports
+stage-specific failure codes and up to 300 seconds/20 polls per startup;
+requires exact five HIOC services on activation then complete absence after
+restoration, and Tuya baseline recovery in both. Local fixed read-only
+registry and state APIs project only hashed Tuya entity IDs and presence/
+availability classes, never raw states or names, no HIOC observation
+ingress or broad monitoring. Baseline formerly available entities must be
+available again; on/off changes are ignored. No automatic Tuya reload or
+restart retry; distinguish exact config restoration, operator-disabled
+confirmation and Tuya operational recovery. Real UI window only after both
+activation and Tuya readiness; no creation by runner or CLI. Prior and fresh
+P/C21 gaps and independent protection reviews remain open. 122/122 affected
+engineering tests passed. Actual v2 session not yet executed; separate
+production authorization on both hosts. See [worksheet](HIOC_ENGINEERING_READINESS_WORKSHEETS.md#native-fix-delivered-and-second-finite-operator-session--2026-12-23).
+PE-7.4 stays IN_PROGRESS / NOT_ACCEPTED. PE-7.5/6, retention, PE-8/9/10 remain
+in their approved order.
+
+### Historical — Phase 7B.2 / PE-7.4 HA YAML setup candidate and initial proof attempt — 2026-12-23
 
 Phase 7B.1 remains COMPLETE/PASS within its approved scope. The PE-7.4 disabled
 runtime delivery, dedicated trust, empty schema-2.0 migration, initialized engine,
