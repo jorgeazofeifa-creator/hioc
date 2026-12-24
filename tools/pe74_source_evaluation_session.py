@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Finite application-path proof on the two existing, owner-created Assets.
+
+Six actual bounded rounds via installed source/adapter and existing incident
+engine function. No HA activation, policy edits, MQTT, notifications, legacy
+engine invocation, scheduler or recurring activation. Retain test outbox.
+"""
+import copy
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import select
+import signal
+import subprocess
+import sys
+import time
+import types
+
+SOURCE=Path('/home/jazofv1/hioc-release-source')
+REVIEW_RELEASE='54189afe6ecee19110ffe3621f40b80ad474cc86'
+REVIEW_SHA='f971cb09566c0f686ff05bac2510e0c8bd7770428d5aa770a2f6dcfd4686ce96'
+ENGINE_SHA='6e9ec9d591ae2e48d19825c095aceb54542405329c842e271a367094475ffffe'
+PREFIX='source-evaluation-session-v1-'
+SOURCE_BIN='pi4/bin/hioc-submit-targeted-network.py'
+ENGINE_BIN='pi4/bin/hioc-incident-engine-v2.py'
+AUTH='OWNER_APPROVED_PE74_BOUNDED_TWO_ASSET_FUNCTIONAL_SCOPE'
+WINDOW=1200
+CADENCE=67
+MAX_LINE=65536
+STAGE='ENTRY'
+PLAN=[
+ ('BASELINE','POSITIVE','AVAILABLE',None,0),
+ ('NEGATIVE_1','NEGATIVE','DEGRADED','detected',0),
+ ('NEGATIVE_2','NEGATIVE','DEGRADED','detected',0),
+ ('NEGATIVE_3','NEGATIVE','OFFLINE','active',1),
+ ('RECOVERY_1','POSITIVE','RECOVERING','recovering',1),
+ ('RECOVERY_2','POSITIVE','AVAILABLE','resolved',2)]
+class Stop(ValueError):pass
+def need(ok,code):
+    if not ok:raise Stop(code)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def canonical(v):return json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode()
+def public(v):print(canonical(v).decode(),flush=True)
+def code(e):return str(e) if isinstance(e,Stop) else type(e).__name__
+
+def reviewer():
+    path='tools/pe74_operator_evidence_review.py'
+    raw=subprocess.check_output(['/usr/bin/git','--no-replace-objects','show',REVIEW_RELEASE+':'+path],cwd=SOURCE,timeout=20)
+    need(sha(raw)==REVIEW_SHA,'REVIEW_SOURCE_DRIFT')
+    m=types.ModuleType('pe74_reviewed_operator');m.__file__=str(SOURCE/path);sys.modules[m.__name__]=m
+    exec(compile(raw,m.__file__,'exec'),m.__dict__);return m
+
+def narrow_source(value):
+    out=copy.deepcopy(value)
+    need(out['enabled'] is True and out['local_observation_trust']['enabled'] is True
+        and len(out['issuer_trusts'])==1 and out['observation_trusts']==[],'SOURCE_SCOPE')
+    # Retain distinct identity for local trust checks but disable all HA grants.
+    out['issuer_trusts'][0]['enabled']=False
+    return out
+
+def now():
+    from hioc.availability_contract import time_text
+    return time_text(datetime.now(timezone.utc))
+
+# This wrapper is launched only AFTER sudo setpriv drops to uid/gid 1000.
+# Validate exact net_raw-only capability and exact existing installed script.
+SOURCE_WRAPPER=r'''
+import hashlib,os,sys
+assert os.getuid()==os.geteuid()==os.getgid()==os.getegid()==1000
+with open('/proc/self/status') as f: status=dict(line.strip().split(':',1) for line in f if ':' in line)
+for field in ('CapEff','CapPrm','CapAmb','CapBnd'):assert int(status[field].strip(),16)==1<<13
+assert status['NoNewPrivs'].strip()=='1'
+path,expected,config=sys.argv[1:]
+with open(path,'rb') as f:raw=f.read(1048577)
+assert len(raw)<=1048576 and hashlib.sha256(raw).hexdigest()==expected
+sys.argv=[path,'--configuration',config,'--submit']
+exec(compile(raw,path,'exec'),{'__name__':'__main__','__file__':path})
+'''
+class SourceOutput:
+    def __init__(self,proc):self.proc=proc;self.buf=b''
+    def result(self,seconds):
+        end=time.monotonic()+seconds
+        while True:
+            if b'\n' in self.buf:
+                line,self.buf=self.buf.split(b'\n',1)
+                prompt=b'Type NEXT to authorize one assessment and submission, or STOP: '
+                if line.startswith(prompt):line=line[len(prompt):]
+                need(line.startswith(b'{'),'SOURCE_CHILD_UNCONFIRMED')
+                return json.loads(line)
+            remaining=end-time.monotonic()
+            need(remaining>0 and bool(select.select([self.proc.stdout],[],[],remaining)[0]),'SOURCE_CHILD_DEADLINE')
+            raw=os.read(self.proc.stdout.fileno(),4096)
+            need(bool(raw),'SOURCE_CHILD_EXITED')
+            self.buf+=raw;need(len(self.buf)<=MAX_LINE,'SOURCE_OUTPUT_LIMIT')
+    def next(self):
+        self.proc.stdin.write(b'NEXT\n');self.proc.stdin.flush()
+    def stop(self):
+        if self.proc.poll() is None:
+            try:self.proc.stdin.write(b'STOP\n');self.proc.stdin.flush()
+            except (OSError,BrokenPipeError):pass
+
+def physical(prompt):
+    print(prompt,flush=True)
+    with open('/dev/tty','r') as tty:
+        need(bool(select.select([tty],[],[],180)[0]),'OPERATOR_PHYSICAL_STEP_TIMEOUT')
+        need(tty.readline()=='\n','PHYSICAL_STEP_CANCELLED')
+
+def round_receipt(value,number,rows,ids,expected):
+    from hioc.availability_contract import digest, timestamp
+    from hioc.availability_local_source import validate_batch
+    validate_batch(rows)
+    ordered=[next(x for x in rows if x['asset_id']==key) for key in ids]
+    need(value.get('result')=='OBSERVATIONS_RECEIVED' and value.get('round')==number
+        and value.get('completed_requests')==6 and value.get('receipt_sha256')==digest(ordered)
+        and value.get('sample_ids')==[x['sample_id'] for x in ordered]
+        and value.get('evidence')==[expected,'POSITIVE']
+        and [x['evidence_kind'] for x in ordered]==[expected,'POSITIVE']
+        and all(x['collection_status']=='SUCCESS' and x['completeness']=='COMPLETE' for x in ordered)
+        and value.get('observed_at')==ordered[0]['observed_at'],'UNEXPECTED_SOURCE_EVIDENCE')
+    need(all(timestamp(x['collected_at'])<=timestamp(now())<timestamp(x['valid_until']) for x in rows),'SOURCE_BATCH_NOT_FRESH')
+    return ordered
+
+def check_state(state,reader,ids,expected,lifecycle,n,incident):
+    from hioc.availability_contract import digest
+    target,peer=ids
+    need(set(state['evaluations'])==set(ids) and state['legacy_active'] is None,'EVALUATION_SCOPE')
+    statuses=[reader.read(k) for k in ids]
+    need(all(s['result']=='READ' and s['policy_binding']=='CURRENT'
+             and s['current_policy_revision']==s['applied_policy_revision']==1 for s in statuses),'POLICY_APPLICATION_NOT_CONFIRMED')
+    need([s['expected_availability'] for s in statuses]==[True,False]
+        and [s['evaluation']['availability_state'] for s in statuses]==[expected,'NOT_MONITORED']
+        and statuses[0]['evaluation']['freshness']=='FRESH'
+        and statuses[1]['evaluation']['reason_code']=='OPERATOR_DISABLED'
+        and statuses[1]['observations']==[],'EVALUATION_STATE_MISMATCH')
+    key=digest(['pe7_expected_availability',target])
+    need(set(state['cases'])==({key} if lifecycle else set()),'CASE_SCOPE')
+    case=state['cases'].get(key)
+    if case:
+        need(case['lifecycle']==lifecycle and case['severity']=='warning' and case['episode']==1
+            and case['suppression_reason'] is None and case['policy_revision']==1
+            and (incident is None or incident==case['incident_id']),'CASE_LIFECYCLE_OR_IDENTITY')
+        incident=case['incident_id']
+    need(len(state['outbox'])==n and all(x['asset_id']==target and x['grant'] is None
+        and x['state']=='PENDING_AUTHORIZATION' for x in state['outbox'].values()),'TEST_OUTBOX_SCOPE')
+    kinds=sorted(x['event']['event_kind'] for x in state['outbox'].values())
+    need(kinds==([] if n==0 else ['OUTAGE_STARTED'] if n==1 else ['OUTAGE_RECOVERED','OUTAGE_STARTED']),'TEST_OUTBOX_EVENTS')
+    return incident,dict(states=[s['evaluation']['availability_state'] for s in statuses],
+        reasons=[s['evaluation']['reason_code'] for s in statuses],
+        applied_revisions=[s['applied_policy_revision'] for s in statuses],
+        target_counts={k:state['evaluations'][target]['machine'][k] for k in ('negative_count','positive_count')},
+        incident_id=incident,lifecycle=lifecycle,queued_test_events=kinds,status_sha256=[digest(s) for s in statuses])
+
+def main():
+    global STAGE
+    need(os.getuid()==os.geteuid()==os.getgid()==os.getegid()==1000,'PI3_IDENTITY')
+    STAGE='PREPARED_RUNTIME_AND_EXISTING_POLICIES'
+    r=reviewer();v=r.module()
+    review=v.git_module('pe74_prior_review',v.REVIEW_COMMIT,'tools/pe74_preparation_review.py',v.REVIEW_SHA)
+    cont=review.predecessor();p=cont.previous()
+    t=p.source_module(p.TRUST_COMMIT,'tools/pe74_source_trust.py',p.TRUST_SHA)
+    h=p.source_module(p.BASE,p.CAPTURE_TOOL,p.CAPTURE_SHA);ev=p.source_module(p.BASE,p.EVIDENCE_TOOL,p.EVIDENCE_SHA)
+    sys.path.insert(0,str(p.HOME/'pi4/lib'))
+    from hioc.asset_policy import PolicyStore,PolicyService
+    from hioc.availability_contract import digest,strict_json,timestamp
+    from hioc.availability_local_source import TARGET,PEER
+    from hioc.availability_incidents import EngineState
+    from hioc.availability import AvailabilityReader
+    d,controller,record=cont.delivery_identity(p,t)
+    _,binding,_,_,_,_=t.runtime_context()
+    files=binding.PrivateFiles(str(p.PRIVATE),(1000,1000));evidence=binding.PrivateFiles(str(p.EVIDENCE),(1000,1000))
+    need(not any(x.name.startswith(PREFIX) for x in p.EVIDENCE.iterdir()),'SOURCE_SESSION_EXISTS_NO_RETRY')
+    for name,expected in {**p.TRUST_HASHES,**review.CONFIGS}.items():need(sha(t.read(files,name))==expected,'PREPARED_CONFIG_DRIFT')
+    previous=p.read_capture(t,evidence,'operator-session-v3-receipt')
+    need(sha(previous)==r.SESSIONS['v3'][0] and json.loads(previous)['creation_receipts']==r.CREATIONS,'CREATION_RECEIPT_DRIFT')
+    profiles=t.profile_assessment();need(canonical(profiles)==t.read(files,'profiles.json'),'PROFILE_DRIFT')
+    store=PolicyStore(p.HOME);service=PolicyService(store)
+    keys={digest(k):k for k in profiles};need(set(keys)=={TARGET,PEER},'PROFILE_COHORT_DRIFT')
+    ids=[keys[TARGET],keys[PEER]]
+    def policy_check():
+        current=store.load_store()
+        need(set(current['assets'])==set(ids) and current['store_revision']==3 and current['asset_count']==2
+            and sha(store.read_bytes(store.store_path))==r.FINAL_STORE and store.durability_pair_confirmed(current),'POLICY_STORE_DRIFT')
+        for key,value in zip(ids,(True,False)):
+            item=current['assets'][key]
+            need(item['revision']==1 and item['expected_availability'] is value and item['infrastructure_device'] is False
+                and item['infrastructure_type'] is None and service.attachment(key)=='strong','POLICY_OR_ATTACHMENT_DRIFT')
+    policy_check()
+    engine=EngineState(p.HOME/p.ENGINE,Path(p.INCIDENT_LOCK));reader=AvailabilityReader(PolicyService(store),engine,now)
+    obs=p.HOME/p.OBS/'observations.json'
+    need(sha(store.read_bytes(engine.path))==review.ENGINE and not any(obs.parent.iterdir())
+        and not os.path.lexists(p.HOME/'config/pe7_availability.json'),'ENGINE_OR_OBSERVATION_BASELINE_DRIFT')
+    config=narrow_source(json.loads(t.read(files,'backend.bounded.json')))
+    settings=json.loads(t.read(files,'engine.bounded.json'))
+    need(settings==dict(enabled=True,policy_profiles=profiles,notifications_enabled=False),'EVALUATOR_SCOPE')
+    # The accepted engine function, not its operational wrapper (which also
+    # runs legacy engine and MQTT publishing), is the exact bounded writer.
+    path=p.HOME/ENGINE_BIN;raw=path.read_bytes()
+    need(sha(raw)==ENGINE_SHA and not any(x.is_symlink() for x in (path,*path.parents)),'ENGINE_RUNTIME_DRIFT')
+    engine_mod=v.load_module('pe74_native_cycle',raw,path,ENGINE_SHA)
+    need(engine_mod.HIOC_HOME==p.HOME,'ENGINE_HOME_DRIFT')
+    source_path=p.HOME/SOURCE_BIN;source_sha=controller.snapshot()[SOURCE_BIN]['sha256']
+    need(sha(source_path.read_bytes())==source_sha,'SOURCE_RUNTIME_DRIFT')
+    need(not subprocess.check_output(['/usr/bin/ss','-H','-ltnp','sport = :18443'],timeout=10).strip(),'PORT_ALREADY_IN_USE')
+    migration=json.loads(t.read(evidence,'continuation-receipt.json'))['migration']
+    backup=store.backup_dir/migration['backup_name']
+    # Temporary source-only grant lives in private evidence; no public config.
+    STAGE='PROSPECTIVE_CAPTURE'
+    with d.common_mutex(controller.fs):
+        before,raw=p.capture(h,ev,controller);p.write_capture(t,evidence,PREFIX+'before',p.canonical(raw))
+        backend_name=PREFIX+'backend.json'
+        t.write(evidence,backend_name,canonical(config))
+        t.write(evidence,PREFIX+'intent.json',canonical(dict(authorization=AUTH,before_sha256=before.digest,
+            policy_store_sha256=r.FINAL_STORE,source_sha256=source_sha,engine_sha256=ENGINE_SHA,
+            maximum_rounds=6,maximum_requests=36,maximum_seconds=WINDOW,operator_grant=False,
+            notifications_enabled=False,publication_enabled=False,prior_receipt_sha256=r.SESSIONS['v3'][0])))
+        server=child=None;stream=None;rounds=[];failure=None;incident=None;disconnected=False
+        try:
+            STAGE='FINITE_SOURCE_LISTENER'
+            server=subprocess.Popen(['/usr/bin/timeout','--signal=TERM','--kill-after=5s',str(WINDOW)+'s',
+                sys.executable,'-I','-B',str(p.HOME/'pi4/bin/hioc-availability-adapter.py'),
+                '--home',str(p.HOME),'--configuration',str(p.EVIDENCE/backend_name),'--serve'],
+                start_new_session=True,stdin=subprocess.DEVNULL)
+            end=time.monotonic()+15
+            while time.monotonic()<end and server.poll() is None:
+                if v.ports(server):break
+                time.sleep(.25)
+            need(server.poll() is None and v.ports(server),'SOURCE_LISTENER_NOT_READY')
+            STAGE='LEAST_PRIVILEGE_SOURCE'
+            command=['/usr/bin/timeout','--signal=TERM','--kill-after=5s',str(WINDOW)+'s',
+                '/usr/bin/sudo','-n','/usr/bin/setpriv','--reuid=1000','--regid=1000','--init-groups',
+                '--bounding-set=-all,+net_raw','--inh-caps=-all,+net_raw','--ambient-caps=-all,+net_raw','--no-new-privs',
+                sys.executable,'-I','-B','-u','-c',SOURCE_WRAPPER,str(source_path),source_sha,str(p.PRIVATE/'source.bounded.json')]
+            child=subprocess.Popen(command,start_new_session=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+            stream=SourceOutput(child)
+            need(stream.result(35)==dict(result='READY_BOUNDED_SOURCE_SESSION',maximum_rounds=6,maximum_requests=36,recurring=False),'NATIVE_SOURCE_NOT_READY')
+            public(dict(result='FINITE_SOURCE_EVALUATION_READY',maximum_rounds=6,maximum_requests=36,notifications_enabled=False,ha_restart=False))
+            last_start=None;last_observed=None;samples=set()
+            for number,(label,kind,target_state,lifecycle,outbox) in enumerate(PLAN,1):
+                STAGE=label
+                if number==2:
+                    disconnected=True
+                    physical('Safely disconnect ONLY Wyze Regleta (192.168.100.115), leaving the peer and gateway connected. Press Enter once disconnected. Ctrl+C stops.')
+                if number==5:
+                    physical('Restore Wyze Regleta to its original powered/connected condition; allow its normal reconnect time, then press Enter.')
+                    disconnected=False
+                if last_start is not None:time.sleep(max(0,last_start+CADENCE-time.monotonic()))
+                policy_check();need(server.poll() is None and child.poll() is None,'BOUND_CHILD_EXITED')
+                last_start=time.monotonic();stream.next();value=stream.result(48)
+                data=store.read_bytes(obs);snapshot=strict_json(data,limit=262144,depth=6)
+                need(set(snapshot)=={'schema_version','observations'} and snapshot['schema_version']=='1.0'
+                    and len(snapshot['observations'])==2,'OBSERVATION_STORE_SCOPE')
+                rows=round_receipt(value,number,snapshot['observations'],ids,kind)
+                need(not samples.intersection(value['sample_ids']) and len(set(value['sample_ids']))==2,'REPEATED_SAMPLE')
+                samples.update(value['sample_ids'])
+                observed=timestamp(value['observed_at'])
+                if number in (3,4,6):
+                    need(60<=(observed-last_observed).total_seconds()<=75,'BOUNDED_CADENCE_MISSED')
+                last_observed=observed
+                evaluated=now()
+                result=engine_mod.run_availability_cycle(service,engine,profiles,rows,evaluated,
+                    operator_enabled=lambda:False,transport=None,publisher=None)
+                need(result['outcomes']=={},'NOTIFICATION_DISPATCH_UNEXPECTED')
+                with engine.transaction():state=engine.read()
+                incident,detail=check_state(state,reader,ids,target_state,lifecycle,outbox,incident)
+                policy_check()
+                entry=dict(stage=label,number=number,observed_at=value['observed_at'],evaluated_at=evaluated,
+                    source_receipt_sha256=value['receipt_sha256'],sample_ids=value['sample_ids'],
+                    observation_store_sha256=sha(data),engine_sha256=sha(store.read_bytes(engine.path)),**detail)
+                t.write(evidence,PREFIX+f'round-{number}.json',canonical(entry))
+                rounds.append(entry);public(entry)
+            need(child.wait(timeout=10)==0,'SOURCE_SESSION_EXIT')
+        except (Exception,KeyboardInterrupt) as e:failure=code(e)
+        finally:
+            if disconnected:print('Restore Wyze Regleta to its original condition now if still disconnected.',flush=True)
+            if stream:stream.stop()
+            if child is not None:v.close_child(child)
+            if server is not None:v.close_child(server)
+        STAGE='POST_SESSION_EVIDENCE'
+        need(controller.observe()==record['before']['scheduler'],'SCHEDULER_BOUNDARY_DRIFT')
+        try:
+            policy_check()
+            with engine.transaction():final_state=engine.read()
+            final_outbox=[dict(event_id=k,state=x['state'],event_kind=x['event']['event_kind'])
+                          for k,x in sorted(final_state['outbox'].items())]
+            need(all(x['state']=='PENDING_AUTHORIZATION' for x in final_outbox),'FINAL_OUTBOX_STATE')
+        except Exception as e:
+            final_outbox=None;failure=failure or code(e)
+        after,raw=p.capture(h,ev,controller);p.write_capture(t,evidence,PREFIX+'after',p.canonical(raw))
+        diff=p.compare(ev,before,after,backup)
+        paths={sha(canonical(key)):key for key in set(before._objects)|set(after._objects)}
+        owned={('producer_state',str(x)) for x in (engine.path,obs,obs.parent,engine.path.parent)}
+        owned.add(('locks','/tmp/hioc-pe7-observations.lock'))
+        for item in diff:
+            item['allowed']=False;item['session_candidate']=paths[item['object_sha256']] in owned
+        report=dict(result='BOUNDED_ACTUAL_SOURCE_EVALUATION_PASS' if len(rounds)==6 and failure is None else 'STOP_BOUNDED_SOURCE_EVALUATION_REVIEW_REQUIRED',
+            error=failure,completed_rounds=len(rounds),rounds=rounds,policy_store_sha256=sha(store.read_bytes(store.store_path)),
+            before={'sha256':before.digest,'started_at':before.started_at,'ended_at':before.ended_at},
+            after={'sha256':after.digest,'started_at':after.started_at,'ended_at':after.ended_at},
+            differences=diff,protection_disposition='INDEPENDENT_REVIEW_REQUIRED',historical_p_gap_preserved=True,
+            listener_active=False,notifications_dispatched=False,publication_attempted=False,recurring_activation=False,
+            test_outbox=final_outbox,test_outbox_review_required=final_outbox is None or bool(final_outbox),automatic_retry=False)
+        raw=canonical(report);p.write_capture(t,evidence,PREFIX+'receipt',raw)
+        return {k:v for k,v in report.items() if k not in ('differences','rounds')}|dict(receipt_sha256=sha(raw),
+            difference_count=len(diff),session_candidate_count=sum(x['session_candidate'] for x in diff))
+def interrupted(*_):raise KeyboardInterrupt
+if __name__=='__main__':
+    signal.signal(signal.SIGTERM,interrupted);signal.signal(signal.SIGHUP,interrupted)
+    try:public(main())
+    except (Exception,KeyboardInterrupt) as e:public(dict(result='STOP_BOUNDED_SOURCE_EVALUATION_REVIEW_REQUIRED',stage=STAGE,error=code(e),automatic_retry=False,recurring_activation=False))

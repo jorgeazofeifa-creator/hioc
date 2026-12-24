@@ -1,3 +1,7 @@
+## 2026-12-24 Phase 7B.2 native creation review; actual source/evaluation session prepared
+
+- Native review confirmed exact store and two creation receipts, seven owned candidates, 41 remaining metadata-compatible findings not writer-adjudicated; historic migration P gap retained. Prepared one finite actual source-to-evaluator session with source-only existing grant, no HA restart, six rounds/36 requests, real stored policy revisions, incident/outbox proof, no publication/delivery or recurring activation. Three affected fixture checks pass; actual native proof remains pending. No redundant approval prompt; physical target disconnect/restore only as required by the controlled test.
+
 ## 2026-12-24 Phase 7B.2 two actual HIOC Asset creations verified
 
 - Owner-supplied PI3/PI5 evidence: real UI selector corrected, two exact authorized Assets created with confirmed provenance and backup chain, store revision 3; HA exact configuration restored, all 86 baseline-available Tuya entities recovered, no active operator listener or recurring observation. 18 v3 protected differences (seven nominated creation candidates); no independent P acceptance yet. Single retained-evidence review prepared, followed by bounded source/evaluation against these same Assets. No re-creation, no restart for read-only review, no typed approval. PE-7.4 stays IN_PROGRESS.
