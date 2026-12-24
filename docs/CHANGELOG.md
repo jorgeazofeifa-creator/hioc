@@ -1,3 +1,7 @@
+## 2026-12-24 Phase 7B.2 two actual HIOC Asset creations verified
+
+- Owner-supplied PI3/PI5 evidence: real UI selector corrected, two exact authorized Assets created with confirmed provenance and backup chain, store revision 3; HA exact configuration restored, all 86 baseline-available Tuya entities recovered, no active operator listener or recurring observation. 18 v3 protected differences (seven nominated creation candidates); no independent P acceptance yet. Single retained-evidence review prepared, followed by bounded source/evaluation against these same Assets. No re-creation, no restart for read-only review, no typed approval. PE-7.4 stays IN_PROGRESS.
+
 ## 2026-12-24 Phase 7B.2 editor delivered disabled; third finite UI session prepared
 
 - Owner-supplied delivery PASS: corrected editor receipt `98f7f94cd30d708c899ac8679fa27959f7f6b09348829ac2e8cfe87db64e42a4`, exact HTTP bytes and backup verified; no restart, no recurring activation. Owner expressly approved remaining fixes and requested no typed reapproval within approved scope. Third finite session binds v1/v2 and editor receipts, retains exact two human UI creates, two bounded Core restarts, Tuya readiness/restoration and independent protection review. Direct execution without redundant approval text; Enter ends completed UI window and Ctrl+C closes early. 17 Python and 5 JavaScript fixture tests pass. Actual interaction/creation and P acceptance remain open; no scope or roadmap movement.
