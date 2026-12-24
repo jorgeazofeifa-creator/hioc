@@ -1,3 +1,7 @@
+## 2026-12-24 Phase 7B.2 zero-step transition timeout; bounded continuation
+
+- PI3 idle timeout after ten minutes; zero steps/probes, exact store/engine/observation unchanged, both test events pending/ungranted, no listener or recurring activation. Ten protected differences retained without attribution. PI5 active at last report; restore first. Separate v2 runner verifies old native receipt/captures and HA restored baseline before new finite session; readiness window twenty minutes and browser refresh/target-selection before first sample. Same ten guarded saves and two source rounds; three focused isolated tests PASS, native continuation pending.
+
 ## 2026-12-24 Phase 7B.2 retained source review and consolidated policy transitions prepared
 
 - Native read-only review corroborates all six rounds, same resolved incident, two pending ungranted/expired test events and exact durable final values. 31 changes, 10 scoped candidate metadata corroborations, 21 unadjudicated; historical gaps retained. Next finite session gates ten explicit updates on the two existing Assets only, uses two positive assessments (no repeat outage), safely cancels test events by normal Expected OFF evaluation, exercises six original policy-transition rows, restores original policy values at completion. One HA activation/restoration window, no dispatch, publication, recurring monitoring or scheduler changes. Two focused isolated tests PASS; actual transitions and P disposition pending.
