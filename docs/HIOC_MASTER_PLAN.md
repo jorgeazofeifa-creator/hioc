@@ -2582,7 +2582,7 @@ Phase7B.2 Availability and Intelligence retaining separate PE-7.4/5/6 -> PE-8/9/
 and the explicit post-PE-7.6 retention-policy insertion; Phase7B.3 Broader Safe Active
 Discovery. [Entry/exit and preserved scope](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md#approved-structure-and-publication-gate).
 The original broader-discovery text below is preserved under Phase7B.3, not replaced
-by targeted monitoring. Phase7B.1 is COMPLETE/PASS within its finite source-qualification boundary. Phase7B.2 / PE-7.4 is IN_PROGRESS: exact disabled source delivery and disabled trust/profile preparation verified; bounded migration reached an incident-lock timeout, and narrow reconciliation/continuation is next. Phase7B.3 stays planned; no recurring activation or broader discovery is authorized.
+by targeted monitoring. Phase7B.1 is COMPLETE/PASS within its finite source-qualification boundary. Phase7B.2 / PE-7.4 is IN_PROGRESS: disabled source/trust and bounded preparation verified; native HA YAML fix delivered disabled; second finite operator session encountered the Asset editor interaction defect; session closure review and corrected disabled editor delivery are next. Phase7B.3 stays planned; no recurring activation or broader discovery is authorized.
 
 ### Phase 7B - Safe Active Discovery
 
@@ -8969,7 +8969,7 @@ Tracked by Git history. Do not update this document solely to record documentati
 Phase 7A - Passive Living Inventory: COMPLETE — accepted passive foundation with
 explicit mandatory transfers, formally closed through verified governance publication.
 PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS.
-Phase7B.1 Targeted Known-Asset Observation is COMPLETE/PASS — bounded source qualification and owner-accepted profile/mapping. Current checkpoint: Phase7B.2 / PE-7.4 IN_PROGRESS; disabled source delivery and trust/profile preparation verified; bounded migration reached incident initialization, next reconcile and continue after lock timeout under separate specific authorization.
+Phase7B.1 Targeted Known-Asset Observation is COMPLETE/PASS — bounded source qualification and owner-accepted profile/mapping. Current checkpoint: Phase7B.2 / PE-7.4 IN_PROGRESS; disabled source/trust and bounded preparation verified, native HA YAML fix delivered disabled; second finite operator session encountered the Asset editor interaction defect. Verify session closure and deliver corrected disabled editor under separate authorization.
 PHASE7B1_STATUS=COMPLETE/PASS.
 PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authorized.
 
@@ -8988,7 +8988,7 @@ PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authoriz
 | Initial Living Inventory | ✅ Complete |
 | Phase 7A - Passive Living Inventory | COMPLETE — passive foundation with explicit mandatory transfers; verified formal publication closure |
 | Phase 7B.1 - Targeted Known-Asset Observation | COMPLETE/PASS — qualified bounded source, native evidence and owner-approved profile/mapping; no recurring activation |
-| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 preparation/readiness verified; native HA YAML correction delivered disabled, second finite UI creation session next; P acceptance remains; PE-7.5/6 then PE-8/9/10 with approved retention placement |
+| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 preparation/readiness verified; native HA YAML correction delivered disabled, second finite UI session encountered Asset editor interaction defect; closure review and corrected disabled editor delivery next; P acceptance remains; PE-7.5/6 then PE-8/9/10 with approved retention placement |
 | Phase 7B.3 - Broader Safe Active Discovery | PLANNED; original broad scope and safeguards preserved |
 | DHCP Service Health & Capacity Monitoring | ⏳ Planned |
 
@@ -10443,7 +10443,15 @@ revalidation and RECORDED evidence limitation. See [durable reconciliation closu
 
 ## Next Planned Task
 
-### CURRENT — Phase 7B.2 / PE-7.4 native YAML correction delivered; second finite operator session — 2026-12-23
+### CURRENT — Phase 7B.2 / PE-7.4 Asset editor interaction correction — 2026-12-23
+
+During the second finite operator session, the owner reported and supplied a screenshot of an overflowing, immediately closing device dropdown in the actual HIOC Asset policy card. This is OPERATOR_SUPPLIED evidence, not a completed activation, creation or restoration receipt. The original editor's unconditional render on each unselected HA state update replaces the select DOM node; the selector also lacks width containment and a reliable explicit switch to the second device. Source inspection and the new targeted fixture regression identify and correct these defects without changing backend policy, trust, write semantics or source authority.
+
+Repository candidate: stable selector DOM across unrelated HA state updates, defer inventory option updates while selector focused and revalidate selected ID, native theme-aware full-width selector and name/ID search, explicit Change device with pending/uncertain write protection. Five Node DOM fixture tests and three delivery guard unit tests PASS; actual HA-browser acceptance not yet established. Candidate SHA-256 `c0d086ace62dda04715845f75fd15b94ffcaf5ec91f719b25b8a895b4982b661`. No production delivery or restart is inferred. Operator instructed to stop PI5, allow exact restoration and then stop PI3; both v2 receipts must be reviewed, including asset counts, actual disabled state, Tuya health and protection evidence. Do not repeat migration, trust preparation or prior source qualification.
+
+Next: verify v2 closure/no unintended Asset writes, then separately authorize the bounded single-file disabled frontend delivery (`tools/pe74_editor_delivery.py`) only after observed exact configuration restoration and operator-disabled/Tuya recovery, verified prior YAML fix and existing dashboard/resources. Preserve original JavaScript backup and check exact served HTTP bytes, with no Core restart or changes to configuration, dashboard, Asset policies, trust or monitoring. Refresh actual browser resource and verify interaction in a successor bounded UI session only after the delivery and session evidence have been reviewed. PE-7.4 remains IN_PROGRESS / NOT_ACCEPTED; historical P gaps remain open. Approved sequencing is unchanged: PE-7.5/6, retention, PE-8/9/10; no recurring activation.
+
+### Historical — Phase 7B.2 / PE-7.4 native YAML correction delivered; second finite operator session — 2026-12-23
 
 Native result at `1adacee427f304fb2d95f8e1d13792f2cf913d8c`:
 ISOLATED_NATIVE_SETUP_COMPARISON passed in PI5's actual Core process.

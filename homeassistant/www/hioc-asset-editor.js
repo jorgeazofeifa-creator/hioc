@@ -16,14 +16,81 @@ class HiocAssetEditor extends HTMLElement {
   setConfig(config) {
     if (!config || (config.asset_id && !/^dev_[0-9a-f]{16}$/.test(config.asset_id)) ||
         (!config.asset_id && config.inventory_entity !== "sensor.hioc_inventory_devices")) throw new Error("An explicit Asset ID or supported inventory selector is required");
-    this.config = {...config}; this.confirmed = null; this.draft = null;
-    this.status = null; this.statusPhase = "unavailable"; this.statusGeneration = 0;
-    this.phase = "loading"; this.generation = 0; this.operation = null; this.render();
+    const fixed = config.asset_id || null;
+    if (this.config && this._configuredAsset === fixed && this.config.inventory_entity === config.inventory_entity) return;
+    if (this.config && (this.operation || HIOC_PENDING.has(this.config.asset_id))) throw new Error("Reconcile the pending operation first");
+    this._configuredAsset = fixed;
+    this.config = {...config}; this.loaded = false; this.confirmed = null; this.draft = null;
+    this.status = null; this.statusPhase = "unavailable"; this.statusGeneration = (this.statusGeneration || 0) + 1;
+    this.phase = "loading"; this.generation = (this.generation || 0) + 1; this.operation = null; this.render();
+    if (fixed && this._hass) { this.loaded = true; void this.reload(); }
   }
   set hass(value) {
     this._hass = value;
     if (this.config && this.config.asset_id && !this.loaded) { this.loaded = true; void this.reload(); }
-    else if (this.config && !this.config.asset_id) this.render();
+    else if (this.config && !this.config.asset_id) this.refreshSelector();
+  }
+  // HA replaces the hass object on unrelated state updates. Never replace the
+  // selector/card on those updates; only refresh actual inventory membership or
+  // descriptions, and defer even that while the native select has focus.
+  deviceRows() {
+    const devices = this._hass?.states?.[this.config.inventory_entity]?.attributes?.devices;
+    if (!Array.isArray(devices) || devices.length > 4096) return null;
+    const seen = new Set(), rows = [];
+    for (const device of devices) {
+      if (!device || typeof device !== "object" || typeof device.id !== "string" ||
+          !/^dev_[0-9a-f]{16}$/.test(device.id) || seen.has(device.id)) continue;
+      seen.add(device.id);
+      const name = [device.display_name, device.name].find(value => typeof value === "string" && value.trim());
+      rows.push({id: device.id, label: name ? name.trim().slice(0, 200) : "Device"});
+    }
+    return rows.sort((a,b) => a.label.localeCompare(b.label) || a.id.localeCompare(b.id));
+  }
+  refreshSelector(force = false) {
+    if (!this._deviceSelect || !this._deviceFilter) return;
+    const rows = this.deviceRows();
+    const query = this._deviceFilter.value.trim().toLocaleLowerCase();
+    const signature = JSON.stringify([rows, query]);
+    if (!force && signature === this._selectorSignature) return;
+    // A focused native popup can be closed by changing its option children.
+    // Keep the old options until blur, and revalidate a selection against the
+    // newest inventory before making its read request.
+    if (!force && (document.activeElement === this._deviceSelect || this._deviceSelect.matches(":focus"))) return;
+    this._selectorSignature = signature;
+    const select = this._deviceSelect;
+    const placeholder = this.element("option", "Select device"); placeholder.value = "";
+    const options = [placeholder];
+    const filtered = (rows || []).filter(row => !query || (row.label + " " + row.id).toLocaleLowerCase().includes(query));
+    for (const row of filtered) {
+      const option = this.element("option", row.label + " (" + row.id + ")");
+      option.value = row.id; options.push(option);
+    }
+    select.replaceChildren(...options);
+    select.value = ""; select.disabled = rows === null || filtered.length === 0;
+    this._deviceHelp.textContent = rows === null ? "Inventory unavailable" : filtered.length + " of " + rows.length + " devices";
+  }
+  canChangeDevice() {
+    return !this._configuredAsset && this.config.asset_id && !this.operation &&
+      !HIOC_PENDING.has(this.config.asset_id) && !["loading","saving","reconciling","uncertain"].includes(this.phase);
+  }
+  changeDevice() {
+    if (!this.canChangeDevice()) return;
+    delete this.config.asset_id; this.loaded = false;
+    this.confirmed = null; this.draft = null; this.status = null;
+    this.statusPhase = "unavailable"; this.phase = "loading";
+    ++this.generation; ++this.statusGeneration; this.render();
+  }
+  controlStyle(node) {
+    Object.assign(node.style, {
+      display: "block", width: "100%", maxWidth: "100%", minWidth: "0",
+      boxSizing: "border-box", minHeight: "44px", padding: "10px 12px",
+      font: "inherit", lineHeight: "1.4", borderRadius: "8px",
+      border: "1px solid var(--divider-color, #66788a)",
+      background: "var(--card-background-color, #1b2635)",
+      color: "var(--primary-text-color, #e6eef7)", margin: "6px 0 12px",
+      colorScheme: "light dark",
+    });
+    return node;
   }
   getCardSize() { return 5; }
   async service(service, data) {
@@ -103,25 +170,44 @@ class HiocAssetEditor extends HTMLElement {
   }
   element(tag, text) { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; return node; }
   render() {
-    this.replaceChildren(); if (!this.config) return;
+    this.replaceChildren(); this._deviceSelect = null; this._deviceFilter = null; this._deviceHelp = null;
+    this._selectorSignature = null; if (!this.config) return;
+    this.style.display = "block"; this.style.minWidth = "0"; this.style.maxWidth = "100%";
     const card = this.element("ha-card"); card.setAttribute("header", "HIOC Asset policy");
-    const body = this.element("div"); body.style.padding = "16px";
+    const body = this.element("div"); Object.assign(body.style, {padding:"16px", minWidth:"0", maxWidth:"100%", boxSizing:"border-box"});
     if (!this.config.asset_id) {
       body.append(this.element("p", "Select a discovered device to read its policy. Viewing creates no Asset."));
-      const devices = this._hass?.states?.[this.config.inventory_entity]?.attributes?.devices;
-      const select = this.element("select"); select.setAttribute("aria-label", "Asset device");
-      const placeholder = this.element("option", "Select device"); placeholder.value = ""; select.append(placeholder);
-      if (Array.isArray(devices) && devices.length <= 4096) {
-        const seen = new Set();
-        for (const device of devices) if (/^dev_[0-9a-f]{16}$/.test(device.id || "") && !seen.has(device.id)) {
-          seen.add(device.id); const option = this.element("option", `${device.display_name || device.name || "Device"} (${device.id})`);
-          option.value = device.id; select.append(option);
+      const filterLabel = this.element("label", "Find device");
+      const filter = this.controlStyle(this.element("input")); filter.type = "search";
+      filter.placeholder = "Search device name or ID"; filter.setAttribute("aria-label", "Find device");
+      filter.addEventListener("input", () => this.refreshSelector(true));
+      filterLabel.append(filter); body.append(filterLabel);
+      const deviceLabel = this.element("label", "Discovered device");
+      const select = this.controlStyle(this.element("select")); select.setAttribute("aria-label", "Asset device");
+      select.addEventListener("blur", () => this.refreshSelector());
+      select.addEventListener("change", () => {
+        const key = select.value;
+        if (!key) return;
+        if (!(this.deviceRows() || []).some(row => row.id === key)) {
+          this.refreshSelector(true); this._deviceHelp.textContent = "Device no longer present. Select again."; return;
         }
-      } else select.disabled = true;
-      select.addEventListener("change", () => { if (select.value) { this.config.asset_id = select.value; this.loaded = true; void this.reload(); } });
-      body.append(select); card.append(body); this.append(card); return;
+        this.config.asset_id = key; this.loaded = true; void this.reload();
+      });
+      deviceLabel.append(select); body.append(deviceLabel);
+      const help = this.element("p"); help.setAttribute("role", "status");
+      Object.assign(help.style, {margin:"4px 0 0", color:"var(--secondary-text-color, #aab9c8)", fontSize:"0.88em"});
+      body.append(help); this._deviceSelect = select; this._deviceFilter = filter; this._deviceHelp = help;
+      card.append(body); this.append(card); this.refreshSelector(true); return;
     }
-    body.append(this.element("p", this.config.asset_id));
+    if (!this._configuredAsset) {
+      const change = this.element("button", this.confirmed && this.draft && Object.keys(this.draft).some(key => this.draft[key] !== this.confirmed[key])
+        ? "Discard unsaved changes and change device" : "Change device");
+      change.disabled = !this.canChangeDevice(); this.controlStyle(change);
+      change.addEventListener("click", () => this.changeDevice()); body.append(change);
+    }
+    const selected = (this.deviceRows() || []).find(row => row.id === this.config.asset_id);
+    const identity = this.element("p", selected ? selected.label + " (" + this.config.asset_id + ")" : this.config.asset_id);
+    identity.style.overflowWrap = "anywhere"; body.append(identity);
     const messages = {loading: "Loading saved policy", unavailable: "Unavailable / unauthorized; no policy assumed",
       ready: "Backend-confirmed policy; unsaved drafts remain separate", saving: "Saving; awaiting backend confirmation",
       conflict: "Revision conflict: reload, then explicitly reapply your edit", failed: "Save failed; confirmed policy retained",
@@ -157,7 +243,7 @@ class HiocAssetEditor extends HTMLElement {
         reset.addEventListener("click", () => { this.draft[key] = null; this.render(); }); row.append(reset); body.append(row);
       }
       if (this.draft.infrastructure_device === true) {
-        const label = this.element("label", "Infrastructure Type "); const select = this.element("select"); select.disabled = !enabled;
+        const label = this.element("label", "Infrastructure Type "); const select = this.controlStyle(this.element("select")); select.disabled = !enabled;
         for (const [value, title] of [["", "Unassigned / Unknown"], ...HIOC_TYPES]) {
           const option = this.element("option", title); option.value = value; select.append(option);
         }

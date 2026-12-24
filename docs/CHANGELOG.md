@@ -1,3 +1,7 @@
+## 2026-12-23 Phase 7B.2 Asset editor interaction correction candidate (Costa Rica)
+
+- Operator reported dropdown immediately closes and overflows the HIOC Asset policy card. Preserve selector DOM during unrelated HA updates, defer actual option changes during focus, add themed width-contained search and explicit safe device switching. Five DOM fixture tests and three delivery guard unit tests pass; actual HA/browser proof and v2 closure receipts pending. Prepared exact single-file disabled JavaScript delivery with backup and HTTP byte verification, no HA restart or activation. No production mutation or acceptance inferred; PE-7.4 remains in progress.
+
 ## 2026-12-18 Phase 7B.1 formal closure (Costa Rica)
 
 - Owner explicitly approved the native-qualified numeric observation profile and exact tested mapping. Phase 7B.1 COMPLETE/PASS upon verified publication; 54 affected-scope tests and six native rounds/36 requests already PASS. No recurring activation, runtime writes or PE-7.4 authorization. Next existing checkpoint: Phase 7B.2 / PE-7.4 bounded functional acceptance. See [closure](PE7_PHASE7B1_SOURCE_AUTHORITY_DECISION.md#formal-phase-7b1-closure-and-downstream-handoff).
