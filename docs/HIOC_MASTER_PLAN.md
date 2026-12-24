@@ -10467,6 +10467,16 @@ for the 21 reported differences (one session candidate, not adjudicated); the
 original migration C21 gap and all earlier unadjudicated differences remain
 binding.
 
+Operator subsequently reported that after HA returned from the restoration
+restart, the entire Tuya integration's devices were unavailable/not showing
+until the operator manually reloaded Tuya. This is an observed collateral
+HA recovery issue, not evidence of HIOC causation. Exact configuration and
+operator-disabled restoration are verified within their narrow scope, but full
+HA operational recovery was not uninterrupted or independently established.
+Before any further authorized Core restart, incorporate a bounded Tuya and HA
+service-readiness/recovery check; do not automatically reload other integrations
+or initiate a restart for this report.
+
 **Next action:** one PI5 read-only diagnosis against the exact retained
 activation intent/receipt and original configuration, bounded existing startup
 logs, and the actual Core container's installed YAML loader, API imports and

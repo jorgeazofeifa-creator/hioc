@@ -724,6 +724,19 @@ retry, no recurring activation, no notification or observation grant.
   25 historical and three fresh unadjudicated differences and original
   migration capture gap remain preserved.
 
+Additional operator report: once Home Assistant returned after the restoration
+restart, all Tuya devices/the whole Tuya integration were not working; the
+operator manually reloaded the integration so the instances would show up.
+No independent Tuya log or failure timestamp is available in this report.
+Preserve the original restoration receipt (configuration and operator-service
+state only); do not infer complete HA functional recovery, an enduring Tuya
+fault, a HIOC-caused Tuya fault or a common cause with the operator activation
+failure. Before any next authorized HA Core restart, include bounded Tuya and
+HA service-readiness verification across activation/restoration and explicitly
+surface unrelated integration recovery issues. No additional restart or
+integration reload authorized by this report. The already published HIOC
+read-only diagnosis remains the immediate action unchanged.
+
 Root cause not established by timeout. The original wait_ha collapsed all
 polling exceptions into one error; ha_cli did not retain individual check/restart
 messages. Next bounded read-only runner `tools/pe74_operator_diagnosis.py`
