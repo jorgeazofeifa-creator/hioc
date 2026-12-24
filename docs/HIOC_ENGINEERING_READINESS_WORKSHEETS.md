@@ -755,6 +755,71 @@ required; failure of the diagnostic itself is not proof of activation cause.
 real Core results pending. Retain prior attempt immutably; no repeated migration,
 trust provisioning, original session or changes to later roadmap phases.
 
+### Native activation diagnosis and YAML setup candidate — 2026-12-23
+
+Native diagnostic at `a2f8c21fd9a8b30b302683c1d595328861a92c02` returned
+PE74_RETAINED_ACTIVATION_DIAGNOSIS, production_mutated=false,
+restart_attempted=false, operator_loaded=false, operator_services_present=false.
+Retained receipt SHA
+`2d4eaf6ca8d73e01a4088911496416f31bcd14fba6fab34684f4cccc2b6ea7e0`,
+intent SHA
+`63e79921813edb609f04a44e2520a3590cea44c46e2b567467c3fe9d5fe02718`,
+retained operator include SHA
+`e6f06e550b029dcf6770858435a53b006902166a6e10ca350546d294a45b70e4`,
+restored configuration SHA
+`8354458bbd56ee9e1edea43f926d9825c36423a0b66b9934bc85037fe51501f1`.
+Nine Core stages PASS: real YAML loader, exact service imports, installed
+operator module, four private credential path checks, real Client construction,
+real YAML contract. Actual Core config processor SHA
+`25bf491ebcaf39d8f22d86ff58430684d51ea9197c669b5d46ee3fb33aa69c93`;
+references CONFIG_SCHEMA and async_validate_config; installed integration
+has no CONFIG_SCHEMA or PLATFORM_SCHEMA. Bounded Docker log two discovery
+mentions only, no classified setup failure/completion; local log absent and .1
+zero domain mentions. No live registration attempted. Do not infer definitive
+activation cause from log absence or loader value equality.
+
+Source review identified a specific silent-skip branch at async_setup:
+annotated YAML mappings can be dict subclasses retained by HA configuration
+processing; exact type check skips nested role handling and finds no root
+enabled key. Existing generic Python fixture and prior native value-equality
+check missed this behavior. Source references:
+https://github.com/home-assistant/core/blob/dev/homeassistant/config.py
+and https://annotatedyaml.readthedocs.io/en/stable/annotatedyaml.html .
+Upstream code is explanatory; actual local Core version/behavior will be the
+authority. The candidate adds a recursive, JSON-compatible local YAML
+normalizer only, preserving strict request payload/actor/response verification,
+backend authorization and all existing disabled switches. Old SHA
+`ebf4d61bdc2bdd1d5757d420c0fd520c08101ff665976d8128c105eb8ad2547d`,
+new SHA
+`34aa993c496e17bf313d36ebd44cbc6b2721f4293227f0b20018a0866bc3f9a7`.
+114/114 affected engineering tests passed, including original annotated
+silent skip, corrected exact five operator registration intents, disabled
+candidate no registration, strict malformed config/wire rejection and
+conditional delivery proof gate.
+
+`tools/pe74_ha_yaml_fix.py`: one actual native differential against the pinned
+retained operator YAML, exact installed source, exact Core config processor
+and modified candidate bytes. In a separate Core Python process, actual YAML
+loader and config processor are exercised with a closed integration fixture
+and an isolated in-memory service registrar, not a real HA instance. Actual
+Client constructor permitted; no service handlers, network, file mutation or
+subprocess in the isolated comparison (audit guard); explicit enabled and
+disabled controls. Only if original annotated config reproduces zero
+registration and corrected config produces five with matching client count,
+and disabled produces zero, can next explicit approval
+PE74_DISABLED_HA_YAML_FIX_APPROVED permit a one-file disabled replacement.
+Root-only /data/.hioc-pe74-ha-yaml-fix-v1 transaction, original byte backup,
+prior receipt and config hashes, durable intent, exact target metadata,
+atomic replace and separate fresh Core/destination verification and receipt.
+No HA Core restart, YAML mutation, service activation, credential changes,
+Asset writes, new observation/notification grants or recurring activation. No
+automatic retries or rollback on unexpected post-intent drift; review retained
+transaction if STOP. Prior session remains immutable, old PE73 delivery
+manifest untouched. The approval is limited to this disabled file replacement,
+not any future activation. Native comparison and any actual delivery pending.
+Tuya recovery and live UI remain required at the next separately authorized
+finite activation; P matrix and protection reviews still outstanding.
+
 ## 3. PE-8 functional-impact interface proposal
 
 PROPOSED ONLY; no runtime schema, source permission, relationship type, endpoint,

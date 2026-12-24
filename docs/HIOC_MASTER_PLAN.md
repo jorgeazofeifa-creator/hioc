@@ -8988,7 +8988,7 @@ PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authoriz
 | Initial Living Inventory | ✅ Complete |
 | Phase 7A - Passive Living Inventory | COMPLETE — passive foundation with explicit mandatory transfers; verified formal publication closure |
 | Phase 7B.1 - Targeted Known-Asset Observation | COMPLETE/PASS — qualified bounded source, native evidence and owner-approved profile/mapping; no recurring activation |
-| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 preparation/readiness verified; first finite HA activation stopped safely, zero creates, native diagnosis next; P acceptance remains; PE-7.5/6 then PE-8/9/10 with approved retention placement |
+| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 preparation/readiness verified; first finite HA activation stopped safely, zero creates, native YAML differential and conditional disabled correction next; P acceptance remains; PE-7.5/6 then PE-8/9/10 with approved retention placement |
 | Phase 7B.3 - Broader Safe Active Discovery | PLANNED; original broad scope and safeguards preserved |
 | DHCP Service Health & Capacity Monitoring | ⏳ Planned |
 
@@ -10443,7 +10443,7 @@ revalidation and RECORDED evidence limitation. See [durable reconciliation closu
 
 ## Next Planned Task
 
-### CURRENT — Phase 7B.2 / PE-7.4 finite operator activation stopped safely — 2026-12-23
+### CURRENT — Phase 7B.2 / PE-7.4 HA YAML setup defect candidate — 2026-12-23
 
 Phase 7B.1 remains COMPLETE/PASS within its approved scope. The PE-7.4 disabled
 runtime delivery, dedicated trust, empty schema-2.0 migration, initialized engine,
@@ -10477,20 +10477,48 @@ Before any further authorized Core restart, incorporate a bounded Tuya and HA
 service-readiness/recovery check; do not automatically reload other integrations
 or initiate a restart for this report.
 
-**Next action:** one PI5 read-only diagnosis against the exact retained
-activation intent/receipt and original configuration, bounded existing startup
-logs, and the actual Core container's installed YAML loader, API imports and
-local TLS client construction. The old runner swallowed individual polling
-exceptions; its timeout alone cannot establish the cause. Report only
-sanitized categories and stage outcomes; no config, key or raw log export.
-No HA restart, no retry of the stopped transaction, no creation or other
-production mutation. Correct the evidenced issue, independently test and
-prepare a distinct finite authorization only when justified. Preserve both
-the failed attempt and earlier receipts; do not waive C21/C23/C24 or the full
-applicable P matrix. See [worksheet outcome and next action](HIOC_ENGINEERING_READINESS_WORKSHEETS.md#finite-operator-session-outcome--2026-12-23).
-110/110 affected engineering tests passed (including diagnostic classification
-and helper compilation); actual Core diagnosis has not yet run. PE-7.4 stays
-IN_PROGRESS / NOT_ACCEPTED. PE-7.5/6, retention and PE-8/9/10 retain approved order.
+**Native diagnosis returned:** PI5 PE74_RETAINED_ACTIVATION_DIAGNOSIS.
+All nine actual Core read-only stages passed (HA YAML parsing, exact service API
+imports, installed module load, four private path checks, TLS Client
+construction, actual config processor inspection). No live registration
+attempted. The bounded Docker log classified only two custom-component
+discovery mentions; no classified setup failure or completed setup. Local
+logs missing/no matching domain records. Original config restored SHA matched,
+operator component and services absent; no restart or mutation. See worksheet
+for exact evidence identities. This does not establish the first activation
+root cause by itself.
+
+A concrete source defect fits the observed outcome: HA's annotated YAML loader
+can yield dict/list/str subclasses; the product integration's exact
+`type(settings) is dict` check skips the wrapped operator branch, then returns
+success with no services. Other strict nested config type checks can likewise
+reject annotated values. The previous native loader test checked value equality
+but not type or actual isolated setup. Upstream HA source preserves mapping
+subclasses during annotation handling; the installed Core must independently
+reproduce the defect. The branch candidate normalizes only local YAML input
+at the setup boundary, not signed requests, actor checks, service schemas,
+authorization or backend protocol. 114/114 affected engineering tests pass,
+including differential fixture proving original zero registrations vs corrected
+five; disabled candidate remains zero.
+
+**Next action:** run the exact native differential against the retained include
+and actual Core config-processing pipeline, without creating a real HA
+instance, starting services, calling their handlers, sending network traffic
+or restarting HA. Only if original annotated configuration returns true with
+zero registrations and the candidate registers exactly five in the isolated
+recorder (and disabled candidate registers none), may the user explicitly
+authorize one disabled Python file replacement with exact original backup,
+durable intent, atomic write and fresh verification. If any proof/guard fails,
+stop without delivery; if delivery fails after intent, preserve evidence and
+do not retry. No configuration YAML changes, trust change, evaluation, creation,
+scheduler or restart. The original accepted PE-7.3 manifest/receipt remains
+immutable; the distinct PE-7.4 corrective delivery receipt binds the successor
+file hash. Then prepare a distinct finite UI authorization with actual
+startup evidence and Tuya recovery verification. The 21 unadjudicated PI3
+differences, historical migration gap and full applicable P acceptance remain
+binding. PE-7.4 stays IN_PROGRESS / NOT_ACCEPTED. PE-7.5/6, retention and
+PE-8/9/10 retain approved order.
+
 
 ### Historical — Phase 7B.2 / PE-7.4 first finite actual operator UI session preparation — 2026-12-23
 

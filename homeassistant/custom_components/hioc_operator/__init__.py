@@ -227,8 +227,26 @@ def validate_response(value, operation, payload):
     return value
 
 
+def normalize_ha_yaml(value):
+    """Remove HA YAML annotation subclasses only at the local config boundary.
+
+    Leave all request/assertion/response validators strict. HA's YAML loader
+    can return dict/list/str subclasses even after its config processing;
+    the nested role settings must be plain JSON-compatible values.
+    """
+    if isinstance(value, dict):
+        require(all(isinstance(key, str) for key in value))
+        return {str(key): normalize_ha_yaml(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [normalize_ha_yaml(item) for item in value]
+    if isinstance(value, str):
+        return str(value)
+    require(value is None or type(value) in (bool, int, float))
+    return value
+
+
 async def async_setup(hass, config):
-    settings = config.get(DOMAIN)
+    settings = normalize_ha_yaml(config.get(DOMAIN))
     if type(settings) is dict and set(settings) <= {'operator', 'notifications', 'observations'}:
         operator, observation = settings.get('operator'), settings.get('observations')
         if operator and operator.get('enabled') is True and observation and observation.get('enabled') is True:
