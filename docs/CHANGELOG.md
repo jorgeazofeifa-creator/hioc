@@ -1,3 +1,7 @@
+## 2026-12-24 Phase 7B.2 interrupted HA restoration recovery-aware continuation
+
+- Owner-supplied native HA receipt identifies KeyboardInterrupt during planned restoration; no configured baseline restoration or disabled operator state confirmed. PI5 v2 stopped pre-mutation. Original pinned v1 explicit recovery path instructed, result pending. V3 independently accepts only successful native recovery receipt and original intent; optionally admits a second zero-step idle timeout only with exact baseline, captured differences and absence of prior gates. Four focused isolated tests PASS. No native recovery or transition acceptance inferred.
+
 ## 2026-12-24 Phase 7B.2 zero-step transition timeout; bounded continuation
 
 - PI3 idle timeout after ten minutes; zero steps/probes, exact store/engine/observation unchanged, both test events pending/ungranted, no listener or recurring activation. Ten protected differences retained without attribution. PI5 active at last report; restore first. Separate v2 runner verifies old native receipt/captures and HA restored baseline before new finite session; readiness window twenty minutes and browser refresh/target-selection before first sample. Same ten guarded saves and two source rounds; three focused isolated tests PASS, native continuation pending.
