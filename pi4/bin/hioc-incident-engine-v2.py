@@ -417,7 +417,7 @@ def run_availability_cycle(service, engine, policy_profiles, observations, evalu
     return dict(projection=projection, outcomes=outcomes)
 
 
-def pe7_main(initialize=False):
+def pe7_main(initialize=False, recurring_receipt=None):
     """Explicit disabled-by-default entry; replaces, never nests, the old outer flock."""
     from hioc.asset_policy import PolicyStore, PolicyService
     from hioc.assets import AssetLock
@@ -453,10 +453,27 @@ def pe7_main(initialize=False):
         engine.write(state)
     if legacy_result:
         return legacy_result
-    raw = store.read_bytes(STATE_DIR/'pe7'/'observations.json')
-    observed = strict_json(raw, limit=262144, depth=6)
-    keys(observed, ('schema_version', 'observations'))
-    require(observed['schema_version'] == '1.0' and type(observed['observations']) is list)
+    if recurring_receipt is None:
+        # Retain the explicit historical entry's original behavior.
+        raw = store.read_bytes(STATE_DIR/'pe7'/'observations.json')
+        observed = strict_json(raw, limit=262144, depth=6)
+        keys(observed, ('schema_version', 'observations'))
+        require(observed['schema_version'] == '1.0' and type(observed['observations']) is list)
+        rows = observed['observations']
+    else:
+        # Never reuse an old or ambiguously submitted snapshot in recurring mode.
+        # Incomplete/failed collection freezes PE-7 without discarding legacy work.
+        from hioc.availability_recurrence import acknowledged_rows
+        rows = []
+        if recurring_receipt != 'UNAVAILABLE':
+            try:
+                raw = store.read_bytes(STATE_DIR/'pe7'/'observations.json')
+                rows = acknowledged_rows(strict_json(raw, limit=262144, depth=6), recurring_receipt)
+            except (OSError, ValueError, TypeError, KeyError):
+                print('PE7_CURRENT_RECEIPT_UNCONFIRMED', file=sys.stderr)
+        # This explicit qualification entry never dispatches, even if an
+        # unexpected configuration change occurs after the orchestrator check.
+        settings['notifications_enabled'] = False
     configuration = cfg()
     transport = BoundedNotificationTransport(configuration, 'home/infrastructure/hioc/incidents/pe7/transitions') if settings['notifications_enabled'] else None
     def publish_projection(projection):
@@ -476,14 +493,26 @@ def pe7_main(initialize=False):
                 active_system=derived.get('system', 'HIOC'))
             save_json(SUMMARY_FILE, summary_value)
         publish_all(configuration.get('HIOC_BASE_TOPIC', 'home/infrastructure/hioc'), configuration)
-    result = run_availability_cycle(PolicyService(store), engine, settings['policy_profiles'], observed['observations'],
+    result = run_availability_cycle(PolicyService(store), engine, settings['policy_profiles'], rows,
         datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%fZ'),
         operator_enabled=lambda: settings['notifications_enabled'], transport=transport, publisher=publish_projection)
-    print(json.dumps({'result':'evaluated', 'case_count':result['projection']['total_case_count']}, separators=(',', ':')))
+    report = {'result':'evaluated', 'case_count':result['projection']['total_case_count']}
+    if recurring_receipt is not None:
+        report.update(current_receipt_matched=bool(rows), notifications_enabled=False)
+    print(json.dumps(report, separators=(',', ':')))
     return 0
 
 
 if __name__ == "__main__":
+    if len(sys.argv)==3 and sys.argv[1]=='--pe7-recurring-cycle':
+        try:
+            from hioc.availability_contract import hex_digest
+            receipt=sys.argv[2]
+            if receipt!='UNAVAILABLE': hex_digest(receipt)
+            raise SystemExit(pe7_main(recurring_receipt=receipt))
+        except Exception:
+            print('PE7_RESULT=FAIL_CLOSED', file=sys.stderr)
+            raise SystemExit(1)
     if sys.argv[1:] in (['--pe7-cycle'], ['--pe7-initialize']):
         try:
             raise SystemExit(pe7_main(initialize=sys.argv[1] == '--pe7-initialize'))
