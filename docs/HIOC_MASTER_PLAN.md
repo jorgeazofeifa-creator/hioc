@@ -8994,8 +8994,8 @@ PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authoriz
 
 ## Current Objective
 
-### CURRENT — Phase 7A and Phase 7B.1 closure; Phase 7B.2 handoff
 ### CURRENT — Phase 7B.2 / PE-7.5 preparation after scoped PE-7.4 closure
+
 Phase7A and Phase7B.1 closures remain accepted. PE-7.4 is accepted for the two verified Assets under the explicit scoped equivalent-evidence disposition, not an unconditional original historical P PASS. Next: PE-7.5 source/scheduler/notification engineering and pre-activation qualification, then separate bounded operational authorization and A acceptance. The original A criteria, PE-7.6 and approved downstream order remain unchanged. 
 [Authoritative successor](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md).
 
