@@ -2582,7 +2582,7 @@ Phase7B.2 Availability and Intelligence retaining separate PE-7.4/5/6 -> PE-8/9/
 and the explicit post-PE-7.6 retention-policy insertion; Phase7B.3 Broader Safe Active
 Discovery. [Entry/exit and preserved scope](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md#approved-structure-and-publication-gate).
 The original broader-discovery text below is preserved under Phase7B.3, not replaced
-by targeted monitoring. Phase7B.1 is COMPLETE/PASS within its finite source-qualification boundary. Phase7B.2 / PE-7.4 is IN_PROGRESS: disabled source/trust and bounded preparation verified; native HA YAML fix delivered disabled; second finite operator session stopped with zero creations, confirmed HA restoration and Tuya baseline recovery; corrected editor delivered disabled; third finite UI session verified two creations with HA restored; native creation evidence review verified seven scoped changes; actual outage and recovery lifecycle passes across two bounded sessions; ten finite policy transitions and cancellation of both ungranted test events verified from operator-supplied PI3 output; HA restored disabled with full Tuya baseline recovery. Independent retained protection and remaining original P/T acceptance remain open. Phase7B.3 stays planned; no recurring activation or broader discovery is authorized.
+by targeted monitoring. Phase7B.1 is COMPLETE/PASS within its finite source-qualification boundary. Phase7B.2 / PE-7.4 is COMPLETE/PASS_WITH_RETAINED_LIMITATIONS for the two approved Assets under the owner-approved scoped equivalent-evidence disposition (2026-12-25). PE-7.5 is the next checkpoint; recurring activation and notifications remain disabled pending its separate gate. Phase7B.3 stays planned; broader discovery is not authorized.
 
 ### Phase 7B - Safe Active Discovery
 
@@ -8969,7 +8969,7 @@ Tracked by Git history. Do not update this document solely to record documentati
 Phase 7A - Passive Living Inventory: COMPLETE — accepted passive foundation with
 explicit mandatory transfers, formally closed through verified governance publication.
 PHASE7A_STATUS=COMPLETE_PASSIVE_FOUNDATION_WITH_EXPLICIT_TRANSFERS.
-Phase7B.1 Targeted Known-Asset Observation is COMPLETE/PASS — bounded source qualification and owner-accepted profile/mapping. Current checkpoint: Phase7B.2 / PE-7.4 IN_PROGRESS; disabled source/trust and bounded preparation verified, native HA YAML fix delivered disabled; second finite operator session encountered the Asset editor interaction defect, stopped with zero creations and confirmed disabled HA restoration/Tuya recovery. Corrected editor delivered disabled; third finite UI session verified two actual creations and HA restoration. Creation evidence review verified seven scoped changes; actual outage and recovery lifecycle passes across two bounded sessions; ten finite policy transitions and cancellation of both ungranted test events verified from operator-supplied PI3 output; HA restored disabled with full Tuya baseline recovery. Independent retained protection and remaining original P/T acceptance remain open.
+Phase7B.1 Targeted Known-Asset Observation is COMPLETE/PASS — bounded source qualification and owner-accepted profile/mapping. PE-7.4 COMPLETE/PASS_WITH_RETAINED_LIMITATIONS — owner-approved bounded equivalent evidence and consolidated repository review; original historical C21/C23 gaps retained. Current checkpoint: PE-7.5 preparation; recurring activation and notification authority remain disabled.
 PHASE7B1_STATUS=COMPLETE/PASS.
 PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authorized.
 
@@ -8988,24 +8988,17 @@ PE-7 remains IN_PROGRESS; PE-7.3 COMPLETE/PASS. No recurring activation authoriz
 | Initial Living Inventory | ✅ Complete |
 | Phase 7A - Passive Living Inventory | COMPLETE — passive foundation with explicit mandatory transfers; verified formal publication closure |
 | Phase 7B.1 - Targeted Known-Asset Observation | COMPLETE/PASS — qualified bounded source, native evidence and owner-approved profile/mapping; no recurring activation |
-| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 preparation/readiness verified; native HA YAML correction delivered disabled, second finite UI session stopped with zero creations and confirmed HA restoration/Tuya recovery; corrected editor delivered disabled; third finite UI session PASS for two exact creations and HA restoration; creation evidence review verified seven scoped changes; bounded source/evaluation and ten policy transitions verified; both test events cancelled; independent protection and remaining P/T acceptance remain; PE-7.5/6 then PE-8/9/10 with approved retention placement |
+| Phase 7B.2 - Availability and Intelligence | IN_PROGRESS: PE-7.4 COMPLETE/PASS_WITH_RETAINED_LIMITATIONS (two approved Assets); PE-7.5 recurring operation qualification next, then PE-7.6 final closure; PE-8/9/10 with approved retention placement unchanged |
 | Phase 7B.3 - Broader Safe Active Discovery | PLANNED; original broad scope and safeguards preserved |
 | DHCP Service Health & Capacity Monitoring | ⏳ Planned |
 
 ## Current Objective
 
 ### CURRENT — Phase 7A and Phase 7B.1 closure; Phase 7B.2 handoff
-
-Phase7A is formally closed through the authorized publication/independent remote/
-clean-tree gate, as the accepted passive foundation with explicit mandatory
-transfers. All188 ledger entries and original PE-7 P/A/future criteria remain.
-Phase7B.1's source-specific semantic decision and exact tested numeric profile/mapping
-are owner-approved; implementation and finite PI3 qualification passed. Phase7B.1 is
-COMPLETE/PASS on verified closure publication. The next single checkpoint is PE-7.4
-bounded functional acceptance within Phase7B.2. Separate authority and all original
-production criteria remain required; no recurring activation or downstream
-production qualification is authorized by this closure.
+### CURRENT — Phase 7B.2 / PE-7.5 preparation after scoped PE-7.4 closure
+Phase7A and Phase7B.1 closures remain accepted. PE-7.4 is accepted for the two verified Assets under the explicit scoped equivalent-evidence disposition, not an unconditional original historical P PASS. Next: PE-7.5 source/scheduler/notification engineering and pre-activation qualification, then separate bounded operational authorization and A acceptance. The original A criteria, PE-7.6 and approved downstream order remain unchanged. 
 [Authoritative successor](PE7_TARGETED_OBSERVATION_AND_ROADMAP_AMENDMENT.md).
+
 
 ### Historical objectives before the approved realignment (preserved)
 
@@ -10443,7 +10436,33 @@ revalidation and RECORDED evidence limitation. See [durable reconciliation closu
 
 ## Next Planned Task
 
-### CURRENT — Phase 7B.2 / PE-7.4 protection metadata review completed; bounded equivalent-evidence disposition proposed — 2026-12-25
+### CURRENT — Phase 7B.2 / PE-7.4 scoped acceptance and PE-7.5 handoff — 2026-12-25
+
+**PE74_STATUS=COMPLETE/PASS_WITH_RETAINED_LIMITATIONS; disposition=ACCEPT_WITH_SCOPED_EQUIVALENT_EVIDENCE.** Owner explicitly approved the preceding five-clause proposal in conversation on 2026-12-25 ("Aprobado, sigamos"). This is a limited governance decision, not a retrospective finding of complete original P evidence. The consolidated repository/evidence review below uses the separately executed native read-only reviewers, original operator-supplied receipts and accepted R/affected-scope evidence; it is not a new native execution or external third-party certification. The original contract, historical receipts and A criteria are preserved.
+
+Exact scope: target ref `7ff417d97761bf022d39772bdf6fa61e65665acc560cf5787dec1651d73194e9` Expected ON and peer ref `204d2173f0536afb0c6606e3a967dcad81ac98584e783cf612aee7e6c8b4fb49` Expected OFF, both infrastructure OFF/type unassigned, accepted PI3 mapping `2cb41980d20af5ba33daf9104d8b31bf4f418e34ec9b525a7886844ad99a411e`. No new Assets, authority, source or monitoring grants. HA observation remains disabled.
+
+Consolidated acceptance review (original C01–C24/T01–T14 references in preceding reconciliation):
+
+| Criteria | Bounded disposition / limitations |
+| --- | --- |
+| C01–C03 / T01–T02, T08–T13 | Actual two authenticated creations and versioned policy changes; exact strong attachment and independent controls/type retention; native isolated identity T12/T13 plus accepted R schema/identity fixtures. No live identity fault or comprehensive visual null/type/theme coverage inferred. |
+| C04–C06 | Durable empty-store migration 1.0 to 2.0, verified backup/marker/revision and subsequent durable revision chain; real editor reloads and HA restoration. Retained R version dispatch, migration/rollback, privacy and draft tests supply negative/fault evidence. No live destructive rollback, complete UI presentation or newly proven PE-6 projection claimed. |
+| C07–C11 | Actual authenticated HA saves and dedicated PI3 mTLS/HMAC ingress; bounded ACL/no HA observation grant; T14 native backend conflict, retained committed step applied without duplicate save. Accepted security/Asset/HA/local-source tests cover wrong actor/cert, signature, nonce/replay, schema, origin, quota, conflicts and uncertainty; no live adversarial or visual conflict test implied. |
+| C12–C14 | T01/T02 actual creations; T03–T11 native applied transitions; T12/T13 native isolated; T14 native backend and retained UI fixtures. Qualified targeted network profile, native six-round outage/recovery, source-stop/freshness/stale/identity fixtures and 7B.1 affected-scope evidence. No all-source or all-fault live claim. |
+| C15 | Accepted HA association evidence remains distinct from network observation. HA observation grant denied/not enabled; live source-specific mapping/state/denial P required before any such grant. No authority inferred from HA health checks. |
+| C16–C18 | Native three negatives and grace, distinct two-positive recovery, OFF peer, stable warning episode, suppression/re-enable with fresh post-resume evidence. Four durable test events cancelled, none granted or sent. Retained evaluator/security regression covers race/negative boundaries; actual delivery and cadence remain A. No claim of verified multi-asset simultaneous live outages or public legacy history writer attribution. |
+| C19–C20 | Actual editor delivery and authenticated saves/revision readback, stable selector repair, retained frontend tests including conflict/draft/reload, accepted original R and affected-scope successor checks; no claim of full visual/theme coverage or fresh exhaustive suite. |
+| C21 | Original migration contemporaneous capture INSUFFICIENT_EVIDENCE, unchanged; accepted equivalent only: original durable backup/marker/status, later eight-category captures with hashes and metadata, scoped receipt chains. |
+| C22 | Disabled boundary verified. Actual scheduled job identity, overlap/missed cycle/restart/expiry, three natural cycles and intended delivery remain A; no schedule activation here. |
+| C23 | Original historical writer attribution remains INSUFFICIENT_EVIDENCE. Retained 116 previously unadjudicated post-preparation instances in six families, all 231 classified instances (not unique events), zero exceptional findings under bounded metadata classifier; 3 lock tightenings consistent with exact code, not writer proof. No broad future write permission. |
+| C24 | Consolidated disposition ACCEPT_WITH_SCOPED_EQUIVALENT_EVIDENCE based on independent retained native readers plus exact repository delivery verification and owner-approved limits. This is not unconditional original protected ACCEPT or independent external certification. Preserve original stops/gaps; no retrospective evidence fabrication. |
+
+Exact reviewed evidence anchors: migration/read-only preparation `a35b571c74d5bafcdff860fecefa8fa74c991407927f0fc6cd88d9372857942c`, original empty backup `446e791204110894aad20a6af089b0a6ab090c913f1a11c83e3884e4d4291ad9`; creation review canonical output `58f40265965f4249c730dc40fda594dad8552edacf203988b36ebcab79581a52`; six-round source review canonical output `c8ba996cd3a2ca7de87d345ed7de38809ab6a4738fdcb798f9159c1ffbb6f2a5`; ten-transition review canonical output `b5d07e85b8d5309ec0acb542036f3d1f59bb7233cd7a130fe107a34db36bafff`; open-episode native review receipt `a46d6772d55a12582d21e75e943b2286941e9abdb61906f639457b5470587fa5`; metadata-review canonical output `364c0121024bb830ee60132f60dd05ea294b960583d45260a3bd962ae6d4c3d2`. Final retained store revision 17 hash `3cda0989306aeb8ef4534b16abb72fee8940c17e5eaf41e16e2c2f6c1a41b6b0`, engine `2ffc04f201508213c15591f491827eed634a535c96d846f164e80f5f8b4aab13`, observations `3dc320a68e31fcc737abcdc9c7b0a194172dc6911b48a51f996525b79b18f980`; target/peer policy revisions 9/7, last status STALE/NOT_MONITORED (not live availability). Eleven final delivered source paths cross-checked against exact Git blobs and recorded installed SHA-256 (source, observation, protocol, server, local-source, evaluator, submit CLI, adapter, engine, HA operator module and JS); 11/11 matched. No new production hash read inferred. Tuya baseline exact restored 87 available of 97 registered/present, original configuration restored, zero HIOC operator services, four previously affected entities restored after owner reload; original incomplete receipt preserved. No additional HA restart, probes, edits, dispatch or runtime mutation for this acceptance.
+
+**Next — PE-7.5 (Phase 7B.2), not yet operationally authorized.** Accepted P scope is prerequisite, not permission to start recurring operation. Reuse the exact approved 7B.1 profile; retain one existing incident engine and one intended bounded recurring execution path, not parallel engines or broad discovery. Current submission CLI is finite/interactive (six rounds with NEXT, process-local source epoch); it cannot simply be put in cron. Implement an explicit unattended bounded source entry and durable cadence/epoch semantics across healthy cycles, with expiry/restart/failure fail-closed, no retry or catch-up bursts; preserve least-privilege raw capability and separate source-only trust. Reconcile the existing incident job/lock with the existing `--pe7-cycle` entry and legacy publication so no duplicate engine or nested lock. Inspect actual scheduler, exact runtime/disabled trust and intended notification path/recipient identity before selecting activation delivery, plus rollback and protection capture. Avoid new HA restarts unless justified by actual delivery requirements. Validate affected source/engine/notification scopes in isolation before native activation. Separate approved exact A operation: >=3 consecutive natural cycles, overlap/missed cycle/recovery/expiry and one intended verified delivery per approved event boundary; no old test event dispatch. Preserve all eight-category protection captures and independent A judgment. PE-7.6 final repository-only closure, approved retention placement and PE-8/9/10 order unchanged. No operational action authorized by this record.
+
+### Historical — Phase 7B.2 / PE-7.4 protection metadata review completed; bounded equivalent-evidence disposition proposed — 2026-12-25
 
 Operator-supplied PI3 RETAINED_PROTECTION_METADATA_REVIEWED from source `7b381442d0a26f91d633b9a3c97b20a56051c493`, exact canonical output SHA-256 `364c0121024bb830ee60132f60dd05ea294b960583d45260a3bd962ae6d4c3d2`. Twelve original post-preparation receipt hashes verified: 189 difference instances, 165 metadata compatible (not writer proof), 22 new-object metadata only, 2 exact lock mode tightening. Preparation (both reported intervals) additional 42 classified instances: 33 compatible, 8 new-object metadata only, 1 exact lock tightening. Total 231 instances, not necessarily distinct writes or disjoint intervals. Zero exceptional findings according to the review's bounded classifier; no inferred writer attribution, no protected acceptance, no production mutation or recurrence.
 
