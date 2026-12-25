@@ -10443,7 +10443,42 @@ revalidation and RECORDED evidence limitation. See [durable reconciliation closu
 
 ## Next Planned Task
 
-### CURRENT — Phase 7B.2 / PE-7.4 protection ledger reconciliation; exact Tuya exceptions identified — 2026-12-25
+### CURRENT — Phase 7B.2 / PE-7.4 operator Tuya recovery reported; P criteria reconciliation — 2026-12-25
+
+Owner confirms the four baseline-exception entities were energized, functional through their independent vendor application, unavailable in HA, and all four restored in HA after a single Tuya integration reload (OPERATOR_SUPPLIED). The third similar device was available throughout; there were four affected entities, not five. Do not include private entity IDs. HA Core restart is not required; do not repeat reload. One final read-only original-baseline comparison using already delivered `tools/pe74_ha_tuya_diagnosis.py` remains pending to verify exact recovery, current configuration and operator-disabled state. This confirms a HA integration availability discrepancy as reported by owner, not the physical outage of the affected devices and not proof of a HIOC-caused defect.
+
+Retained P evidence reconciliation against original contract sections 11–13 and the roadmap amendment (repository review, not new native execution or acceptance). R remains retained under PE-7.1/affected-scope policy; A remains PE-7.5, except bounded P portions below. Avoid equating a primary functional PASS with every associated P subcriterion or independent protected acceptance.
+
+| Criterion | Affirmative evidence already available | P limit / disposition |
+| --- | --- | --- |
+| C01 | Explicit two HA creations, expected ON/OFF plus infrastructure toggles and exact backed-up changes. | Actual operator saves corroborated; full four-combination UI/null-vs-OFF presentation reconciliation remains. |
+| C02 | T08–T11 verified native type null/selection, OFF retention and ON restoration. | Other type enum cases retained R; actual visual selector/type restoration not fully captured. |
+| C03 | Two strong explicit creations, durable store and native isolated T12/T13. | No live IP change or ambiguous identity fault; no silent equivalence. |
+| C04 | Actual empty 1.0->2.0 migration, current policy store revision 17, verified payloads and retained R version dispatch. | Live PE-6 projection/provenance and all schema-refusal subclaims not established by empty migration alone. |
+| C05 | Verified durable original backup, marker, status, migration revision 1 and versioned update backups. | Original contemporaneous C21 capture incomplete; native interruption/rollback not asserted from R tests. No remigration or destructive replay. |
+| C06 | Repeated actual HA activation/restoration, editor reloads and backend finite lifecycles; zero unintended creations in stopped sessions. | Full unavailable/draft/no-replay UI evidence not independently captured; Tuya original-baseline recovery read outstanding. |
+| C07 | Real authenticated HA policy saves with verified actor/issuer bindings and per-Asset scopes. | Installed positive behavior established; individual negative identity/role rejection evidence remains to reconcile with retained R. |
+| C08 | Actual mTLS operator and dedicated source-only trust/identity, no HA observation grant. | Live negative TLS/signature/ACL tests not inferred from successful sessions; preserve R and determine affected P scope. |
+| C09 | Native bounded source rejection, closed client contracts and finite exact gates; R validation. | Complete native malformed/forbidden-payload coverage not asserted; source rejection alone cannot prove each case. |
+| C10 | T14 native backend conflict, exactly one commit, durable backup chain, already committed interrupted step 7 applied without resave. | Specific replay/expiry/quota/restart/uncertainty subclaims still to reconcile; UI conflict visibility independent. |
+| C11 | Installed HA-only operator path, no separate direct browser write path delivered; R negative controls. | Actual cross-origin/unauthorized browser behavior not independently captured. |
+| C12 | T01/T02 native creates; T03–T11 native applied transitions; T12/T13 native isolated; T14 native backend. | Full P transition/UI proof not asserted; do not repeat covered saves or outage. |
+| C13 | Phase 7B.1 qualified contract and bounded native source, freshness, stale and pre-resume order rejection. | Clock/epoch/duplicate and failure boundary subclaims retain R; native scope and A natural evidence remain distinct. |
+| C14 | Source failure stops before write, stale expiry, identity failure fixtures, peer OFF, positive/negative native lifecycle. | Not proof of every passive/lease/missing/conflict subcase. No trust expansion. |
+| C15 | Previously accepted HA association R/PE-4; no HA observation grant; exact read-only HA health checks isolated from HIOC. | Health evidence is not HA availability source authority; map original P mapping/denial claims to existing qualified network-source scope without silently waiving them. |
+| C16 | Three negatives plus grace, two distinct positives, open-case re-enable gates and OFF peer verified natively. | Preserve stale/no-candidate boundaries and A cadence proof; no repeat of proven outage/recovery. |
+| C17 | Two scoped Assets, retained episodes, stable incident within each episode, suppression vs recovery, cancelled events. | Multi-outage/flapping and legacy history integrity subclaims remain subject to R/retained P and protection review. |
+| C18 | Warning episode, start/recovery test events, durable event IDs, four ungranted events cancelled, no dispatch. | No actual recipient delivery claimed (separate PE-7.5 gate); retain warning/race R and bounded P evidence. |
+| C19 | Actual editor deployed, stable selector corrected, explicit create/save, backend revision verification, operator screenshots and report. | Backend read is not complete visual proof for pending/conflict/identity and all layout/theme situations. |
+| C20 | Original R accepted; successor affected-scope checks retained in prior checkpoints. | R only; no new exhaustive production matrix or full historical rerun required by this reconciliation. |
+| C21 | Later complete capture evidence, exact retained capture hashes and correlated metadata. | Original migration interval absent; no retroactive PASS. |
+| C22 | Verified disabled config/listener/scheduler boundaries and original R. | A only for natural recurring cycles and operational delivery; do not activate for P. |
+| C23 | Bound current runtime/policy/engine/observation hashes, retained receipt/outbox chains, 116 post-preparation unresolved difference instances grouped by writer family. | Exact allowed differences and historical protection still unadjudicated; no blanket writer attribution. |
+| C24 | Original evidence hashes, verified retained execution receipts, exact finite scopes and preserved failed/partial outcomes. | Independent ACCEPT not established. |
+
+Next consolidate only actually missing native P coverage with the retained R evidence, not a new sequence of all 24 criteria; reconcile irrecoverable original migration capture and historical overwritten producer evidence under existing governance. A scoped equivalent-evidence decision may be required, separately and explicitly, rather than pretending the original historical requirement was met. No new production mutation, HA restart, source rerun, notification grant, or recurring activation authorized by this repository review.
+
+### Historical — Phase 7B.2 / PE-7.4 protection ledger reconciliation; exact Tuya exceptions identified — 2026-12-25
 
 PI5 targeted read-only diagnosis (source commit `536f2410b7ee6499b6d0d9ed0e4ff4720c526cd6`, blob `7ee19bfdbafe410433a20b8fb52cd6fed5efe703`) completed: 4/4 original baseline exceptions privately identified, each unavailable. No missing registration/presence; 83/97 available versus 87/97 original, same projection and prior receipt as preceding checkpoint, exact configuration restored, Core RUNNING, operator disabled, no mutation or restart. Individual entity identifiers must remain outside Git/evidence summaries. Whether these devices are intentionally disconnected is not established. If expected online, one operator-initiated Tuya integration reload (not Core restart) and same exact-baseline health read; do not change intentionally disconnected hardware. No causality or recovery inferred.
 
