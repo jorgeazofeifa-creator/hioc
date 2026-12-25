@@ -1,3 +1,7 @@
+## 2026-12-25 Phase 7B.2 PE-7.4 scoped acceptance; PE-7.5 next
+
+- Owner approved the exact scoped equivalent-evidence disposition. Consolidated retained native reviews and 11/11 delivered source bindings support PE-7.4 COMPLETE/PASS_WITH_RETAINED_LIMITATIONS for the two known Assets only. Original C21 migration capture and C23 historical writer attribution remain INSUFFICIENT_EVIDENCE; no blanket protected PASS, HA observation, recurring activation or notifications. Four test events cancelled ungranted. HA configuration and original Tuya baseline restored. PE-7.5 is next with original A gates intact; source recurrence, scheduler and intended notification path must be engineered and separately qualified. No production mutation for closure.
+
 ## 2026-12-24 Phase 7B.2 six applied transitions; seventh durable commit lock stop
 
 - Native v4 progressed six exact applied transitions (including T05 fresh at commit and evaluation), both test events CANCELLED/never dispatched. Step 7 store revision 10 persisted, evaluator remains at step 6; AssetLockTimeout, exact acquisition site not established. Preserve 31 protected changes/19 nominated candidates. V5 checks seven backups, native receipt/gate chain and six results, applies step 7 without mutation, admits only three remaining saves and tolerates read-lock contention, reuses active HA if available. Seven focused tests PASS; native continuation pending.
