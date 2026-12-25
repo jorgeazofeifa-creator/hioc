@@ -101,7 +101,7 @@ def validate_machine(value):
     return value
 
 
-def evaluate(policy, attachment, profile, observations, prior, now, *, case_open=False):
+def evaluate(policy, attachment, profile, observations, prior, now, *, case_open=False, policy_changed_at=None):
     """Return a new machine state. Distinct advancing producer reports count once.
 
     Infrastructure/descriptive revisions rebind the applied revision without resetting
@@ -147,6 +147,24 @@ def evaluate(policy, attachment, profile, observations, prior, now, *, case_open
                      positive_count=0, negative_since=None)
         result['state'] = state
     require(type(observations) is list and len(observations) <= 256)
+    # A suspended open episode must not count an observation from before
+    # re-enable as a new recovery/negative confirmation. While no post-reset
+    # source has been admitted, keep the gate on every evaluation, including
+    # after missing or stale input. Existing reason/schema are unchanged.
+    resume_floor = None
+    if case_open and prior is not None and not state['sources']:
+        resume_floor = timestamp(previous_time)
+        if policy_changed_at is not None:
+            resume_floor = max(resume_floor, timestamp(policy_changed_at))
+    if resume_floor is not None:
+        for row in observations:
+            if type(row) is dict and row.get('source_id') in profile['enabled_sources']:
+                try:
+                    observed = timestamp(row['observed_at'])
+                except (PolicyError, TypeError, ValueError, KeyError):
+                    return finish('UNKNOWN', 'INVALID_SOURCE')
+                if observed < resume_floor:
+                    return finish('UNKNOWN', 'SOURCE_OUT_OF_ORDER')
     usable, aged, fresh_samples = [], [], []
     for source in profile['enabled_sources']:
         definition = profile['source_definitions'][source]

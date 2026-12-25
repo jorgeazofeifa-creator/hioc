@@ -372,6 +372,7 @@ def run_availability_cycle(service, engine, policy_profiles, observations, evalu
         store = service.store.load_store()
         require(store['schema_version'] == '2.0', 'UNSUPPORTED_SCHEMA')
         policies = [service._policy(store, key) for key in store['assets']]
+        policy_changed_at = {key: row['updated_at'] for key, row in store['assets'].items()}
     updated = previous
     deadlines = []
     for policy in policies:
@@ -384,7 +385,8 @@ def run_availability_cycle(service, engine, policy_profiles, observations, evalu
         snapshot = previous['evaluations'].get(policy['asset_id'])
         result = evaluate(policy, policy['attachment'], profile, rows,
             snapshot['machine'] if snapshot else None, evaluated_at,
-            case_open=case is not None and case['lifecycle'] != 'resolved')
+            case_open=case is not None and case['lifecycle'] != 'resolved',
+            policy_changed_at=policy_changed_at[policy['asset_id']])
         if result['valid_until'] is not None:
             deadlines.append(result['valid_until'])
         updated = apply_evaluation(updated, policy, result)
