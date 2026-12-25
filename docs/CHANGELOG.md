@@ -1,3 +1,7 @@
+## 2026-12-24 Phase 7B.2 six applied transitions; seventh durable commit lock stop
+
+- Native v4 progressed six exact applied transitions (including T05 fresh at commit and evaluation), both test events CANCELLED/never dispatched. Step 7 store revision 10 persisted, evaluator remains at step 6; AssetLockTimeout, exact acquisition site not established. Preserve 31 protected changes/19 nominated candidates. V5 checks seven backups, native receipt/gate chain and six results, applies step 7 without mutation, admits only three remaining saves and tolerates read-lock contention, reuses active HA if available. Seven focused tests PASS; native continuation pending.
+
 ## 2026-12-24 Phase 7B.2 long operator windows separate from evidence freshness
 
 - Native explicit HA restoration verified; PI3 v2 completed fresh baseline but timed out before first save, zero policy changes, updated engine/observation hashes, both test events pending; exact receipt/captures retained. V4 verifies retained baseline and both HA restoration proofs, allows 30 minutes per human action, fresh positive samples after steps 1 and 10 before application, three rounds/18 requests max; separate freshness-at-commit and evaluation evidence. Five focused fixtures PASS. Native transition acceptance pending.
