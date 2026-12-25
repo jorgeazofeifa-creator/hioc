@@ -10443,7 +10443,29 @@ revalidation and RECORDED evidence limitation. See [durable reconciliation closu
 
 ## Next Planned Task
 
-### CURRENT — Phase 7B.2 / PE-7.4 retained functional review PASS; Tuya and protection closure outstanding — 2026-12-25
+### CURRENT — Phase 7B.2 / PE-7.4 protection ledger reconciliation; exact Tuya exceptions identified — 2026-12-25
+
+PI5 targeted read-only diagnosis (source commit `536f2410b7ee6499b6d0d9ed0e4ff4720c526cd6`, blob `7ee19bfdbafe410433a20b8fb52cd6fed5efe703`) completed: 4/4 original baseline exceptions privately identified, each unavailable. No missing registration/presence; 83/97 available versus 87/97 original, same projection and prior receipt as preceding checkpoint, exact configuration restored, Core RUNNING, operator disabled, no mutation or restart. Individual entity identifiers must remain outside Git/evidence summaries. Whether these devices are intentionally disconnected is not established. If expected online, one operator-initiated Tuya integration reload (not Core restart) and same exact-baseline health read; do not change intentionally disconnected hardware. No causality or recovery inferred.
+
+Repository reconciliation (not a new production observation): original contract section 12 C21/C23/C24 and roadmap amendment were reread. All four retained detailed operator-supplied post-preparation reviews were cross-referenced by object hashes, not counted as distinct writes. Their unresolved difference instances aggregate as follows:
+
+| Existing artifact family | Operator creation (41) | Source (21) | Ten transitions (42) | Open episode (12) | Total instances |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| History engine forecast/statistics/status | 9 | 3 | 12 | 3 | 27 |
+| Legacy incident engine active/history/summary/status | 12 | 12 | 16 | 4 | 44 |
+| PE5 output directory and confirmed pair | 3 | 0 | 9 | 3 | 15 |
+| Platform compatibility/directory | 2 | 0 | 4 | 2 | 8 |
+| Asset/incident-engine locks | 1 | 6 | 1 | 0 | 8 |
+| Inventory/event artifacts and directories | 14 | 0 | 0 | 0 | 14 |
+| Total | 41 | 21 | 42 | 12 | 116 |
+
+The 7 bound creation candidates and 10/40/16 metadata-corroborated candidates are not included in this unresolved-instance total and are not blanket protected ACCEPT. The preparation review's 25 historical and 3 fresh unadjudicated instances, and original migration interval absent from contemporaneous capture, remain separate; no assertion that these intervals are disjoint or that counts equal unique writes. Exact inventory/event artifact authority is established in `tools/pe6_protected_state_evidence.py`; history and legacy incident output paths are bound in `docs/OPERATIONS.md` and their established engine source files. The 7 opaque history/incident identifiers match original preparation path bindings; hash calculation binds `2419d827d65a...` to the existing Asset lock and `7648baa313f5...` to the legacy incident-engine lock. Repository source and prior operator observations establish candidate writer families, not an exclusive writer in a historical interval. In particular one incident lock was explicitly classified UNADJUDICATED_REVIEW_REQUIRED in source review and one SCOPED_CANDIDATE_REVIEW_REQUIRED in transition review; do not normalize these into permitted writes from the lock name.
+
+C21: later eight-category capture and candidate metadata evidence is reusable; original migration interval capture is irrecoverably absent from retained evidence, not retroactively PASS. Durable migration backup/marker/store proof is affirmative primary evidence, not a replacement for an original C21 capture. C23: known scheduled producer activity is a plausible explanation for most differences, but no blanket permission. Existing PE5 evidence contract requires actual native stable-pair/domain/descriptor/digest/revision and writer evidence; a current confirmed pair cannot establish overwritten historical bytes. History launch attribution was previously incomplete despite paired retained sample corroboration. C24: original receipts, exact authorized scoped chains, and limitations remain; full independent ACCEPT is not established. A new observation cannot prove an unrecorded past interval. Do not replay migration, artificially fault identity, disable legacy producers, or re-run completed UI/episode sessions to manufacture historical evidence.
+
+Closure sequence remains unchanged: resolve Tuya health; reconcile the remaining mandatory P subcriteria in original C01–C24/T01–T14 against retained R and native evidence (including UI conflict/identity limits); determine what prospective verification can genuinely establish and which past evidence is unavailable. If the original gate cannot be satisfied as worded, only an explicit, scoped governance decision on equivalent evidence may change a mandatory gate; retain the original INSUFFICIENT_EVIDENCE and independent acceptance requirement. No automatic waiver, no PE-7.5 activation. This repository-only reconciliation narrows the open evidence question without asking for another historical diagnostic or production operation.
+
+### Historical — Phase 7B.2 / PE-7.4 retained functional review PASS; Tuya and protection closure outstanding — 2026-12-25
 
 Operator-supplied PI3 OPEN_EPISODE_READ_ONLY_REVIEW_PASS at `0f972506e2986b9c4c6094e3091d1773add127f3` independently corroborates the retained receipt `a46d6772d55a12582d21e75e943b2286941e9abdb61906f639457b5470587fa5`, six source rounds, four updates, store revision 17, T06/T07 NATIVE_PASS, T14 NATIVE_BACKEND_PASS, and T12/T13 NATIVE_ISOLATED_PASS (installed runtime in disposable fixtures; no live address or identity fault, no probes). No production mutation, recurrence or protected/full acceptance. Preserve the distinction between backend conflict proof and visual conflict perception, and isolated identity proof and live identity P coverage. Do not repeat completed functional sessions.
 
