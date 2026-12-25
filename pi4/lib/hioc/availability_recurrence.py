@@ -86,3 +86,30 @@ def collect_one(initial, snapshot, epoch, *, collector=assessment):
     require(type(metrics['completed_requests']) is int and 0 <= metrics['completed_requests'] <= 6)
     require(all(r['source_epoch']==epoch for r in rows),'FORBIDDEN')
     return profile, qualified_batch(profile,rows), metrics
+
+
+def batch_digest(rows):
+    """Canonical binding to the actual observation snapshot, independent of row order."""
+    local.validate_batch(rows)
+    return digest(sorted(rows,key=lambda r:r['asset_id']))
+
+
+def acknowledged_rows(snapshot, receipt):
+    """Only use the batch whose ACK was obtained in *this* cycle."""
+    from .availability_contract import hex_digest
+    keys(snapshot,('schema_version','observations'))
+    require(snapshot['schema_version']=='1.0')
+    rows=snapshot['observations']
+    require(batch_digest(rows)==hex_digest(receipt),'SUBMISSION_NOT_CONFIRMED')
+    return rows
+
+
+def epoch_admissible(state, epoch):
+    """Do not exhaust the existing bounded retired-epoch set by probing first."""
+    from .availability_network import SOURCE
+    uuid4(epoch)
+    for item in state['evaluations'].values():
+        source=item['machine']['sources'].get(SOURCE)
+        if source is not None:
+            require(epoch not in source['retired_epochs'],'RETIRED_SOURCE_EPOCH')
+            require(epoch==source['source_epoch'] or len(source['retired_epochs'])<16,'BUSY')
