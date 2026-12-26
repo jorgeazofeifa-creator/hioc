@@ -76,10 +76,18 @@ class LocalFixture(unittest.TestCase):
     def test_client_requires_pinned_mtls_and_exact_receipt_no_retry(self):
         import ssl
         context=ssl.create_default_context()
+        # Platform defaults differ (including the native PI3 OpenSSL build).
+        # Match the actual source CLI's explicit minimum; do not relax the gate.
+        context.minimum_version=ssl.TLSVersion.TLSv1_2
         connection=Mock();connection.getresponse.return_value.status=200
         connection.getresponse.return_value.read.return_value=canonical(dict(schema_version='1.0',result='observations_received',observation_count=2))
         args=('127.0.0.1',18443,context,'c'*64,self.issuer,'local',self.key,self.rows,self.profile)
         with patch.object(local.http.client,'HTTPSConnection',return_value=connection) as transport,patch.object(local,'peer_public_key_sha256',return_value='c'*64):
+            context.minimum_version=ssl.TLSVersion.MINIMUM_SUPPORTED
+            with self.assertRaisesRegex(PolicyError,'TRUST_INVALID'):
+                local.send_round(*args,clock=lambda:self.now)
+            transport.assert_not_called()
+            context.minimum_version=ssl.TLSVersion.TLSv1_2
             receipt=local.send_round(*args,clock=lambda:self.now)
             self.assertEqual(receipt['observation_count'],2)
             transport.assert_called_once_with('127.0.0.1',18443,context=context,timeout=5,source_address=('127.0.0.1',0))
